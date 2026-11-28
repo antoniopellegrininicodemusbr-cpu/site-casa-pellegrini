@@ -164,6 +164,10 @@
   .codigo .inst{font-size:12.5px;color:#C9D0E0;margin-top:10px;line-height:1.5}
   .codigo .val{font-size:12px;color:var(--muted);margin-top:8px}
 
+  /* ---------- 28/11/2026: prêmio que acabou de ser resgatado (código validado pelo garçom) ---------- */
+  .premio.feito{border-color:#1DB954}
+  .resgatado{font-size:15.5px;font-weight:600;color:#5BE08A;line-height:1.4}
+
   /* ---------- catálogo ---------- */
   .item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
         padding:14px 0;border-bottom:1px solid var(--navy2)}
@@ -554,6 +558,7 @@ const fmtData = ts => new Date(ts).toLocaleDateString('pt-BR',
    Prazo normal (23:59) → só a data. De madrugada (antes das 6h) → a data da NOITE: 30/11 às 2h aparece
    "29/11/2026" (pro cliente o evento é dia 29; as 2h são a folga da noite). Outra hora → "30/11/2026 às 14h". */
 const fmtDataSP = ts => new Date(ts).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit', year:'numeric', timeZone:'America/Sao_Paulo'});
+const fmtHoraSP = ts => new Date(ts).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'});
 const fmtPrazo = ts => { const d = new Date(ts - 3*3600000), h = d.getUTCHours(), m = d.getUTCMinutes();
   if (h === 23 && m === 59) return fmtData(ts);
   if (h < 6) return fmtDataSP(ts - 6*3600000);
@@ -727,7 +732,7 @@ function desenhar(){
 
   desenharPremios(premios.filter(vale));
   desenharCatalogo(j.catalogo || [], j.pontos || 0);
-  desenharVelhos(premios.filter(p => !vale(p)));
+  desenharVelhos(premios.filter(p => !vale(p) && !recemResgatado(p)));
   desenharDados(j.dados || {}, j.nome || '', j.visitas || 0);
   prepararPerfil(j.dados || {});
   prepararAtalho();
@@ -777,19 +782,23 @@ function desenharPremios(lista){
   const alvo = $('listaPremios');
   const badge = $('qtdPremios');
   premiosNaTela = lista;
+  /* 28/11/2026: o que foi resgatado há pouco aparece no topo, com a hora e a mesa — em vez de sumir
+     pro histórico (ou, pior, continuar com o código "válido" na tela). */
+  const htmlFeitos = ((dados && dados.premios) || []).filter(recemResgatado).map(cartaoResgatado).join('');
 
   if(!lista.length){
     badge.style.display = 'none';
-    alvo.innerHTML = '<div class="card"><div class="vazio">' +
+    alvo.innerHTML = htmlFeitos || ('<div class="card"><div class="vazio">' +
       'Você não tem prêmios no momento.<br>' +
       'Gire a roleta na sua próxima visita ou troque seus pontos aqui embaixo.' +
-      '</div></div>';
+      '</div></div>');
+    vigiarCodigos();
     return;
   }
   badge.style.display = 'inline-block';
   badge.textContent = lista.length;
 
-  alvo.innerHTML = lista.map((p, i) => {
+  alvo.innerHTML = htmlFeitos + lista.map((p, i) => {
     const pz = prazo(p.validadeTs);
     const origem = rotuloOrigem(p.origem);
 
@@ -837,7 +846,86 @@ function desenharPremios(lista){
       ? '<div class="vazio" style="font-size:12px;padding:6px 0 0">Somente consumo no local.</div>'
       : '<div class="vazio" style="font-size:12px;padding:6px 0 0">Regras para resgate: mediante compra pontuada (mínimo R$ 25) · somente consumo no local.' +
         (lista.some(p => p.semConsumo) ? ' Os presentes marcados como "De graça" não precisam de compra.' : '') + '</div>');
+  vigiarCodigos();
 }
+
+/* ---------------- 28/11/2026: código na tela → a página acompanha a validação ----------------
+   Caso real (27/11, mesa 28): o garçom validou o código às 23:13 e, cinco minutos depois, o celular da
+   cliente ainda mostrava "PEL-9142 · Vale por mais 24 horas". Ela mostrou o código de novo, a maquininha
+   disse "já utilizado" e ninguém entendeu. Agora, enquanto houver código aberto, a página pergunta ao
+   servidor se ele já foi validado e troca o código por "✅ Resgatado hoje às 23:13 · mesa 28". */
+const RESGATADO_NO_TOPO_MS = 12 * 3600000;
+const recemResgatado = p => p.status === 'usado' && p.usadoEmTs && Date.now() - p.usadoEmTs < RESGATADO_NO_TOPO_MS;
+
+function quandoResgatou(ts){
+  return (fmtDataSP(ts) === fmtDataSP(Date.now()) ? 'hoje' : 'em ' + fmtDataSP(ts).slice(0, 5)) + ' às ' + fmtHoraSP(ts);
+}
+
+function cartaoResgatado(p){
+  return '<div class="premio feito">' +
+    '<div class="origem">' + rotuloOrigem(p.origem) + '</div>' +
+    '<div class="nome">' + esc(p.escolha || p.premio) + '</div>' +
+    '<div class="resgatado">✅ Resgatado ' + quandoResgatou(p.usadoEmTs) + (p.mesa ? ' · mesa ' + esc(p.mesa) : '') + '</div>' +
+    '<div class="vazio" style="font-size:12px;padding:10px 0 0;text-align:left">' +
+      'O garçom já validou o código e o pedido foi para o preparo. Se demorar, mostre esta tela para ele.</div>' +
+  '</div>';
+}
+
+let vigia = null, vigiaDesde = 0, vigiaVoltas = 0, vigiaOcupada = false;
+const comCodigoVivo = () => ((dados && dados.premios) || []).filter(p =>
+  p.status === 'ativo' && p.codigo && p.codigoExpiraTs && p.codigoExpiraTs > Date.now());
+
+function vigiarCodigos(){
+  if(!comCodigoVivo().length){ if(vigia){ clearInterval(vigia); vigia = null; } return; }
+  if(vigia) return;
+  vigiaDesde = Date.now(); vigiaVoltas = 0;
+  vigia = setInterval(conferirCodigos, 5000);
+}
+
+/* Ritmo: de 5 em 5 s nos primeiros 10 min; depois de 30 em 30 s; para depois de 1 hora.
+   Voltar pra página (desbloquear o celular, trocar de aba) confere na hora e recomeça a contagem. */
+async function conferirCodigos(agora){
+  if(vigiaOcupada || trabalhando || document.hidden || !dados) return;
+  const vivos = comCodigoVivo();
+  if(!vivos.length){ vigiarCodigos(); return; }
+  if(agora !== true){
+    const idade = Date.now() - vigiaDesde;
+    if(idade > 3600000){ clearInterval(vigia); vigia = null; return; }
+    if(idade > 600000 && (++vigiaVoltas % 6)) return;
+  }
+  vigiaOcupada = true;
+  try{
+    const j = await chamar('/premios/situacao', {ids: vivos.slice(0, 5).map(p => p.id)});
+    if(!j || !j.ok || !dados) return;
+    let resgatou = null, outraMudanca = false;
+    (j.premios || []).forEach(s => {
+      const p = (dados.premios || []).find(x => x.id === s.id);
+      if(!p) return;
+      if(s.status === 'usado'){
+        p.status = 'usado'; p.usadoEmTs = s.usadoEmTs || Date.now(); p.mesa = s.mesa || null;
+        if(s.escolha) p.escolha = s.escolha;
+        resgatou = p;
+      } else if(s.status !== p.status || s.codigo !== p.codigo){
+        outraMudanca = true;          // código venceu, prêmio cancelado… → busca a conta de novo
+      }
+    });
+    if(outraMudanca){
+      const c = await chamar('/conta');
+      if(c && c.ok){ dados = c; desenhar(); }
+    } else if(resgatou){
+      desenhar();
+      aviso('✅ ' + (resgatou.escolha || resgatou.premio) + ': resgatado ' + quandoResgatou(resgatou.usadoEmTs) +
+        (resgatou.mesa ? ', mesa ' + resgatou.mesa : '') + '. O pedido já foi para o preparo.', 'ok');
+    }
+  }catch(e){} finally{ vigiaOcupada = false; }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden || !dados) return;
+  vigiaDesde = Date.now(); vigiaVoltas = 0;
+  vigiarCodigos();
+  conferirCodigos(true);
+});
 
 // De onde veio o prêmio. Antes era só "roleta" ou "pontos" — brinde de
 // aniversário, de inatividade e os importados do programa antigo apareciam
