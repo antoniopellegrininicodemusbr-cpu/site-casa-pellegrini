@@ -1,7 +1,26 @@
 {
- "atualizado_em": "2026-11-27",
- "total": 368,
+ "atualizado_em": "2026-11-28",
+ "total": 369,
  "registros": [
+  {
+   "media_id": "17917449342515090",
+   "data_post": "2026-11-28",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgSjEqRvPJm/",
+   "caption": "A partir das 16h, galera  #RestaurantePetropolis #BarPetropolis #RestauranteCentroPetropolis #AlmocoExecutivo #HappyHour",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "2",
+   "motivo_reprova": "O vídeo menciona a transmissão de um jogo específico (Final da Libertadores) que já aconteceu.",
+   "flags": "gemini_aprovou:nao|datado:evento_unico|sazon:data_especifica|tema:transmissao de jogo especifico",
+   "conjunto_sugerido": "",
+   "data_triagem": "2026-11-28",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "18161219710570505",
    "data_post": "2026-11-26",
