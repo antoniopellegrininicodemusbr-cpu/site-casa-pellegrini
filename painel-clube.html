@@ -405,6 +405,20 @@
       <div id="gaLista"></div>
       <p class="smallnote">A maquininha pega a lista nova sozinha (ao abrir o app ou na próxima vez que buscar a configuração). Sem nenhum garçom cadastrado, ela não pede senha.</p>
     </div>
+    <!-- 28/11/2026: 📟 maquininhas — vendas pelo app do Clube × por fora (app de pagamento da Stone) -->
+    <div class="card" id="cardMaquininhas">
+      <h2>📟 Maquininhas — pelo Clube ou por fora</h2>
+      <p class="sub">Venda feita pelo <b>app de pagamento da Stone</b> (o que já vem na maquininha) não mostra a tela do Clube: o cliente nem é perguntado. Aqui aparece, por maquininha, quantas vendas passaram <b>pelo app do Clube</b> e quantas <b>por fora</b>, e qual maquininha <b>parou de mandar vendas</b>. A maquininha é identificada pelos 6 últimos caracteres do número de série (etiqueta atrás do aparelho).</p>
+      <div class="row" style="align-items:flex-end">
+        <div><label>Período</label><select id="mqDias" onchange="maquininhasCarregar()"><option value="1">Hoje e ontem</option><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select></div>
+        <div><button class="btn sec" onclick="maquininhasCarregar()">🔄 Atualizar</button></div>
+      </div>
+      <div id="mqAvisos"></div>
+      <div style="overflow-x:auto"><table id="mqTabela"></table></div>
+      <h2 style="margin-top:16px;font-size:18px">Por dia</h2>
+      <div style="overflow-x:auto"><table id="mqDiasTabela"></table></div>
+      <p class="smallnote" id="mqNota"></p>
+    </div>
   </section>
 
   <!-- ===================== SAÚDE DO CLUBE ===================== -->
@@ -949,7 +963,7 @@ async function vencidoCreditar(id,btn){
   msg('cvMsg',(r.nome||'Cliente')+': creditado. Saldo agora '+r.saldo+' pontos.',true);
 }
 
-function renderAba(){ if(!carregado) return; if(abaAtual==='admin') renderAdmin(); if(abaAtual==='crm'){ renderCRM(); if(!LEADS) leadsCarregar(); } if(abaAtual==='garcons') garconsCarregar(); if(abaAtual==='saude'){ renderSaude(); carregarAnalises(false); } if(abaAtual==='admin') exportCarregarCfg(); }
+function renderAba(){ if(!carregado) return; if(abaAtual==='admin') renderAdmin(); if(abaAtual==='crm'){ renderCRM(); if(!LEADS) leadsCarregar(); } if(abaAtual==='garcons'){ garconsCarregar(); maquininhasCarregar(); } if(abaAtual==='saude'){ renderSaude(); carregarAnalises(false); } if(abaAtual==='admin') exportCarregarCfg(); }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
@@ -1223,6 +1237,34 @@ async function garconsCarregar(){
     ` <button class="btn sec" title="${g.teste?'Garçom de TESTE — toque pra tirar a marca':'Marcar como garçom de teste (quem testa a máquina)'}" style="padding:6px 10px;margin:0;width:auto${g.teste?';border-color:var(--gold);background:var(--gold);color:#1a1205':''}" onclick="garcomTeste(${i})">🧪</button>`+
     `</td></tr>`).join('')+'</table>' : '<p class="muted">Nenhum garçom cadastrado — a maquininha não pede senha.</p>';
   garconsRanking();
+}
+/* ---------------- 📟 maquininhas (28/11/2026) ----------------
+   Funil do Augusto: 11% dos pagamentos passavam pelo app de pagamento da Stone, concentrados em poucas maquininhas e
+   de manhã; e uma maquininha ficou dias sem mandar vendas. O servidor separa pelo formato do identificador da venda. */
+async function maquininhasCarregar(){
+  const r=await chamar('/admin/maquininhas?dias='+$('mqDias').value);
+  if(!r.ok){ $('mqTabela').innerHTML='<tr><td class="muted">'+esc(r.erro||'Não carregou.')+'</td></tr>'; $('mqAvisos').innerHTML=''; $('mqDiasTabela').innerHTML=''; return; }
+  const p1=(v)=> (Math.round((v||0)*1000)/10).toLocaleString('pt-BR')+'%';
+  const quando=(ts)=> ts? new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '—';
+  const haQuanto=(h)=> h==null? '—' : h<1? 'agora há pouco' : h<48? 'há '+h+' h' : 'há '+Math.round(h/24)+' dias';
+  const lim=r.limites||{};
+  const TXT={
+    parou:(m)=>'🔴 <b>'+esc(m.final)+'</b>'+(m.loja?' ('+esc(m.loja)+')':'')+' não manda vendas '+haQuanto(m.horasSemEnviar)+' (última vez: '+quando(m.ultimoEnvioTs)+'). Ou está desligada/guardada, ou as vendas estão sendo feitas só pelo app da Stone, ou o app do Clube não abre nela.',
+    fora:(m)=>'🟠 <b>'+esc(m.final)+'</b>'+(m.loja?' ('+esc(m.loja)+')':'')+': nos últimos 3 dias, <b>'+m.recente.stone+'</b> de '+(m.recente.stone+m.recente.clube)+' vendas foram por fora do Clube.',
+    versao:(m)=>'🟡 <b>'+esc(m.final)+'</b>'+(m.loja?' ('+esc(m.loja)+')':'')+' está na versão <b>'+esc(m.versao||'?')+'</b> do app (as outras estão na '+esc(r.versaoAtual||'?')+'). Reiniciar a maquininha ligada na internet faz a versão nova descer.'
+  };
+  const linhasAviso=[]; (r.maquinas||[]).forEach(m=>(m.avisos||[]).forEach(a=>{ if(TXT[a]) linhasAviso.push(TXT[a](m)); }));
+  $('mqAvisos').innerHTML=linhasAviso.length? '<div style="border:1px solid var(--red);border-radius:12px;padding:10px 14px;margin:12px 0;line-height:1.6">'+linhasAviso.map(t=>'<div>'+t+'</div>').join('')+'</div>'
+    : '<p class="muted" style="margin:12px 0">✅ Nenhum aviso: todas mandando vendas e sem maquininha com muita venda por fora.</p>';
+  const l=r.maquinas||[];
+  $('mqTabela').innerHTML=l.length? '<tr><th>Maquininha</th><th>Loja</th><th>Versão</th><th>Mandou vendas</th><th>Vendas</th><th>Pelo Clube</th><th>Por fora</th><th>% por fora</th><th>Últimos 3 dias (por fora / total)</th></tr>'+
+    l.map(m=>'<tr><td><b>'+esc(m.final)+'</b>'+((m.avisos||[]).length?' ⚠️':'')+'</td><td>'+esc(m.loja||'—')+'</td><td>'+esc(m.versao||'—')+'</td><td>'+haQuanto(m.horasSemEnviar)+'</td><td>'+m.total+'</td><td>'+m.clube+'</td><td><b'+(m.stone?' style="color:var(--gold)"':'')+'>'+m.stone+'</b></td><td>'+((m.clube+m.stone)?p1(m.pctFora):'—')+'</td><td>'+m.recente.stone+' / '+(m.recente.stone+m.recente.clube)+'</td></tr>').join('')
+    +'<tr><td colspan="4"><b>Todas</b></td><td><b>'+r.total.total+'</b></td><td><b>'+r.total.clube+'</b></td><td><b>'+r.total.stone+'</b></td><td><b>'+p1(r.total.pctFora)+'</b></td><td></td></tr>'
+    : '<tr><td class="muted">Nenhuma venda recebida das maquininhas no período.</td></tr>';
+  const d=r.porDia||[];
+  $('mqDiasTabela').innerHTML=d.length? '<tr><th>Dia</th><th>Vendas</th><th>Pelo Clube</th><th>Por fora</th><th>% por fora</th></tr>'+
+    d.map(x=>'<tr><td>'+esc(String(x.dia).split('-').reverse().join('/'))+'</td><td>'+x.total+'</td><td>'+x.clube+'</td><td>'+x.stone+'</td><td>'+p1(x.pctFora)+'</td></tr>').join('') : '';
+  $('mqNota').textContent='Vendas canceladas não entram. "Vendas" inclui as poucas sem identificador (não dá pra saber por qual app passaram). Avisos: sem mandar vendas há mais de '+(lim.parouHoras||36)+' h com outra maquininha mandando; '+(lim.foraMin||5)+' ou mais vendas por fora nos últimos 3 dias e pelo menos '+Math.round((lim.foraPct||0.3)*100)+'% das vendas dela; versão do app abaixo da mais nova em uso.';
 }
 async function garconsRanking(){
   const r=await chamar('/admin/garcons/ranking?dias='+$('gaDias').value);
