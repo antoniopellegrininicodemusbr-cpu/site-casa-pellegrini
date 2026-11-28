@@ -789,7 +789,8 @@
   "17848568232594354",
   "18249643462288200",
   "18088761958966817",
-  "18118328317573051"
+  "18118328317573051",
+  "17917449342515090"
  ],
  "failed": {
   "18159851395114721": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The req",
