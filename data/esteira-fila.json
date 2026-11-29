@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-11-28",
+ "atualizado_em": "2026-11-29",
  "total": 369,
  "registros": [
   {
@@ -5309,17 +5309,17 @@
    "media_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DGQmbkUule6/",
    "caption": "Vai ter humano querendo também…  #RestaurantePetropolis #BarPetropolis #CentroHistoricoPetropolis #AlmocoExecutivo #hamburgueria",
-   "status": "EM_TESTE",
+   "status": "REPESCAGEM",
    "nota_gemini": "9",
    "motivo_reprova": "O vídeo foca em refrescar o cachorro do calor extremo, o que é incompatível com a data atual de inverno.",
-   "flags": "gemini_aprovou:sim|sazon:calor|tema:Cachorro se refrescando|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-11-24|PROIBIDO_PRA_SEMPRE:antonio_28/11(motivo_pessoal;nunca_resgatar_promover_recriar)",
+   "flags": "gemini_aprovou:sim|sazon:calor|tema:Cachorro se refrescando|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-11-24|PROIBIDO_PRA_SEMPRE:antonio_28/11(motivo_pessoal;nunca_resgatar_promover_recriar)|reconciliado:EM_TESTE->REPESCAGEM_2026-11-29",
    "conjunto_sugerido": "qualquer",
    "data_triagem": "2026-09-25",
    "data_entrada_teste": "2026-11-24",
-   "gasto_teste": "",
-   "compras_teste": "",
-   "ctr_teste": "",
-   "data_veredito": "",
+   "gasto_teste": "30.87",
+   "compras_teste": "2",
+   "ctr_teste": "6.52",
+   "data_veredito": "2026-11-28",
    "ad_id_promovido": "[V-teste] Cachorro Refrescando=120257106029540460"
   },
   {
