@@ -1,7 +1,26 @@
 {
- "atualizado_em": "2026-11-29",
- "total": 369,
+ "atualizado_em": "2026-11-30",
+ "total": 370,
  "registros": [
+  {
+   "media_id": "18384542989243495",
+   "data_post": "2026-11-30",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgXv0OqPu6m/",
+   "caption": "Sou culpado. Desculpa glr.  #RestaurantePetropolis #BarPetropolis #RestauranteCentroPetropolis #AlmocoExecutivo #HappyHour",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "2",
+   "motivo_reprova": "Uso de meme/trend e formato humorístico não focado na experiência ou prato real.",
+   "flags": "gemini_aprovou:nao|tema:meme molho de alho",
+   "conjunto_sugerido": "",
+   "data_triagem": "2026-11-30",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "17917449342515090",
    "data_post": "2026-11-28",
