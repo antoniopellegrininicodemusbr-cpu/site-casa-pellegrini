@@ -20,6 +20,7 @@ Secrets: GEMINI_API_KEY, IG_ACCESS_TOKEN, GOOGLE_SHEETS_CREDS
 Env:     SPREADSHEET_ID, MODE, MAX_POR_RODADA (default 100), DRY_RUN
 """
 
+import re
 import json
 import os
 import sys
@@ -53,7 +54,18 @@ ITENS_FORA_DO_CARDAPIO = [
     "Provolone Burger",
     "Gnocchi",
     "qualquer prato anunciado como 'a vontade' / rodizio",
+    "Acai / acai na tigela / 'Acai da Serra' (qualquer apresentacao) — saiu do cardapio (Antonio 01/12/2026)",
 ]
+
+RE_CONFRA = re.compile(r"confra|confratern|festa da firma|festa de fim de ano", re.I)
+
+
+def eh_confra(caption, tema):
+    """Confra detectada pelo TEXTO (legenda ou tema do Gemini) — rede de seguranca do evento_sazonal."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", f"{caption or ''} {tema or ''}").encode("ascii", "ignore").decode()
+    return bool(RE_CONFRA.search(t))
+
 
 JANELA_DIAS = 730
 MAX_POR_RODADA = int(os.environ.get("MAX_POR_RODADA", "100"))
@@ -113,7 +125,11 @@ REPROVE SEMPRE (criterio rigido — "na duvida, reprova, temos conteudo bom de s
   'evento_sazonal': 'confraternizacao_fim_de_ano' e de a NOTA DE QUALIDADE normalmente, como se o fato
   de ser datado nao existisse. NAO marque evento_sazonal em aviso de recesso/fechamento ("fechamos dia
   24 e 25"), em mensagem institucional de boas festas sem convite, nem em retrospectiva do ano — esses
-  continuam apenas reprovando.)
+  continuam apenas reprovando.
+  ATENCAO (Antonio 01/12/2026): se a LEGENDA ou o video convida a marcar/agendar/reservar a
+  confraternizacao ("marca sua confra", "agende sua confraternizacao", "e a confra da firma?"),
+  marque 'evento_sazonal': 'confraternizacao_fim_de_ano' MESMO que o video mostre so comida, chopp
+  ou ambiente generico. Confra NUNCA vai pra esteira de Vendas: vai sempre pra campanha propria.)
 - Qualidade ruim: audio inaudivel, imagem tremida, video cortado no meio.
 
 APROVE: comida/bebida apetitosa, ambiente cheio, happy hour, chopp, atendimento, fachada, prova social
@@ -461,6 +477,12 @@ def main():
                 nota = 0
             confra = (g.get('evento_sazonal', 'nenhum') == 'confraternizacao_fim_de_ano'
                       and not g.get('conteudo_ia_celebridade') and nota >= 5)
+            # Rede de seguranca (Antonio 01/12/2026: "confra sempre na campanha especifica de confra").
+            # O v7 deixou passar 4 videos que vendem confra como APROVADO_FILA (evento_sazonal=nenhum).
+            # Se o Gemini APROVOU e a legenda/tema fala de confra, o destino e a campanha de confra.
+            if ok and not confra and eh_confra(r.get("caption", ""), g.get("tema", "")):
+                confra, ok = True, False
+                r["flags"] += "|confra_por_texto"
             if ok:
                 r["status"] = "APROVADO_FILA"
                 r["conjunto_sugerido"] = g.get("conjunto_sugerido", "qualquer")
