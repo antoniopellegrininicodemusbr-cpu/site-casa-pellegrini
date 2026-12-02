@@ -176,6 +176,9 @@
   .item .c{font-size:12.5px;color:var(--dourado);margin-top:3px}
   .item button{width:auto;padding:10px 16px;font-size:14px;white-space:nowrap}
   .item button:disabled{background:var(--navy2);color:var(--muted);opacity:1}
+  /* 02/12/2026: 1º toque arma, 2º confirma — no lugar da janela "confirm" do navegador */
+  .item button.confirma{background:var(--verde);color:#0b1a10;font-weight:700}
+  .item .conf{font-size:12.5px;color:var(--creme);margin-top:5px}
 
   .total{display:flex;justify-content:space-between;align-items:center;
          margin-bottom:6px;padding-bottom:12px;border-bottom:1px solid var(--borda);
@@ -1089,17 +1092,48 @@ function desenharCatalogo(catalogo, pontos){
   }).join('');
 }
 
+/* 02/12/2026 (Antonio): cliente com pontos tocava em "Trocar" e nada acontecia. A troca abria a janela "confirm"
+   do navegador, e navegador de dentro de outro app (WhatsApp, Instagram…) pode engolir essa janela: o toque
+   morria sem erro nenhum. Agora a confirmação é no próprio botão (1º toque arma, 2º confirma) e, feita a troca,
+   o código já sai na hora — sem precisar achar o prêmio e tocar em "Usar agora". */
+let trocaArmada = null;      // {botao, timer}
+function desarmarTroca(){
+  if(!trocaArmada) return;
+  clearTimeout(trocaArmada.timer);
+  const b = trocaArmada.botao;
+  trocaArmada = null;
+  if(!b || !b.isConnected) return;
+  b.classList.remove('confirma');
+  b.textContent = 'Trocar';
+  const dica = b.parentNode.querySelector('.conf');
+  if(dica) dica.remove();
+}
 async function trocar(indice, botao){
   if(trabalhando) return;
   const item = catalogoNaTela[indice];
   if(!item) return;
   const nome = item.nome;
+  const custo = parseInt(item.custo, 10) || 0;
 
-  if(!confirm('Trocar seus pontos por "' + nome + '"?\n\n' +
-              'O prêmio fica guardado na sua conta com prazo pra usar.')) return;
+  // 1º toque: só arma este botão (e desarma qualquer outro)
+  if(!trocaArmada || trocaArmada.botao !== botao){
+    desarmarTroca();
+    botao.classList.add('confirma');
+    botao.textContent = 'Confirmar';
+    const dica = document.createElement('div');
+    dica.className = 'conf';
+    dica.textContent = 'Toque em Confirmar pra trocar ' + custo + (custo === 1 ? ' ponto' : ' pontos') + ' por este prêmio.';
+    botao.parentNode.firstElementChild.appendChild(dica);
+    trocaArmada = {botao, timer: setTimeout(desarmarTroca, 8000)};
+    return;
+  }
+  // 2º toque no mesmo botão: troca de verdade
+  clearTimeout(trocaArmada.timer);
+  trocaArmada = null;
 
   trabalhando = true;
   botao.disabled = true;
+  botao.classList.remove('confirma');
   botao.textContent = '…';
   aviso('');
   try{
@@ -1113,9 +1147,30 @@ async function trocar(indice, botao){
       botao.textContent = 'Trocar';
       return;
     }
-    aviso('Pronto! "' + j.premio + '" está em Meus prêmios, válido até ' +
-          fmtData(j.validadeTs) + '.', 'ok');
     await abrirConta();
+    // já deixa o código pronto (prêmio com opções precisa da escolha antes: aí fica o botão "Usar agora")
+    const p = premiosNaTela.find(x => x.id === j.id);
+    const comOpcoes = p && Array.isArray(p.opcoes) && p.opcoes.length >= 2;
+    let comCodigo = false;
+    if(p && !comOpcoes){
+      try{
+        const g = await chamar('/gerar-codigo', {id: p.id});
+        if(g && g.ok){
+          p.codigo = g.codigo; p.codigoExpiraTs = g.codigoExpiraTs; p.status = 'ativo';
+          p.escolha = g.escolha || null;
+          desenharPremios(premiosNaTela);
+          comCodigo = true;
+        }else if(g && g.precisaEscolher && Array.isArray(g.opcoes)){
+          p.opcoes = g.opcoes;
+          desenharPremios(premiosNaTela);
+        }
+      }catch(e){ /* sem código agora: o botão "Usar agora" continua lá */ }
+    }
+    aviso(comCodigo
+      ? 'Pronto! O código de "' + j.premio + '" está em Meus prêmios — é só mostrar pro garçom. ' +
+        'Se não usar hoje, o prêmio fica guardado até ' + fmtData(j.validadeTs) + '.'
+      : 'Pronto! "' + j.premio + '" está em Meus prêmios, válido até ' + fmtData(j.validadeTs) +
+        '. Toque em "Usar agora" pra escolher e gerar o código.', 'ok');
   }catch(e){
     aviso('Sem conexão. Tente de novo em instantes.');
     botao.disabled = false;
