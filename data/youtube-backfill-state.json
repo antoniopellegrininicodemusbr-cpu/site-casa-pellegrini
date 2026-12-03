@@ -811,7 +811,13 @@
   "17920920981252535",
   "18441658753128437",
   "18407036440133560",
-  "17901897093367991"
+  "17901897093367991",
+  "18123826592030851",
+  "18179971927375041",
+  "18073107236533963",
+  "18134981896507230",
+  "18083095046186866",
+  "18426777187138231"
  ],
  "failed": {
   "18159851395114721": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The req",
@@ -873,7 +879,7 @@
   "17929644237148860": "sem media_url (provavel copyright/indisponivel)",
   "18025025333784346": "sem media_url (provavel copyright/indisponivel)"
  },
- "day": "2026-12-02",
+ "day": "2026-12-03",
  "day_count": 5,
  "failed_historico_21_08": {
   "17978040793056788": "HTTP Error 400: Bad Request",
