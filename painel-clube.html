@@ -89,6 +89,17 @@
     border-radius:12px;margin-bottom:8px;background:var(--bg0);gap:8px}
   .tag{font-size:10px;background:var(--red);color:#fff;padding:2px 8px;border-radius:6px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
   .smallnote{font-size:11px;color:var(--muted);margin-top:6px}
+  /* 04/12/2026: aba ⭐ Avaliações */
+  .avseg{display:flex;gap:8px;flex-wrap:wrap}
+  .avseg button{background:var(--bg0);color:var(--text);border:1.5px solid var(--linha2);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+  .avseg button:hover{background:var(--bg2)}
+  .avseg button.on{background:var(--gold);color:var(--bg1);border-color:var(--gold);font-weight:700}
+  .avbar{display:grid;grid-template-columns:86px 1fr 92px;gap:10px;align-items:center;font-size:13px;margin:5px 0}
+  .avbar .tr{background:var(--bg0);border:1px solid var(--linha);border-radius:6px;overflow:hidden;height:12px}
+  .avbar i{display:block;height:100%;background:var(--gold)}
+  .avstars{color:var(--gold);letter-spacing:1px;white-space:nowrap;font-size:15px}
+  #avTabela td{vertical-align:top} #avTabela td.avq{white-space:nowrap}
+  .avturno{font-size:11px;border:1px solid var(--linha2);border-radius:999px;padding:1px 8px;white-space:nowrap;color:var(--cream)}
   #anDiario td,#anRanking td,#anRanking th,#anDiario th{white-space:nowrap} #anRanking td:first-child{white-space:normal;min-width:150px}
   .danger{background:transparent;color:#ff7a85;border:1px solid #ff7a85}
   .niveis{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:4px}
@@ -225,6 +236,7 @@
     <button data-tab="crm">📣 CRM</button>
     <button data-tab="garcons">👤 Garçons</button>
     <button data-tab="saude">📈 Saúde do Clube</button>
+    <button data-tab="avaliacoes">⭐ Avaliações</button>
   </nav>
   <div class="usuario"><span id="quem"></span><button class="conv" onclick="abrirAcessos()">👥 Convidar</button><button onclick="sair()">Sair</button></div>
 </header>
@@ -418,6 +430,28 @@
       <h2 style="margin-top:16px;font-size:18px">Por dia</h2>
       <div style="overflow-x:auto"><table id="mqDiasTabela"></table></div>
       <p class="smallnote" id="mqNota"></p>
+    </div>
+  </section>
+
+  <!-- ===================== ⭐ AVALIAÇÕES (04/12/2026) ===================== -->
+  <section class="tab" id="avaliacoes">
+    <p class="ctx">Avaliações — a nota de 1 a 5 que o membro do Clube dá na pergunta do dia seguinte à visita (WhatsApp).</p>
+    <div class="card">
+      <h2>⭐ Avaliações dos membros</h2>
+      <p class="sub">Só entram notas de <b>membros do Clube</b>, respondidas depois da mensagem do dia seguinte. O <b>turno</b> é o da <b>compra</b> avaliada: até 17:30 é turno do dia; depois disso (e de madrugada) é turno da noite. A média muda junto com os filtros.</p>
+      <div class="row" style="align-items:flex-end">
+        <div><label>Período (dia em que a nota chegou)</label><select id="avPeriodo" onchange="avRender()"><option value="hoje">Hoje</option><option value="ontem">Ontem</option><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="tudo">Tudo</option></select></div>
+        <div><label>Ordem</label><select id="avOrdem" onchange="avRender()"><option value="recentes" selected>Mais recentes primeiro</option><option value="antigas">Mais antigas primeiro</option><option value="nota_menor">Nota: da menor pra maior</option><option value="nota_maior">Nota: da maior pra menor</option></select></div>
+        <div><button class="btn sec" onclick="avaliacoesCarregar()">🔄 Atualizar</button></div>
+      </div>
+      <label>Turno da compra</label>
+      <div class="avseg" id="avTurnos"></div>
+      <label>Estrelas — toque em uma ou mais (sem nenhuma marcada, mostra todas)</label>
+      <div class="avseg" id="avEstrelas"></div>
+      <div class="segrid" id="avResumo" style="margin-top:16px"></div>
+      <div id="avBarras" style="margin-top:12px"></div>
+      <div style="overflow-x:auto"><table id="avTabela"></table></div>
+      <p class="smallnote" id="avNota"></p>
     </div>
   </section>
 
@@ -963,13 +997,71 @@ async function vencidoCreditar(id,btn){
   msg('cvMsg',(r.nome||'Cliente')+': creditado. Saldo agora '+r.saldo+' pontos.',true);
 }
 
-function renderAba(){ if(!carregado) return; if(abaAtual==='admin') renderAdmin(); if(abaAtual==='crm'){ renderCRM(); if(!LEADS) leadsCarregar(); } if(abaAtual==='garcons'){ garconsCarregar(); maquininhasCarregar(); } if(abaAtual==='saude'){ renderSaude(); carregarAnalises(false); } if(abaAtual==='admin') exportCarregarCfg(); }
+function renderAba(){ if(!carregado) return; if(abaAtual==='admin') renderAdmin(); if(abaAtual==='crm'){ renderCRM(); if(!LEADS) leadsCarregar(); } if(abaAtual==='garcons'){ garconsCarregar(); maquininhasCarregar(); } if(abaAtual==='saude'){ renderSaude(); carregarAnalises(false); } if(abaAtual==='admin') exportCarregarCfg(); if(abaAtual==='avaliacoes') avRender(); }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
   b.classList.add('active'); $(b.dataset.tab).classList.add('active');
-  abaAtual=b.dataset.tab; renderAba(); carregar();
+  abaAtual=b.dataset.tab; if(abaAtual==='avaliacoes') avAbrir(); renderAba(); carregar();
 });
+
+/* ============ ⭐ AVALIAÇÕES (04/12/2026, Antonio) ============
+   Notas da pergunta do dia seguinte (WhatsApp), só de membros. Abre sempre no padrão: os dois turnos juntos,
+   todas as estrelas, mais recentes primeiro. A média e as contagens acompanham os filtros. */
+let AV=null, avTurno='', avEstrelas=new Set();
+const AV_STATUS={pediu_review:'Recebeu o link do Google', aguardando_motivo:'Esperando dizer o motivo', sem_motivo:'Não disse o motivo', tratativa_pendente:'Comentou — ver com a gestão'};
+function avAbrir(){ avTurno=''; avEstrelas=new Set(); $('avPeriodo').value='30'; $('avOrdem').value='recentes'; avaliacoesCarregar(); }
+async function avaliacoesCarregar(){
+  $('avTabela').innerHTML='<tr><td class="muted">⏳ Carregando avaliações…</td></tr>';
+  const r=await chamar('/admin/avaliacoes');
+  if(!r.ok){ AV=null; $('avTabela').innerHTML='<tr><td class="muted">'+esc(r.erro||'Não carregou.')+'</td></tr>'; return; }
+  AV=r; avRender();
+}
+function avDiaBR(ts){ return new Date(ts).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}); }
+function avNoPeriodo(a,agora){ const p=$('avPeriodo').value; if(p==='tudo') return true; if(p==='hoje') return avDiaBR(a.quandoTs)===avDiaBR(agora); if(p==='ontem') return avDiaBR(a.quandoTs)===avDiaBR(agora-86400000); return a.quandoTs>=agora-(+p)*86400000; }
+function avStars(n){ return '<span class="avstars" title="'+n+' de 5">'+'★★★★★'.slice(0,n)+'<span style="opacity:.25">'+'★★★★★'.slice(n)+'</span></span>'; }
+function avMedia(l){ return l.length? l.reduce((t,a)=>t+a.nota,0)/l.length : null; }
+function avNum(m){ return m==null? '—' : m.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}); }
+function avQuando(ts){ return ts? new Date(ts).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '—'; }
+function avForma(f){ return String(f||'').replace(/credito/g,'crédito').replace(/debito/g,'débito'); }
+function avTurnoSel(k){ avTurno=k; avRender(); }
+function avEstrelaSel(n){ if(n===0) avEstrelas=new Set(); else if(avEstrelas.has(n)) avEstrelas.delete(n); else avEstrelas.add(n); avRender(); }
+function avRender(){
+  if(!AV) return;
+  const agora=Date.now();
+  const noPeriodo=(AV.avaliacoes||[]).filter(a=>avNoPeriodo(a,agora));
+  const base=noPeriodo.filter(a=>!avTurno || a.turno===avTurno);            // período + turno
+  const lista=base.filter(a=>!avEstrelas.size || avEstrelas.has(a.nota));   // + estrelas
+  const nT=(t)=>noPeriodo.filter(a=>a.turno===t).length;
+  $('avTurnos').innerHTML=[['','Os dois turnos',noPeriodo.length],['dia','☀️ Turno do dia (até 17:30)',nT('dia')],['noite','🌙 Turno da noite (depois das 17:30)',nT('noite')]]
+    .map(([k,rot,n])=>'<button class="'+(avTurno===k?'on':'')+'" onclick="avTurnoSel(\''+k+'\')">'+rot+' · '+n+'</button>').join('');
+  const nE=(n)=>base.filter(a=>a.nota===n).length;
+  $('avEstrelas').innerHTML='<button class="'+(avEstrelas.size?'':'on')+'" onclick="avEstrelaSel(0)">Todas · '+base.length+'</button>'+
+    [1,2,3,4,5].map(n=>'<button class="'+(avEstrelas.has(n)?'on':'')+'" onclick="avEstrelaSel('+n+')">'+n+(n===1?' estrela':' estrelas')+' · '+nE(n)+'</button>').join('');
+  const box=(n,l,cor)=>'<div class="segbox"><div class="n"'+(cor?' style="color:'+cor+'"':'')+'>'+n+'</div><div class="l">'+l+'</div></div>';
+  const media=avMedia(lista), mDia=avMedia(noPeriodo.filter(a=>a.turno==='dia')), mNoite=avMedia(noPeriodo.filter(a=>a.turno==='noite'));
+  const baixas=lista.filter(a=>a.nota<=3).length;
+  $('avResumo').innerHTML=box(avNum(media)+(media==null?'':' <span style="font-size:15px">★</span>'),'Média'+((avTurno||avEstrelas.size)?' (com os filtros)':''))+
+    box(lista.length,'Avaliações'+((avTurno||avEstrelas.size)?' (com os filtros)':''))+
+    box(avNum(mDia),'Média do turno do dia')+box(avNum(mNoite),'Média do turno da noite')+
+    box(baixas,'Notas 1 a 3',baixas?'#ff8f8f':'');
+  const maior=Math.max(1,...[1,2,3,4,5].map(nE));
+  $('avBarras').innerHTML=base.length? [5,4,3,2,1].map(n=>{ const q=nE(n); return '<div class="avbar"><span>'+avStars(n)+'</span><span class="tr"><i style="width:'+Math.round(q/maior*100)+'%"></i></span><span class="muted">'+q+' ('+Math.round(q/base.length*100)+'%)</span></div>'; }).join('') : '';
+  const ord=$('avOrdem').value;
+  const l=lista.slice().sort((a,b)=> ord==='antigas'? a.quandoTs-b.quandoTs : ord==='nota_menor'? (a.nota-b.nota)||(b.quandoTs-a.quandoTs) : ord==='nota_maior'? (b.nota-a.nota)||(b.quandoTs-a.quandoTs) : b.quandoTs-a.quandoTs);
+  const turnoTxt={dia:'☀️ dia',noite:'🌙 noite'};
+  $('avTabela').innerHTML=l.length? '<tr><th>Nota recebida em</th><th>Nota</th><th>Cliente</th><th>Compra avaliada</th><th>Comentário</th><th>Situação</th></tr>'+
+    l.map(a=>{ const com=[a.textoDaNota,a.comentario].filter(Boolean).map(esc).join('<br>');
+      return '<tr><td class="avq">'+avQuando(a.quandoTs)+'</td><td class="avq">'+avStars(a.nota)+' <b>'+a.nota+'</b></td>'+
+      '<td><b>'+esc(a.nome||'—')+'</b>'+(a.telefone?'<br><span class="muted" style="white-space:nowrap">'+esc(fmtTel(a.telefone))+'</span>':'')+'</td>'+
+      '<td class="avq">'+(a.compraTs? avQuando(a.compraTs)+' <span class="avturno">'+turnoTxt[a.turno]+'</span>'+(a.compraValor?'<br><span class="muted">'+brl(a.compraValor)+(a.compraForma?' · '+esc(avForma(a.compraForma)):'')+'</span>':'') : '<span class="muted">sem a hora da compra</span>')+'</td>'+
+      '<td style="min-width:200px">'+(com||'<span class="muted">—</span>')+'</td><td class="muted">'+esc(AV_STATUS[a.status]||a.status||'')+'</td></tr>'; }).join('')
+    : '<tr><td class="muted">Nenhuma avaliação com esses filtros.</td></tr>';
+  const semHora=noPeriodo.filter(a=>!a.turno).length;
+  $('avNota').textContent='Turno do dia = compra até '+(AV.corteTurno||'17:30')+'; turno da noite = depois disso, inclusive a madrugada (até 5h). '+
+    (semHora? semHora+' avaliação(ões) do período não têm a hora da compra: aparecem em "Os dois turnos", mas não em um turno só. ':'')+
+    (AV.semConta? AV.semConta+' nota(s) antiga(s) sem conta do Clube ficaram de fora. ':'')+(AV.deTeste? AV.deTeste+' de conta de teste também. ':'');
+}
 
 /* ============ ADMIN ============ */
 const CURTO_MAX=14;
