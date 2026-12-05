@@ -808,11 +808,14 @@ function desenharPremios(lista){
     // já tem código vivo? mostra direto — não faz o cliente clicar de novo
     const codigoVivo = p.codigo && p.codigoExpiraTs && p.codigoExpiraTs > Date.now();
 
-    // Prêmio da roleta só vale na PRÓXIMA visita: libera às 10:30 do dia
-    // seguinte, junto com a mensagem no WhatsApp. Aqui ele aparece desde já —
+    // Prêmio da roleta só vale na PRÓXIMA visita: desde 05/12/2026 libera à
+    // meia-noite (00:00 do dia seguinte; antes era 10:30, junto com a mensagem). Aqui ele aparece desde já —
     // a pessoa vê o que ganhou — mas com o botão inativo e a data à vista, pra
     // ninguém tentar resgatar e levar um "não" sem entender.
     const preso = p.liberadoTs && p.liberadoTs > Date.now();
+    // 05/12/2026: hora só aparece se não for meia-noite (prêmios antigos 10:30, eventos)
+    function horaLib(ts) { const d = new Date(ts - 3 * 3600000); const h = d.getUTCHours(), m = d.getUTCMinutes();
+      return (h === 0 && m === 0) ? '' : ', às ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); }
 
     // Brinde com 2 opções (ex.: chopp OU refrigerante): a pessoa escolhe uma
     // ANTES de o código existir — é o que faz a comanda sair certa no balcão.
@@ -824,7 +827,7 @@ function desenharPremios(lista){
       '<div class="prazo ' + pz.classe + '">🕒 ' + pz.txt + '</div>' +
       (p.semConsumo ? '<div class="escolhido">✅ <b>De graça</b>: não precisa de consumo.</div>' : '') +   /* 25/11: presente de evento */
       (preso
-        ? '<button disabled>🔒 Será liberado em ' + fmtData(p.liberadoTs) + ', às 10:30</button>' +
+        ? '<button disabled>🔒 Liberado a partir de ' + fmtData(p.liberadoTs) + horaLib(p.liberadoTs) + '</button>' +
           '<div class="vazio" style="font-size:12px;padding:10px 0 0">' +
           (p.origem === 'presente'   /* 25/11: presente de evento com data marcada */
             ? 'Seu presente fica guardado aqui e abre nesse dia' + (p.validadeTs ? (fmtPrazo(p.validadeTs) === fmtData(p.liberadoTs) ? ' (vale só nesse dia)' : ' (vale até ' + fmtPrazo(p.validadeTs) + ')') : '') + '.'
