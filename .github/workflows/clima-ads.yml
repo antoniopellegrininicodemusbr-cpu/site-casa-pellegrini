@@ -4,11 +4,19 @@ name: clima-ads
 on:
   schedule:
     - cron: "7 0 * * *"    # 00:07 UTC = 21h07 BRT: decide na noite ANTERIOR, pro dia seguinte. O agendador do GitHub atrasa 4-7h em TODOS os workflows deste repo (medido 30/09), entao rodar de noite e o que garante decisao antes das 10h BRT
+    # 05/12/2026 (Antonio): 2 crons de SEGURANCA. Em 01-03/12 o agendador atrasou 15h e 21h e pulou 1 dia.
+    # O script e idempotente por dia alvo (re-run sobrescreve) e, em run agendado, NAO faz nada entre 10h e 20h BRT
+    # (senao aplicaria o clima de amanha no horario de hoje). Quem chegar primeiro antes das 10h decide o dia.
+    - cron: "7 6 * * *"    # 06:07 UTC = 03h07 BRT
+    - cron: "7 10 * * *"   # 10:07 UTC = 07h07 BRT
   workflow_dispatch:
     inputs:
       dry_run:
         description: "true = so mostra o que faria"
         default: "false"
+concurrency:
+  group: clima-ads   # runs atrasados que chegam juntos rodam em fila, nunca ao mesmo tempo
+  cancel-in-progress: false
 jobs:
   clima:
     runs-on: ubuntu-latest
@@ -29,4 +37,5 @@ jobs:
           git config user.email "clima-bot@users.noreply.github.com"
           git add data/clima-state.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "clima-ads: estado do dia [skip ci]"
+          git pull --rebase origin main || true
           git push
