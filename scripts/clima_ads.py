@@ -44,6 +44,7 @@ FRIO_TMAX, CALOR_TMAX = 19.0, 24.0
 CHUVA_PROB, CHUVA_MM = 70, 8.0
 TETO_CHUVA_FRIO = 23.0  # 23/11/2026: chuva so vira FRIO se o dia tambem for fresco
 ABRE_HORA = 10  # hora BRT em que os conjuntos abrem
+FECHA_JANELA_TARDE = 20  # 05/12/2026: run AGENDADO entre ABRE_HORA e esta hora (BRT) nao faz nada
 FILA = "data/esteira-fila.json"
 STATE = "data/clima-state.json"
 TOKEN = os.environ.get("META_ADS_TOKEN") or os.environ.get("IG_ACCESS_TOKEN") or ""
@@ -130,6 +131,14 @@ def fb_set(aid, status):
 
 def main():
     if not TOKEN: sys.exit("sem token Meta (META_ADS_TOKEN/IG_ACCESS_TOKEN)")
+    # 05/12/2026 (Antonio): com 3 crons (21h07, 03h07, 07h07 BRT) e o agendador do GitHub atrasando
+    # ate 21h, um run agendado que cai entre 10h e 20h BRT aplicaria o clima de AMANHA no horario de
+    # HOJE (caso 02/12: caldo rodou no V-Noite num dia de 28 C). Nessa faixa o run agendado nao faz
+    # nada; o proximo cron decide. workflow_dispatch (disparo manual) continua rodando a qualquer hora.
+    hora_brt = (datetime.now(timezone.utc) - timedelta(hours=3)).hour
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and ABRE_HORA <= hora_brt < FECHA_JANELA_TARDE:
+        print(f"run agendado as {hora_brt}h BRT (entre {ABRE_HORA}h e {FECHA_JANELA_TARDE}h): nada a fazer, o proximo cron decide")
+        return
     alvo = dia_alvo()
     alvo_s = alvo.strftime("%Y-%m-%d")
     agora_brt = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
