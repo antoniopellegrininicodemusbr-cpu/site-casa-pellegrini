@@ -712,8 +712,9 @@ let db=vazio(), carregado=false, abaAtual='admin';
 async function iniciarApp(nome){
   mostrar('app'); $('quem').textContent='👤 '+(nome||'');
   await carregar();
-  carregarAlertasDobro();
-  if(!window._dobroTimer) window._dobroTimer=setInterval(carregarAlertasDobro, 5*60*1000);
+  /* 05/12/2026 (Antonio): com a 0.3.6 nas máquinas, o aviso de cobrança em dobro saiu do painel.
+     O servidor continua detectando e o Augusto recebe tudo em alertas_cobranca_dobro.csv (exportação);
+     se houver reclamação, ele confere por lá. Pra voltar a mostrar, é só chamar carregarAlertasDobro() aqui. */
 }
 /* ---------------- 🚨 cobrança em dobro (20/11/2026) ----------------
    A maquininha mostrou erro, a Stone aprovou e o garçom cobrou de novo (15/11 e 19/11).
