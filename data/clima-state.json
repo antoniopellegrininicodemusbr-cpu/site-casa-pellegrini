@@ -1,35 +1,18 @@
 {
  "pausados_por_clima": [
-  "120257010545790460",
   "120257010551270460",
   "120257169425120460"
  ],
- "ultimo_veredito": "FRIO",
- "ultima_execucao": "47494146892",
+ "ultimo_veredito": "AMENO",
+ "ultima_execucao": "47621844190",
  "ultimo_clima": {
-  "data": "2026-12-05",
-  "tmax": 21.0,
-  "chuva_mm": 18.8,
+  "data": "2026-12-06",
+  "tmax": 20.3,
+  "chuva_mm": 7.7,
   "chuva_prob": null,
   "fonte": "met.no"
  },
  "historico": [
-  {
-   "data": "2026-10-06",
-   "veredito": "CALOR",
-   "tmax": 24.3,
-   "chuva_mm": 6.8,
-   "chuva_prob": null,
-   "fonte": "met.no",
-   "acoes": [
-    "pausou 120255084584690460"
-   ],
-   "pausados_apos": [
-    "120255084584690460"
-   ],
-   "executado_em": "2026-10-06 03:09",
-   "run_id": "37422183017"
-  },
   {
    "data": "2026-10-07",
    "veredito": "CALOR",
@@ -946,6 +929,24 @@
    ],
    "executado_em": "2026-12-05 04:27",
    "run_id": "47494146892"
+  },
+  {
+   "data": "2026-12-06",
+   "veredito": "AMENO",
+   "tmax": 20.3,
+   "chuva_mm": 7.7,
+   "chuva_prob": null,
+   "chuva_forte": false,
+   "fonte": "met.no",
+   "acoes": [
+    "reativou 120257010545790460"
+   ],
+   "pausados_apos": [
+    "120257010551270460",
+    "120257169425120460"
+   ],
+   "executado_em": "2026-12-06 04:14",
+   "run_id": "47621844190"
   }
  ]
 }
