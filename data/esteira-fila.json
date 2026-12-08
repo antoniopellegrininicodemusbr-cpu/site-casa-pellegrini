@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-07",
+ "atualizado_em": "2026-12-08",
  "total": 373,
  "registros": [
   {
@@ -4549,18 +4549,18 @@
    "media_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DKxBRC5MUKy/",
    "caption": "Esses 3 coaches de relacionamento sabem muito!  #RestaurantePetropolis #BarPetropolis #CentroHistoricoPetropolis #AlmocoExecutivo #hamburgueria",
-   "status": "APROVADO_FILA",
+   "status": "EM_TESTE",
    "nota_gemini": "9",
    "motivo_reprova": "",
-   "flags": "gemini_aprovou:sim|sazon:frio|tema:Caldos e aquecedor|legenda_v2:ok",
+   "flags": "gemini_aprovou:sim|sazon:frio|tema:Caldos e aquecedor|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-08",
    "conjunto_sugerido": "noite",
    "data_triagem": "2026-08-21",
-   "data_entrada_teste": "",
+   "data_entrada_teste": "2026-12-08",
    "gasto_teste": "",
    "compras_teste": "",
    "ctr_teste": "",
    "data_veredito": "",
-   "ad_id_promovido": ""
+   "ad_id_promovido": "[V-teste] Coaches Caldo=120257324995240460"
   },
   {
    "media_id": "18084802933667172",
