@@ -5,29 +5,15 @@
   "120257324995240460"
  ],
  "ultimo_veredito": "CALOR",
- "ultima_execucao": "48287151846",
+ "ultima_execucao": "48442862659",
  "ultimo_clima": {
-  "data": "2026-12-09",
-  "tmax": 26.2,
-  "chuva_mm": 5.2,
+  "data": "2026-12-10",
+  "tmax": 27.7,
+  "chuva_mm": 2.5,
   "chuva_prob": null,
   "fonte": "met.no"
  },
  "historico": [
-  {
-   "data": "2026-10-10",
-   "veredito": "CALOR",
-   "tmax": 28.4,
-   "chuva_mm": 2.2,
-   "chuva_prob": null,
-   "fonte": "met.no",
-   "acoes": [],
-   "pausados_apos": [
-    "120255084584690460"
-   ],
-   "executado_em": "2026-10-10 02:39",
-   "run_id": "38028244625"
-  },
   {
    "data": "2026-10-11",
    "veredito": "FRIO",
@@ -957,6 +943,23 @@
    ],
    "executado_em": "2026-12-09 08:01",
    "run_id": "48287151846"
+  },
+  {
+   "data": "2026-12-10",
+   "veredito": "CALOR",
+   "tmax": 27.7,
+   "chuva_mm": 2.5,
+   "chuva_prob": null,
+   "chuva_forte": false,
+   "fonte": "met.no",
+   "acoes": [],
+   "pausados_apos": [
+    "120255084584690460",
+    "120257010544870460",
+    "120257324995240460"
+   ],
+   "executado_em": "2026-12-09 21:47",
+   "run_id": "48442862659"
   }
  ]
 }
