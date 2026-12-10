@@ -1,6 +1,6 @@
 {
  "ultima_fase": "ligar",
- "ultima_execucao": "2026-12-09",
+ "ultima_execucao": "2026-12-10",
  "historico": [
   {
    "data": "2026-11-24",
@@ -109,6 +109,13 @@
    "status_campanha_antes": "ACTIVE",
    "acoes": [],
    "run_id": "48352564159"
+  },
+  {
+   "data": "2026-12-10",
+   "fase": "ligar",
+   "status_campanha_antes": "ACTIVE",
+   "acoes": [],
+   "run_id": "48612897447"
   }
  ]
 }
