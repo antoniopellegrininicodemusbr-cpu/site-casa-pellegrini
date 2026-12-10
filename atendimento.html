@@ -71,6 +71,30 @@
   #resposta button:disabled{opacity:.5;cursor:default}
   #resposta #btn-foto{background:var(--card2);color:var(--txt);border:1px solid var(--linha);padding:0 14px;font-size:20px;font-weight:400}
   #vazio{flex:1;display:flex;align-items:center;justify-content:center;color:var(--txt2);font-size:14px}
+  /* ===== aba 💬 Comentários (10/12/2026) ===== */
+  #cm-sub{display:none;gap:6px;padding:8px 10px;border-bottom:1px solid var(--linha)}
+  #cm-sub button{background:var(--card2);color:var(--txt2);border:1px solid var(--linha);border-radius:14px;padding:4px 10px;font-size:12px;cursor:pointer}
+  #cm-sub button.ativo{background:var(--txt2);color:#14100c;border-color:var(--txt2);font-weight:600}
+  .cm-nada{padding:24px 16px;color:var(--txt2);font-size:13px;text-align:center;line-height:1.5}
+  #coment{display:none;flex:1;flex-direction:column;overflow-y:auto;padding:16px;gap:12px}
+  body.vendo-coment #chat-topo,body.vendo-coment #mensagens,body.vendo-coment #resposta{display:none}
+  body.vendo-coment #coment{display:flex}
+  #cm-detalhe{display:flex;flex-direction:column;gap:12px}
+  .cm-aviso{background:#3a2a12;border:1px solid #e8933a;color:#ffd9a8;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+  .cm-card{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+  .cm-card h3{font-size:11px;color:var(--txt2);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .cm-texto{font-size:16px;white-space:pre-wrap;word-break:break-word}
+  .cm-linha{font-size:13px;color:var(--txt2);margin-top:6px;line-height:1.5}
+  .cm-linha b{color:var(--txt);font-weight:600}
+  .cm-card a{color:#8ec5ff}
+  #coment textarea{width:100%;background:var(--card2);border:1px solid var(--linha);border-radius:10px;color:var(--txt);padding:10px;font-size:14px;resize:vertical;min-height:70px}
+  .cm-botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .cm-botoes button,#cm-voltar{background:var(--card2);color:var(--txt);border:1px solid var(--linha);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .cm-botoes button.pri{background:var(--ouro);color:#14100c;border-color:var(--ouro)}
+  .cm-botoes button.perigo{border-color:var(--verm);color:#ff9d90}
+  .cm-botoes button:disabled{opacity:.45;cursor:default}
+  #cm-msg{font-size:13px;min-height:18px;color:var(--verde)}
+  #cm-msg.erro{color:#ff9d90}
   /* ===== login ===== */
   #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:10}
   #login input{background:var(--card2);border:1px solid var(--linha);border-radius:10px;color:var(--txt);padding:12px 16px;font-size:15px;width:280px;text-align:center}
@@ -147,6 +171,11 @@
       <button data-f="aguardando_confirmacao"><span data-i18n="f_aguardando_confirmacao">🟣 Reservas</span> <span class="fbadge" id="fb-aguardando_confirmacao"></span></button>
       <button data-f="respondida" data-i18n-title="f_respondida_title" title="Já respondidas — pelo bot ou por um atendente"><span data-i18n="f_respondida">🟢 Resolvidas</span></button>
       <button data-f="fechada"><span data-i18n="f_fechada">Fechadas</span></button>
+      <button data-f="comentarios" title="Comentários públicos dos posts do Instagram que esperam um atendente">💬 Comentários <span class="fbadge" id="fb-comentarios"></span></button>
+    </div>
+    <div id="cm-sub">
+      <button data-cm="pendentes" class="ativo">Esperando atendente</button>
+      <button data-cm="todos">Todos (o que o robô fez)</button>
     </div>
     <div id="conversas"></div>
   </div>
@@ -173,6 +202,34 @@
       <button id="btn-foto" onclick="document.getElementById('arquivo-foto').click()"
               data-i18n-title="foto_title" title="Enviar uma foto ao cliente">📷</button>
       <button id="enviar" onclick="responder()" data-i18n="enviar" data-i18n-title="enviar_title" title="Enviar a resposta ao cliente">Enviar</button>
+    </div>
+    <!-- 10/12/2026: aba Comentários (comentário PÚBLICO de post — não é conversa privada) -->
+    <div id="coment">
+      <button id="cm-voltar" onclick="fecharComent()" style="display:none;align-self:flex-start">← Voltar</button>
+      <div id="cm-vazio" class="cm-nada">Selecione um comentário na lista.</div>
+      <div id="cm-detalhe" style="display:none">
+        <div class="cm-aviso">💬 <b>Isto é um comentário PÚBLICO num post do Instagram</b> — não é conversa privada. O que você mandar em “Responder em público” aparece pra todo mundo embaixo do post.</div>
+        <div id="cm-corpo"></div>
+        <div class="cm-card">
+          <h3>Responder</h3>
+          <textarea id="cm-texto" placeholder="Escreva a resposta…"></textarea>
+          <div class="cm-botoes">
+            <button class="pri" id="cm-b-pub" onclick="acaoComent('responder_publico')">💬 Responder em público</button>
+            <button id="cm-b-dm" onclick="acaoComent('responder_direct')">📩 Responder no direct</button>
+          </div>
+          <div class="cm-linha" id="cm-dm-dica"></div>
+        </div>
+        <div class="cm-card">
+          <h3>Outras ações</h3>
+          <div class="cm-botoes">
+            <button id="cm-b-ocultar" onclick="acaoComent('ocultar')">🙈 Ocultar</button>
+            <button id="cm-b-apagar" class="perigo" onclick="apagarComent()">🗑 Apagar</button>
+            <button id="cm-b-resolver" onclick="acaoComent('resolver')">✓ Resolver sem responder</button>
+          </div>
+          <div class="cm-linha">Ocultar esconde o comentário do público e dá pra voltar atrás. Apagar não tem volta.</div>
+        </div>
+        <div id="cm-msg"></div>
+      </div>
     </div>
   </div>
 </main>
@@ -458,6 +515,7 @@ function atualizarBadgesFiltro(){
 }
 
 function desenharLista(){
+  if (filtro === "comentarios"){ desenharComentarios(); return; }
   const el = $("conversas"); el.innerHTML = "";
   conversas
     // 🙋 Precisa humano é a fila única de "tem gente esperando": inclui as
@@ -716,7 +774,154 @@ $("texto").addEventListener("keydown", (e) => {
 document.querySelectorAll("#filtros button").forEach((b) => {
   b.onclick = () => {
     document.querySelectorAll("#filtros button").forEach((x) => x.classList.remove("ativo"));
-    b.classList.add("ativo"); filtro = b.dataset.f; desenharLista();
+    b.classList.add("ativo"); filtro = b.dataset.f;
+    // aba Comentários: troca a área da direita pelo painel do comentário
+    const cm = filtro === "comentarios";
+    $("cm-sub").style.display = cm ? "flex" : "none";
+    document.body.classList.toggle("vendo-coment", cm);
+    if (cm){ document.body.classList.remove("vendo-chat"); cmSel = null; desenharComent(); carregarComentarios(); }
+    desenharLista();
+  };
+});
+
+// ===================== ABA 💬 COMENTÁRIOS (10/12/2026) =====================
+// Comentários públicos dos posts que o robô NÃO resolveu sozinho (reclamação,
+// pergunta sem resposta). Ficam separados das conversas pra ninguém achar que
+// é papo privado. Daqui dá pra responder em público, mandar 1 mensagem no
+// direct, ocultar, apagar ou só marcar como resolvido.
+let cmPend = [], cmTodos = [], cmVer = "pendentes", cmSel = null, cmUltimo = null, cmPendAntes = null, cmArmado = 0;
+const cmHora = (t) => (t && t._seconds) ? new Date(t._seconds * 1000).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}) : "";
+function cmAtual(){
+  const c = cmPend.find((x) => x.id === cmSel) || cmTodos.find((x) => x.id === cmSel) ||
+    (cmUltimo && cmUltimo.id === cmSel ? cmUltimo : null);
+  if (c) cmUltimo = c;
+  return c;
+}
+function cmEstado(c){
+  if (c.apagado) return ["fechada", "apagado"];
+  if (c.pendente) return ["precisa_humano", "esperando"];
+  if (c.oculto) return ["fechada", "oculto"];
+  if (c.respostaHumana || c.publicaEnviada || (c.dmEnviada && c.dmPor === "atendente")) return ["respondida", "respondido"];
+  if (c.publicarEm) return ["aguardando_confirmacao", "na espera"];
+  return ["fechada", c.acao ? "quieto" : "sem resposta"];
+}
+async function carregarComentarios(todosTambem){
+  try{
+    const r = await fetch(API + "/comentarios?pendentes=1", {headers: headers()});
+    if (!r.ok) throw new Error(r.status);
+    cmPend = ((await r.json()).comentarios || []).filter((x) => x.pendente === true);
+    if (todosTambem || (filtro === "comentarios" && cmVer === "todos")){
+      const r2 = await fetch(API + "/comentarios?limite=80", {headers: headers()});
+      if (r2.ok) cmTodos = (await r2.json()).comentarios || [];
+    }
+    const el = $("fb-comentarios");
+    el.textContent = cmPend.length || ""; el.style.display = cmPend.length ? "inline-block" : "none";
+    if (cmPendAntes !== null && cmPend.length > cmPendAntes) tocarAlerta();
+    cmPendAntes = cmPend.length;
+    if (filtro === "comentarios"){ desenharComentarios(); if (cmSel) desenharComent(); }
+  }catch(e){ /* tenta de novo no próximo ciclo */ }
+}
+function desenharComentarios(){
+  const el = $("conversas"); el.innerHTML = "";
+  const lista = cmVer === "pendentes" ? cmPend : cmTodos;
+  if (!lista.length){
+    el.innerHTML = '<div class="cm-nada">' + (cmVer === "pendentes" ?
+      "Nenhum comentário esperando atendente 🎉<br>Aqui aparecem reclamações e perguntas que o robô não soube responder." :
+      "Nenhum comentário por aqui ainda.") + "</div>";
+    return;
+  }
+  lista.forEach((c) => {
+    const st = cmEstado(c);
+    const div = document.createElement("div");
+    div.className = "conv" + (c.id === cmSel ? " sel" : "");
+    div.innerHTML =
+      '<div class="topo"><span class="nome">@' + esc(c.username || "?") + '</span>' +
+      '<span class="badge b-' + st[0] + '">' + st[1] + "</span></div>" +
+      '<div class="previa">' + esc(c.texto || "") + "</div>" +
+      '<div class="meta"><span class="canal instagram">💬 comentário' + (c.categoria ? " · " + esc(c.categoria) : "") +
+      "</span><span>" + tempoRel(c.criadoEm) + "</span></div>";
+    div.onclick = () => abrirComent(c.id);
+    el.appendChild(div);
+  });
+}
+function abrirComent(id){
+  cmSel = id; cmArmado = 0;
+  $("cm-texto").value = ""; cmMsg("");
+  document.body.classList.add("vendo-coment", "vendo-chat");
+  if (window.innerWidth <= 700) $("cm-voltar").style.display = "block";
+  desenharComentarios(); desenharComent();
+}
+function fecharComent(){ document.body.classList.remove("vendo-chat"); cmSel = null; desenharComent(); desenharComentarios(); }
+function cmMsg(t, erro){ const el = $("cm-msg"); el.textContent = t || ""; el.className = erro ? "erro" : ""; }
+function desenharComent(){
+  const c = cmSel ? cmAtual() : null;
+  $("cm-vazio").style.display = c ? "none" : "block";
+  $("cm-detalhe").style.display = c ? "flex" : "none";
+  if (!c) return;
+  const q = (t) => "“" + esc(t || "") + "”";
+  let robo = "";
+  if (c.dmEnviada) robo += '<div class="cm-linha">📩 <b>' + (c.dmPor === "atendente" ? "Atendente mandou no direct" : "O robô mandou no direct") + ":</b> " + q(c.dmTexto || c.dmInfo) + "</div>";
+  else if (c.dmErro) robo += '<div class="cm-linha">📩 A mensagem no direct <b>falhou</b>.</div>';
+  if (c.respostaHumana) robo += '<div class="cm-linha">💬 <b>Atendente respondeu em público:</b> ' + q(c.respostaHumana) + "</div>";
+  else if (c.publicaEnviada) robo += '<div class="cm-linha">💬 <b>O robô respondeu em público:</b> ' + q(c.respostaSugerida) + "</div>";
+  else if (c.publicarEm) robo += '<div class="cm-linha">⏳ <b>Resposta pública do robô na espera</b> (sai às ' + cmHora(c.publicarEm) + "): " + q(c.respostaSugerida) + "</div>";
+  else robo += '<div class="cm-linha">💬 <b>Sem resposta pública.</b> ' + (c.categoria === "reclamacao" ? "Reclamação o robô não responde em público." :
+    c.acao ? esc(c.acao) + "." : c.pendente ? "O robô não tinha a informação pra responder." : "") + "</div>";
+  if (c.oculto) robo += '<div class="cm-linha">🙈 <b>Comentário oculto</b> (não aparece pro público).</div>';
+  if (c.apagado) robo += '<div class="cm-linha">🗑 <b>Comentário apagado.</b></div>';
+  $("cm-corpo").innerHTML =
+    '<div class="cm-card"><h3>Comentário de @' + esc(c.username || "?") + " · " + tempoRel(c.criadoEm) + "</h3>" +
+    '<div class="cm-texto">' + esc(c.texto || "") + "</div>" +
+    '<div class="cm-linha">' + (c.permalink ? '<a href="' + esc(c.permalink) + '" target="_blank" rel="noopener">Abrir o post no Instagram ↗</a>' : "Post: " + esc(c.mediaId || "?")) +
+    (c.parentId ? " · resposta dentro de outro comentário" : "") + "</div></div>" +
+    '<div class="cm-card" style="margin-top:12px"><h3>O que já foi feito</h3>' + robo + "</div>";
+  const morto = !!c.apagado;
+  $("cm-b-pub").disabled = morto;
+  $("cm-b-dm").disabled = morto || !!c.dmEnviada;
+  $("cm-dm-dica").textContent = c.dmEnviada ?
+    "O Instagram só deixa 1 mensagem no direct por comentário — essa já foi. Se a pessoa responder, a conversa aparece nas conversas normais." :
+    "No direct: só 1 mensagem por comentário, até 7 dias depois dele. Se a pessoa responder, a conversa continua nas conversas normais.";
+  $("cm-b-ocultar").disabled = morto;
+  $("cm-b-ocultar").textContent = c.oculto ? "👁 Mostrar de novo" : "🙈 Ocultar";
+  $("cm-b-apagar").disabled = morto;
+  $("cm-b-apagar").textContent = cmArmado ? "Clique de novo pra apagar de vez" : "🗑 Apagar";
+  $("cm-b-resolver").disabled = morto;
+  $("cm-b-resolver").textContent = c.pendente ? "✓ Resolver sem responder" : "↩ Voltar pra fila";
+}
+function apagarComent(){
+  if (!cmArmado){
+    cmArmado = Date.now(); desenharComent();
+    setTimeout(() => { if (cmArmado && Date.now() - cmArmado > 3800){ cmArmado = 0; desenharComent(); } }, 4000);
+    return;
+  }
+  cmArmado = 0; acaoComent("apagar");
+}
+async function acaoComent(acao){
+  const c = cmAtual(); if (!c) return;
+  if (acao === "ocultar" && c.oculto) acao = "mostrar";
+  if (acao === "resolver" && !c.pendente) acao = "reabrir";
+  const texto = $("cm-texto").value.trim();
+  if ((acao === "responder_publico" || acao === "responder_direct") && !texto){ cmMsg("Escreva a resposta primeiro.", true); return; }
+  const botoes = document.querySelectorAll("#coment .cm-botoes button");
+  botoes.forEach((b) => { b.disabled = true; });
+  cmMsg("Enviando…");
+  try{
+    const r = await fetch(API + "/comentarios/acao", {method:"POST", headers: headers({"Content-Type":"application/json"}), body: JSON.stringify({id: c.id, acao: acao, texto: texto})});
+    if (r.status === 404){ cmMsg("O servidor ainda não foi atualizado pra essa função.", true); return; }
+    const j = await r.json();
+    if (!j.ok){ cmMsg("Não deu certo: " + (j.erro || "erro"), true); return; }
+    if (acao.indexOf("responder") === 0) $("cm-texto").value = "";
+    cmMsg({responder_publico:"Resposta publicada embaixo do comentário.", responder_direct:"Mensagem enviada no direct.",
+      ocultar:"Comentário oculto.", mostrar:"Comentário visível de novo.", apagar:"Comentário apagado.",
+      resolver:"Marcado como resolvido.", reabrir:"Voltou pra fila."}[acao] || "Feito.");
+    await carregarComentarios(true);
+  }catch(e){ cmMsg("Sem conexão — tente de novo.", true); }
+  finally{ desenharComent(); }
+}
+document.querySelectorAll("#cm-sub button").forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll("#cm-sub button").forEach((x) => x.classList.remove("ativo"));
+    b.classList.add("ativo"); cmVer = b.dataset.cm; carregarComentarios(); desenharComentarios();
   };
 });
 
@@ -727,6 +932,8 @@ function ciclo(){
   atualizarBotBadge();
   carregarConexao();
   setInterval(carregarConversas, 10000);
+  carregarComentarios();
+  setInterval(carregarComentarios, 20000);
   setInterval(() => { if (convSel) carregarMensagens(); }, 10000);
 }
 
