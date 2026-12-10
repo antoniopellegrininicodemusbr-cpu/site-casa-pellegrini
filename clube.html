@@ -87,11 +87,12 @@ window.cpOrigem=function(){try{var o=JSON.parse(sessionStorage.getItem('cp_orige
         // Destino final (VIRADA 02/11/2026): cadastro do Clube proprio (/cadastro → Entrar / Me cadastrar)
         var OFERTA = "/cadastro";
 
-        // 1) Lê os UTMs que chegaram na /clube (ex: vindo do ManyChat)
+        // 1) Lê os UTMs que chegaram na /clube. Sem UTM = entrou direto pelo link
+        //    (10/12/2026: o padrão era manychat/whatsapp; o ManyChat foi desligado)
         var p = new URLSearchParams(window.location.search);
         var utm = {
-            utm_source:   p.get("utm_source")   || "manychat",
-            utm_medium:   p.get("utm_medium")   || "whatsapp",
+            utm_source:   p.get("utm_source")   || "direto",
+            utm_medium:   p.get("utm_medium")   || "link",
             utm_campaign: p.get("utm_campaign") || "clube",
             utm_content:  p.get("utm_content")  || "",
             utm_term:     p.get("utm_term")     || ""
