@@ -39,7 +39,7 @@
   .conv .previa{font-size:12px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .conv .meta{font-size:11px;color:var(--txt2);display:flex;gap:8px}
   .canal{font-weight:600}
-  .canal.whatsapp{color:var(--verde)} .canal.instagram{color:var(--roxo)} .canal.facebook{color:var(--azul)}
+  .canal.whatsapp{color:var(--verde)} .canal.instagram{color:var(--roxo)} .canal.facebook{color:var(--azul)} .canal.threads{color:var(--txt)}
   .naoLidas{background:var(--verm);color:#fff;border-radius:50%;min-width:18px;height:18px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
   /* ===== chat ===== */
   #chat{flex:1;display:flex;flex-direction:column;background:var(--bg)}
@@ -171,7 +171,7 @@
       <button data-f="aguardando_confirmacao"><span data-i18n="f_aguardando_confirmacao">🟣 Reservas</span> <span class="fbadge" id="fb-aguardando_confirmacao"></span></button>
       <button data-f="respondida" data-i18n-title="f_respondida_title" title="Já respondidas — pelo bot ou por um atendente"><span data-i18n="f_respondida">🟢 Resolvidas</span></button>
       <button data-f="fechada"><span data-i18n="f_fechada">Fechadas</span></button>
-      <button data-f="comentarios" title="Comentários públicos dos posts do Instagram e do Facebook que esperam um atendente">💬 Comentários <span class="fbadge" id="fb-comentarios"></span></button>
+      <button data-f="comentarios" title="Comentários públicos dos posts do Instagram, do Facebook e do Threads que esperam um atendente">💬 Comentários <span class="fbadge" id="fb-comentarios"></span></button>
     </div>
     <div id="cm-sub">
       <button data-cm="pendentes" class="ativo">Esperando atendente</button>
@@ -208,7 +208,7 @@
       <button id="cm-voltar" onclick="fecharComent()" style="display:none;align-self:flex-start">← Voltar</button>
       <div id="cm-vazio" class="cm-nada">Selecione um comentário na lista.</div>
       <div id="cm-detalhe" style="display:none">
-        <div class="cm-aviso">💬 <b>Isto é um comentário PÚBLICO num post do Instagram ou do Facebook</b> — não é conversa privada. O que você mandar em “Responder em público” aparece pra todo mundo embaixo do post.</div>
+        <div class="cm-aviso">💬 <b>Isto é um comentário PÚBLICO num post do Instagram, do Facebook ou do Threads</b> — não é conversa privada. O que você mandar em “Responder em público” aparece pra todo mundo embaixo do post.</div>
         <div id="cm-corpo"></div>
         <div class="cm-card">
           <h3>Responder</h3>
@@ -838,14 +838,14 @@ function desenharComentarios(){
       '<div class="topo"><span class="nome">' + cmQuem(c) + '</span>' +
       '<span class="badge b-' + st[0] + '">' + st[1] + "</span></div>" +
       '<div class="previa">' + esc(c.texto || "") + "</div>" +
-      '<div class="meta"><span class="canal ' + (c.canal === "facebook" ? "facebook" : "instagram") + '">💬 comentário' + (c.canal === "facebook" ? " · Facebook" : "") + (c.categoria ? " · " + esc(c.categoria) : "") +
+      '<div class="meta"><span class="canal ' + (c.canal === "facebook" ? "facebook" : c.canal === "threads" ? "threads" : "instagram") + '">💬 comentário' + (c.canal === "facebook" ? " · Facebook" : c.canal === "threads" ? " · Threads" : "") + (c.categoria ? " · " + esc(c.categoria) : "") +
       "</span><span>" + tempoRel(c.criadoEm) + "</span></div>";
     div.onclick = () => abrirComent(c.id);
     el.appendChild(div);
   });
 }
 // 12/12/2026: comentário do Facebook não tem @ — mostra o nome
-function cmQuem(c){ return c.canal === "facebook" ? "📘 " + esc(c.nome || "?") : "@" + esc(c.username || "?"); }
+function cmQuem(c){ return c.canal === "facebook" ? "📘 " + esc(c.nome || "?") : (c.canal === "threads" ? "🧵 @" : "@") + esc(c.username || "?"); }
 function abrirComent(id){
   cmSel = id; cmArmado = 0;
   $("cm-texto").value = ""; cmMsg("");
@@ -874,18 +874,19 @@ function desenharComent(){
   $("cm-corpo").innerHTML =
     '<div class="cm-card"><h3>Comentário de ' + cmQuem(c) + " · " + tempoRel(c.criadoEm) + "</h3>" +
     '<div class="cm-texto">' + esc(c.texto || "") + "</div>" +
-    '<div class="cm-linha">' + (c.permalink ? '<a href="' + esc(c.permalink) + '" target="_blank" rel="noopener">Abrir o post no ' + (c.canal === "facebook" ? "Facebook" : "Instagram") + ' ↗</a>' : "Post: " + esc(c.mediaId || "?")) +
+    '<div class="cm-linha">' + (c.permalink ? '<a href="' + esc(c.permalink) + '" target="_blank" rel="noopener">Abrir o post no ' + (c.canal === "facebook" ? "Facebook" : c.canal === "threads" ? "Threads" : "Instagram") + ' ↗</a>' : "Post: " + esc(c.mediaId || "?")) +
     (c.parentId ? " · resposta dentro de outro comentário" : "") + "</div></div>" +
     '<div class="cm-card" style="margin-top:12px"><h3>O que já foi feito</h3>' + robo + "</div>";
   const morto = !!c.apagado;
   $("cm-b-pub").disabled = morto;
-  $("cm-b-dm").disabled = morto || !!c.dmEnviada;
-  $("cm-dm-dica").textContent = c.dmEnviada ?
+  const cmTh = c.canal === "threads";
+  $("cm-b-dm").disabled = morto || !!c.dmEnviada || cmTh;
+  $("cm-dm-dica").textContent = cmTh ? "O Threads não tem mensagem privada — responda em público." : c.dmEnviada ?
     "A Meta só deixa 1 mensagem no direct por comentário — essa já foi. Se a pessoa responder, a conversa aparece nas conversas normais." :
     "No direct: só 1 mensagem por comentário, até 7 dias depois dele. Se a pessoa responder, a conversa continua nas conversas normais.";
-  $("cm-b-ocultar").disabled = morto;
+  $("cm-b-ocultar").disabled = morto || (cmTh && !!c.parentId);
   $("cm-b-ocultar").textContent = c.oculto ? "👁 Mostrar de novo" : "🙈 Ocultar";
-  $("cm-b-apagar").disabled = morto;
+  $("cm-b-apagar").disabled = morto || cmTh;
   $("cm-b-apagar").textContent = cmArmado ? "Clique de novo pra apagar de vez" : "🗑 Apagar";
   $("cm-b-resolver").disabled = morto;
   $("cm-b-resolver").textContent = c.pendente ? "✓ Resolver sem responder" : "↩ Voltar pra fila";
@@ -916,6 +917,7 @@ async function acaoComent(acao){
     cmMsg({responder_publico:"Resposta publicada embaixo do comentário.", responder_direct:"Mensagem enviada no direct.",
       ocultar:"Comentário oculto.", mostrar:"Comentário visível de novo.", apagar:"Comentário apagado.",
       resolver:"Marcado como resolvido.", reabrir:"Voltou pra fila."}[acao] || "Feito.");
+    if (j.aviso) cmMsg(j.aviso);
     await carregarComentarios(true);
   }catch(e){ cmMsg("Sem conexão — tente de novo.", true); }
   finally{ desenharComent(); }
