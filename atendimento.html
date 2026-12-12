@@ -171,7 +171,7 @@
       <button data-f="aguardando_confirmacao"><span data-i18n="f_aguardando_confirmacao">🟣 Reservas</span> <span class="fbadge" id="fb-aguardando_confirmacao"></span></button>
       <button data-f="respondida" data-i18n-title="f_respondida_title" title="Já respondidas — pelo bot ou por um atendente"><span data-i18n="f_respondida">🟢 Resolvidas</span></button>
       <button data-f="fechada"><span data-i18n="f_fechada">Fechadas</span></button>
-      <button data-f="comentarios" title="Comentários públicos dos posts do Instagram que esperam um atendente">💬 Comentários <span class="fbadge" id="fb-comentarios"></span></button>
+      <button data-f="comentarios" title="Comentários públicos dos posts do Instagram e do Facebook que esperam um atendente">💬 Comentários <span class="fbadge" id="fb-comentarios"></span></button>
     </div>
     <div id="cm-sub">
       <button data-cm="pendentes" class="ativo">Esperando atendente</button>
@@ -208,7 +208,7 @@
       <button id="cm-voltar" onclick="fecharComent()" style="display:none;align-self:flex-start">← Voltar</button>
       <div id="cm-vazio" class="cm-nada">Selecione um comentário na lista.</div>
       <div id="cm-detalhe" style="display:none">
-        <div class="cm-aviso">💬 <b>Isto é um comentário PÚBLICO num post do Instagram</b> — não é conversa privada. O que você mandar em “Responder em público” aparece pra todo mundo embaixo do post.</div>
+        <div class="cm-aviso">💬 <b>Isto é um comentário PÚBLICO num post do Instagram ou do Facebook</b> — não é conversa privada. O que você mandar em “Responder em público” aparece pra todo mundo embaixo do post.</div>
         <div id="cm-corpo"></div>
         <div class="cm-card">
           <h3>Responder</h3>
@@ -835,15 +835,17 @@ function desenharComentarios(){
     const div = document.createElement("div");
     div.className = "conv" + (c.id === cmSel ? " sel" : "");
     div.innerHTML =
-      '<div class="topo"><span class="nome">@' + esc(c.username || "?") + '</span>' +
+      '<div class="topo"><span class="nome">' + cmQuem(c) + '</span>' +
       '<span class="badge b-' + st[0] + '">' + st[1] + "</span></div>" +
       '<div class="previa">' + esc(c.texto || "") + "</div>" +
-      '<div class="meta"><span class="canal instagram">💬 comentário' + (c.categoria ? " · " + esc(c.categoria) : "") +
+      '<div class="meta"><span class="canal ' + (c.canal === "facebook" ? "facebook" : "instagram") + '">💬 comentário' + (c.canal === "facebook" ? " · Facebook" : "") + (c.categoria ? " · " + esc(c.categoria) : "") +
       "</span><span>" + tempoRel(c.criadoEm) + "</span></div>";
     div.onclick = () => abrirComent(c.id);
     el.appendChild(div);
   });
 }
+// 12/12/2026: comentário do Facebook não tem @ — mostra o nome
+function cmQuem(c){ return c.canal === "facebook" ? "📘 " + esc(c.nome || "?") : "@" + esc(c.username || "?"); }
 function abrirComent(id){
   cmSel = id; cmArmado = 0;
   $("cm-texto").value = ""; cmMsg("");
@@ -870,16 +872,16 @@ function desenharComent(){
   if (c.oculto) robo += '<div class="cm-linha">🙈 <b>Comentário oculto</b> (não aparece pro público).</div>';
   if (c.apagado) robo += '<div class="cm-linha">🗑 <b>Comentário apagado.</b></div>';
   $("cm-corpo").innerHTML =
-    '<div class="cm-card"><h3>Comentário de @' + esc(c.username || "?") + " · " + tempoRel(c.criadoEm) + "</h3>" +
+    '<div class="cm-card"><h3>Comentário de ' + cmQuem(c) + " · " + tempoRel(c.criadoEm) + "</h3>" +
     '<div class="cm-texto">' + esc(c.texto || "") + "</div>" +
-    '<div class="cm-linha">' + (c.permalink ? '<a href="' + esc(c.permalink) + '" target="_blank" rel="noopener">Abrir o post no Instagram ↗</a>' : "Post: " + esc(c.mediaId || "?")) +
+    '<div class="cm-linha">' + (c.permalink ? '<a href="' + esc(c.permalink) + '" target="_blank" rel="noopener">Abrir o post no ' + (c.canal === "facebook" ? "Facebook" : "Instagram") + ' ↗</a>' : "Post: " + esc(c.mediaId || "?")) +
     (c.parentId ? " · resposta dentro de outro comentário" : "") + "</div></div>" +
     '<div class="cm-card" style="margin-top:12px"><h3>O que já foi feito</h3>' + robo + "</div>";
   const morto = !!c.apagado;
   $("cm-b-pub").disabled = morto;
   $("cm-b-dm").disabled = morto || !!c.dmEnviada;
   $("cm-dm-dica").textContent = c.dmEnviada ?
-    "O Instagram só deixa 1 mensagem no direct por comentário — essa já foi. Se a pessoa responder, a conversa aparece nas conversas normais." :
+    "A Meta só deixa 1 mensagem no direct por comentário — essa já foi. Se a pessoa responder, a conversa aparece nas conversas normais." :
     "No direct: só 1 mensagem por comentário, até 7 dias depois dele. Se a pessoa responder, a conversa continua nas conversas normais.";
   $("cm-b-ocultar").disabled = morto;
   $("cm-b-ocultar").textContent = c.oculto ? "👁 Mostrar de novo" : "🙈 Ocultar";
