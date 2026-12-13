@@ -1,7 +1,26 @@
 {
- "atualizado_em": "2026-12-12",
- "total": 376,
+ "atualizado_em": "2026-12-13",
+ "total": 377,
  "registros": [
+  {
+   "media_id": "18137636917703423",
+   "data_post": "2026-12-12",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dg3eW97P4Ty/",
+   "caption": "1 chopp para quem correr 5 km! 🍻  Mas atenção: se liga nas regras 👇  1) Postar no Instagram nos stories.  2) Usar print da distância registrada no Strava.  3) Marcar @casapellegrini e @cervejariabrewpoint  4) Estar cadastrado em nosso clube  5) Promoção válida dia 13/12, na parte da manhã, das 08h à",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "2.0",
+   "motivo_reprova": "Contém promoção com prazo e data específica na legenda e áudio.",
+   "flags": "gemini_aprovou:nao|datado:promocao_com_prazo|sazon:data_especifica|tema:promoção corrida chopp",
+   "conjunto_sugerido": "",
+   "data_triagem": "2026-12-13",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "18121594193009096",
    "data_post": "2026-12-11",
