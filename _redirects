@@ -21,6 +21,10 @@
 # Cadastro de fornecedor (19/10/2026): formulário pro fornecedor se cadastrar (QR code na loja + bot). Não linkado, noindex.
 /fornecedor   https://us-central1-pellegrini-app.cloudfunctions.net/cotacao/cadastro  200!
 /fornecedor/  https://us-central1-pellegrini-app.cloudfunctions.net/cotacao/cadastro  200!
+# Login com Google do app de contagem e do Cadastros (14/12/2026): o Firebase Auth roda pelo nosso domínio
+# (authDomain casapellegrini.com.br). Sem isso o iPhone (app aberto pelo ícone) perde o login na volta do Google.
+/__/auth/*      https://pellegrini-app.firebaseapp.com/__/auth/:splat      200!
+/__/firebase/*  https://pellegrini-app.firebaseapp.com/__/firebase/:splat  200!
 # Contagem de estoque (26/11/2026): app da equipe (substitui a tela de contagem do Pinch). Não linkado, noindex.
 /contagem/*  https://us-central1-pellegrini-app.cloudfunctions.net/contagem/:splat  200!
 # Cadastros (26/11/2026): itens, receitas e custos — só administradores. Não linkado, noindex.
