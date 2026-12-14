@@ -872,7 +872,11 @@
   "18086310197099146",
   "18073349444673383",
   "18076473197307009",
-  "17893700091507726"
+  "17893700091507726",
+  "18180035947398615",
+  "17952861840156025",
+  "18364279297237903",
+  "18077250962284360"
  ],
  "failed": {
   "18159851395114721": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The req",
@@ -938,10 +942,11 @@
   "17887751706467424": "sem media_url (provavel copyright/indisponivel)",
   "18004403612883356": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user",
   "18109935575510399": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user",
-  "18017063345846159": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user"
+  "18017063345846159": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user",
+  "18104220556969284": "sem media_url (provavel copyright/indisponivel)"
  },
- "day": "2026-12-13",
- "day_count": 5,
+ "day": "2026-12-14",
+ "day_count": 4,
  "failed_historico_21_08": {
   "17978040793056788": "HTTP Error 400: Bad Request",
   "17998537129115430": "HTTP Error 400: Bad Request",
