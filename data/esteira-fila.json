@@ -4628,7 +4628,7 @@
    "status": "EM_TESTE",
    "nota_gemini": "9",
    "motivo_reprova": "",
-   "flags": "gemini_aprovou:sim|sazon:frio|tema:Caldos e aquecedor|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-08",
+   "flags": "gemini_aprovou:sim|sazon:frio_estrito|tema:Caldos e aquecedor|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-08|entrada:resgate_2026-12-08(creative_2034450260558312)|clima_estrito:antonio_2026-12-08(tem aquecedor no video;so em dia frio)",
    "conjunto_sugerido": "noite",
    "data_triagem": "2026-08-21",
    "data_entrada_teste": "2026-12-08",
