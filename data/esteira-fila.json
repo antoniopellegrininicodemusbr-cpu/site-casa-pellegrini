@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-15",
+ "atualizado_em": "2026-12-16",
  "total": 377,
  "registros": [
   {
@@ -4055,18 +4055,18 @@
    "media_type": "CAROUSEL_ALBUM",
    "permalink": "https://www.instagram.com/p/DNq3WDKu-_w/",
    "caption": "1/2 🐓 1/2 🎲\n\n#RestaurantePetropolis #BarPetropolis #CentroHistoricoPetropolis #AlmocoExecutivo\n#hamburgueria",
-   "status": "APROVADO_FILA",
+   "status": "EM_TESTE",
    "nota_gemini": "8",
    "motivo_reprova": "",
-   "flags": "formato:carrossel;triagem:26/08 sessão|legenda_v2:ok",
+   "flags": "formato:carrossel;triagem:26/08 sessão|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-16",
    "conjunto_sugerido": "noite",
    "data_triagem": "2026-08-26",
-   "data_entrada_teste": "",
+   "data_entrada_teste": "2026-12-15",
    "gasto_teste": "",
    "compras_teste": "",
    "ctr_teste": "",
    "data_veredito": "",
-   "ad_id_promovido": ""
+   "ad_id_promovido": "[V-teste] Meio a Meio=120257431085220460"
   },
   {
    "media_id": "18063589748010469",
@@ -4112,18 +4112,18 @@
    "media_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DNTGFxYOkcL/",
    "caption": "Muita gente faz errado...  #RestaurantePetropolis #BarPetropolis #CentroHistoricoPetropolis #AlmocoExecutivo #hamburgueria",
-   "status": "EM_TESTE",
+   "status": "PROMOVIDO",
    "nota_gemini": "9",
    "motivo_reprova": "",
-   "flags": "gemini_aprovou:sim|tema:queda livre e comida|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-11",
+   "flags": "gemini_aprovou:sim|tema:queda livre e comida|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-11|reconciliado:EM_TESTE->PROMOVIDO_2026-12-16",
    "conjunto_sugerido": "qualquer",
    "data_triagem": "2026-08-21",
    "data_entrada_teste": "2026-12-11",
-   "gasto_teste": "",
-   "compras_teste": "",
-   "ctr_teste": "",
-   "data_veredito": "",
-   "ad_id_promovido": "[V-teste] Muita Gente Faz Errado=120257381878970460"
+   "gasto_teste": "25.47",
+   "compras_teste": "7",
+   "ctr_teste": "2.82",
+   "data_veredito": "2026-12-15",
+   "ad_id_promovido": "[V-dia] Muita Gente Faz Errado=120257431081550460"
   },
   {
    "media_id": "18301871848223288",
