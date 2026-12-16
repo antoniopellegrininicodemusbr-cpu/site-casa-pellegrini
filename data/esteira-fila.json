@@ -1,7 +1,26 @@
 {
  "atualizado_em": "2026-12-16",
- "total": 377,
+ "total": 378,
  "registros": [
+  {
+   "media_id": "18439229023150574",
+   "data_post": "2026-12-16",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DhA8Hn-PQ70/",
+   "caption": "Plantão Pelle 📢  #RestaurantePetropolis #BarPetropolis #RestauranteCentroPetropolis #AlmocoExecutivo #HappyHour",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "3.0",
+   "motivo_reprova": "Meme/humor interno de equipe sem apelo comercial direto para anúncio pago",
+   "flags": "gemini_aprovou:nao|tema:meme fofoca restaurante",
+   "conjunto_sugerido": "",
+   "data_triagem": "2026-12-16",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "18137636917703423",
    "data_post": "2026-12-12",
