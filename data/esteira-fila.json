@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-17",
+ "atualizado_em": "2026-12-18",
  "total": 378,
  "registros": [
   {
@@ -3998,18 +3998,18 @@
    "media_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DOGpVTIjvnY/",
    "caption": "Sacanagem isso aqui..  #RestaurantePetropolis #BarPetropolis #CentroHistoricoPetropolis #AlmocoExecutivo #hamburgueria",
-   "status": "APROVADO_FILA",
+   "status": "EM_TESTE",
    "nota_gemini": "9",
    "motivo_reprova": "",
-   "flags": "gemini_aprovou:sim|tema:pastel de marguerita e chopp|legenda_v2:ok",
+   "flags": "gemini_aprovou:sim|tema:pastel de marguerita e chopp|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-18",
    "conjunto_sugerido": "qualquer",
    "data_triagem": "2026-08-21",
-   "data_entrada_teste": "",
+   "data_entrada_teste": "2026-12-18",
    "gasto_teste": "",
    "compras_teste": "",
    "ctr_teste": "",
    "data_veredito": "",
-   "ad_id_promovido": ""
+   "ad_id_promovido": "[V-teste] Pastel Marguerita=120257478121900460"
   },
   {
    "media_id": "18089599072813289",
@@ -4321,18 +4321,18 @@
    "media_type": "REELS",
    "permalink": "https://www.instagram.com/reel/DMgM9PGsMiS/",
    "caption": "Levinho  #RestaurantePetropolis #BarPetropolis #CentroHistoricoPetropolis #AlmocoExecutivo #hamburgueria",
-   "status": "EM_TESTE",
+   "status": "PROMOVIDO",
    "nota_gemini": "9",
    "motivo_reprova": "",
-   "flags": "gemini_aprovou:sim|tema:hambúrguer vegetariano|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-11",
+   "flags": "gemini_aprovou:sim|tema:hambúrguer vegetariano|legenda_v2:ok|reconciliado:APROVADO_FILA->EM_TESTE_2026-12-11|reconciliado:EM_TESTE->PROMOVIDO_2026-12-18",
    "conjunto_sugerido": "noite",
    "data_triagem": "2026-08-21",
    "data_entrada_teste": "2026-12-11",
-   "gasto_teste": "",
-   "compras_teste": "",
-   "ctr_teste": "",
-   "data_veredito": "",
-   "ad_id_promovido": "[V-teste] Levinho Vegetariano=120257381875440460"
+   "gasto_teste": "34.54",
+   "compras_teste": "9",
+   "ctr_teste": "1.13",
+   "data_veredito": "2026-12-18",
+   "ad_id_promovido": "[V-noite] Levinho Vegetariano=120257478116950460"
   },
   {
    "media_id": "18360514909146496",
