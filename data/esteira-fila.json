@@ -1,7 +1,26 @@
 {
- "atualizado_em": "2026-12-18",
- "total": 378,
+ "atualizado_em": "2026-12-19",
+ "total": 379,
  "registros": [
+  {
+   "media_id": "18078101990787656",
+   "data_post": "2026-12-18",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DhGr2DRuCai/",
+   "caption": "Pertinho, a menos de 100m. Bora? Estamos te esperando.   #RestaurantePetropolis #BarPetropolis #RestauranteCentroPetropolis #AlmocoExecutivo #HappyHour",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "2",
+   "motivo_reprova": "O vídeo tem tema natalino explicito (Natal Imperial / iluminação de Natal), sendo um evento com data específica.",
+   "flags": "gemini_aprovou:nao|datado:evento_unico|sazon:data_especifica|tema:Natal Imperial Petropolis",
+   "conjunto_sugerido": "",
+   "data_triagem": "2026-12-19",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "18439229023150574",
    "data_post": "2026-12-16",
