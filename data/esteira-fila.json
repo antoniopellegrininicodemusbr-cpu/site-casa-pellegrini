@@ -1,7 +1,26 @@
 {
- "atualizado_em": "2026-12-21",
- "total": 380,
+ "atualizado_em": "2026-12-22",
+ "total": 381,
  "registros": [
+  {
+   "media_id": "18042666104854454",
+   "data_post": "2026-12-22",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DhQYPK_PyCV/",
+   "caption": "Aquecimento pro natal ✨  #RestaurantePetropolis #BarPetropolis #RestauranteCentroPetropolis #AlmocoExecutivo #HappyHour",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "3.0",
+   "motivo_reprova": "Conteúdo com temática específica de Natal (efeitos visuais, gorro e texto na tela sobre a semana do Natal).",
+   "flags": "gemini_aprovou:nao|datado:evento_unico|sazon:data_especifica|tema:Cerveja no Natal",
+   "conjunto_sugerido": "",
+   "data_triagem": "2026-12-22",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "18047732255836967",
    "data_post": "2026-12-20",
