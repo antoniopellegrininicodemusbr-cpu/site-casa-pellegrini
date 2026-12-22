@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chamados das mesas — Pellegrini</title>
+<style>
+@font-face{font-family:'Pellegrini Display';src:url(fonts/bebas-neue.woff2) format('woff2');font-display:swap}
+:root{--azul:#1B1F3C;--verm:#BD1823;--preto:#181818;--laranja:#FF9E21;--papel:#F6F5F1;--branco:#fff;--display:'Pellegrini Display',Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--azul);color:var(--branco);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{display:flex;align-items:center;gap:18px;padding:14px 24px;background:var(--preto);border-bottom:4px solid var(--verm)}
+header img{height:44px;background:var(--papel);padding:4px 10px}
+header h1{font-family:var(--display);font-weight:400;font-size:40px;letter-spacing:.03em;margin-right:auto}
+#relogio{font-family:var(--display);font-size:40px;color:var(--laranja)}
+#estado{font-size:14px;color:#D8DAE5}
+#estado.off{color:var(--laranja)}
+.bt{border:2px solid var(--branco);padding:8px 14px;font-family:var(--display);font-size:20px;letter-spacing:.03em}
+.bt.on{background:var(--laranja);border-color:var(--laranja);color:var(--azul)}
+main{padding:20px 24px}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ch{background:var(--preto);border-left:10px solid var(--laranja);padding:16px 18px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px}
+.ch .ordem{grid-column:1/-1;font-size:13px;color:#B9BCD0;letter-spacing:.04em;text-transform:uppercase}
+.ch .mesa{font-family:var(--display);font-size:64px;line-height:.9}
+.ch .tipo{grid-column:1;font-family:var(--display);font-size:30px;letter-spacing:.03em;color:var(--laranja)}
+.ch .tempo{grid-row:2/4;grid-column:2;font-family:var(--display);font-size:56px;text-align:right}
+.ch.medio{border-left-color:var(--laranja);background:#2A2418}
+.ch.alto{border-left-color:var(--verm);background:var(--verm)}
+.ch.alto .tipo{color:var(--branco)}
+.vazio{font-family:var(--display);font-size:40px;color:#B9BCD0;text-align:center;padding:80px 0}
+#cfg{max-width:520px;margin:60px auto;background:var(--papel);color:var(--azul);padding:24px}
+#cfg h2{font-family:var(--display);font-weight:400;font-size:34px;margin-bottom:10px}
+#cfg p{margin-bottom:12px}
+#cfg input{width:100%;padding:12px;border:2px solid var(--azul);font:inherit;margin-bottom:12px}
+#cfg .bt{border-color:var(--azul);background:var(--verm);color:var(--branco);border:0}
+.erro{color:var(--verm);font-weight:700}
+.legenda{margin-top:18px;font-size:14px;color:#B9BCD0}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo-sm.webp" alt="Pellegrini">
+  <h1>Chamados das mesas</h1>
+  <span id="estado">conectando…</span>
+  <button class="bt" id="som" type="button">Ativar som</button>
+  <span id="relogio"></span>
+</header>
+<main>
+  <div id="grade"></div>
+  <p class="legenda">Do mais antigo pro mais novo. Laranja: mais de 3 min · Vermelho: mais de 6 min. Some daqui quando o garçom confirma no tablet da mesa com a senha da maquininha.</p>
+</main>
+<div id="cfg" hidden>
+  <h2>Chave do painel</h2>
+  <p>Este painel usa a mesma chave de um tablet (gerada pelo LIBERAR_TABLET no PC do Antonio).</p>
+  <input id="chave" type="password" autocomplete="off" placeholder="TAB-...">
+  <p class="erro" id="cfgErro"></p>
+  <button class="bt" id="gravar" type="button">Gravar</button>
+</div>
+<script>
+/* Painel de chamados das mesas (21/12/2026). Mostra os chamados abertos (garçom, limpar, conta) em ordem de chegada,
+   com o tempo correndo. Lê do servidor do Clube a cada 4 s com uma chave de tablet. Só leitura: quem fecha é o garçom,
+   no tablet da mesa, com a senha da maquininha. */
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API_BASES = window.TABLET_API ? [window.TABLET_API] : ['https://casapellegrini.com.br/api/clube', 'https://clube-pellegrini.web.app'];
+const KEY = 'pellegrini-painel-v1';
+let chave = '';
+try { chave = localStorage.getItem(KEY) || ''; } catch (e) {}
+const m = /(?:#|[?&])chave=([A-Za-z0-9_-]{24,80})/.exec(location.hash);
+if (m) { chave = m[1]; try { localStorage.setItem(KEY, chave); history.replaceState(null, '', location.pathname); } catch (e) {} }
+if (!chave) { try { chave = (JSON.parse(localStorage.getItem('pellegrini-tablet-v1') || '{}').tabletChave) || ''; } catch (e) {} }
+
+let itens = [], difRelogio = 0, vistos = null, somOn = false, ctxSom = null;
+async function api(rota) {
+  for (const base of API_BASES) {
+    try {
+      const r = await fetch(base + rota, {headers: {'X-Tablet-Chave': chave}});
+      const j = await r.json();
+      if (r.status === 401) return {ok: false, semChave: true};
+      if (r.status < 500) return j;
+    } catch (e) {}
+  }
+  return {ok: false, rede: true};
+}
+function bip() {
+  if (!somOn || !ctxSom) return;
+  const o = ctxSom.createOscillator(), g = ctxSom.createGain();
+  o.frequency.value = 880; g.gain.value = 0.25; o.connect(g); g.connect(ctxSom.destination);
+  o.start(); o.stop(ctxSom.currentTime + 0.35);
+}
+const mmss = s => { s = Math.max(0, Math.floor(s)); const mm = Math.floor(s / 60); return mm + ':' + String(s % 60).padStart(2, '0'); };
+function desenhar() {
+  const agora = Date.now() + difRelogio;
+  $('#relogio').textContent = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+  if (!itens.length) { $('#grade').innerHTML = '<div class="vazio">Nenhuma mesa chamando</div>'; return; }
+  $('#grade').innerHTML = itens.map((c, i) => {
+    const s = (agora - c.abertoTs) / 1000, cls = s > 360 ? 'alto' : s > 180 ? 'medio' : '';
+    return `<div class="ch ${cls}"><span class="ordem">${i + 1}º</span><span class="mesa">Mesa ${esc(c.mesa)}</span>
+      <span class="tempo">${mmss(s)}</span><span class="tipo">${esc(c.nome)}</span></div>`;
+  }).join('');
+}
+async function buscar() {
+  if (!chave) return;
+  const r = await api('/tablet/chamados');
+  if (r.semChave) { $('#cfg').hidden = false; $('#cfgErro').textContent = 'Chave não liberada.'; return; }
+  if (!r.ok) { $('#estado').textContent = 'sem conexão — tentando de novo'; $('#estado').className = 'off'; return; }
+  $('#estado').textContent = 'ao vivo'; $('#estado').className = '';
+  if (r.agora) difRelogio = r.agora - Date.now();
+  const ids = new Set(r.itens.map(c => c.id));
+  if (vistos && r.itens.some(c => !vistos.has(c.id))) bip();
+  vistos = ids; itens = r.itens; desenhar();
+}
+$('#som').addEventListener('click', () => {
+  somOn = !somOn; $('#som').classList.toggle('on', somOn); $('#som').textContent = somOn ? 'Som ligado' : 'Ativar som';
+  if (somOn && !ctxSom) { try { ctxSom = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (somOn) bip();
+});
+$('#gravar').addEventListener('click', () => {
+  const v = $('#chave').value.trim();
+  if (v.length < 24) { $('#cfgErro').textContent = 'Chave curta demais.'; return; }
+  chave = v; try { localStorage.setItem(KEY, chave); } catch (e) {}
+  $('#cfg').hidden = true; vistos = null; buscar();
+});
+if (!chave) $('#cfg').hidden = false;
+buscar(); setInterval(buscar, 4000); setInterval(desenhar, 1000); desenhar();
+})();
+</script>
+</body>
+</html>
