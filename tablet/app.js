@@ -33,49 +33,173 @@ const U = {cat: null, busca: '', modal: null, sel: null, cartOpen: false, estrel
 /* ---------- Colibri de verdade (21/12/2026) ---------- */
 const real = () => !!S.tabletChave;                                            // tem chave → fala com o servidor
 const mesaMontada = () => !!(S.equipe && S.equipe.senhas && S.equipe.ate > Date.now() && S.equipe.mesa === S.mesa);
-async function api(metodo, rota, corpo) {
+/* MODO LOCAL (22/12/2026): quando o tablet é aberto direto do PC do caixa (http://PC:8723/), o pedido, a conta, a
+   conferência da senha e os preços vão pela rede da casa, sem internet. Chamados, Clube e pesquisa seguem pela internet.
+   O arquivo local.js vem vazio do site e preenchido do PC do caixa. */
+const LOCAL = (window.TABLET_LOCAL && /^http:$/.test(location.protocol)) ? location.origin + '/api/clube' : null;
+/* VÁRIOS CAIXAS NA REDE DA CASA (22/12/2026, v3.6): o PC que serve o tablet informa os outros caixas da mesma rede.
+   Ordem de tentativa: o PC por onde o tablet abriu → os outros caixas pela rede da casa → internet.
+   A lista fica guardada no tablet (vale com o PC dele desligado) e é renovada a cada resposta do /ping. */
+const URL_CAIXA = /^http:\/\/\d{1,3}(\.\d{1,3}){3}:\d{2,5}$/;
+let LOCAIS = [];
+function ajustarLocais(irmaos) {
+  if (!LOCAL) return;
+  if (Array.isArray(irmaos)) { const l = irmaos.map(i => i && i.url).filter(u => URL_CAIXA.test(u) && u !== location.origin).slice(0, 6);
+    if (JSON.stringify(l) !== JSON.stringify(S.caixas || [])) { S.caixas = l; salvar(); } }
+  LOCAIS = [location.origin].concat((S.caixas || []).filter(u => URL_CAIXA.test(u) && u !== location.origin));
+}
+const pingVisto = {};
+/* Este caixa está atendendo pela rede da casa agora? (resposta em até 1,5 s, lembrada por 8 s) */
+async function caixaVivo(base, fresco) {
+  const c = pingVisto[base]; if (!fresco && c && c.ts > Date.now() - 8000) return c.ok;
+  const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 1500); let ok = false;
+  try { const r = await fetch(base + '/ping', {signal: ac.signal}); const j = await r.json(); ok = !!(j && j.ok && j.tablet && j.pronto);
+    if (ok && base === location.origin) ajustarLocais(j.irmaos); }
+  catch (e) {} finally { clearTimeout(t); }
+  pingVisto[base] = {ts: Date.now(), ok}; return ok;
+}
+ajustarLocais(window.TABLET_LOCAL && window.TABLET_LOCAL.irmaos);
+const ROTA_LOCAL = r => /^\/tablet\/(chaves|precos|tarefa)(\?|$)/.test(r);
+async function pedir(base, metodo, rota, corpo, ms) {
+  const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms || 12000);
+  try {
+    const r = await fetch(base + rota, {method: metodo, headers: {'Content-Type': 'application/json', 'X-Tablet-Chave': S.tabletChave},
+      body: corpo ? JSON.stringify(corpo) : undefined, signal: ac.signal});
+    const j = await r.json().catch(() => ({ok: false, erro: 'resposta estranha do servidor (' + r.status + ')'}));
+    return {status: r.status, j};
+  } finally { clearTimeout(t); }
+}
+/* op.via: 'local' (só a rede da casa, e só UM caixa: op.base, ou o PC que serve o tablet) | 'nuvem' (só a internet) |
+   nada (leituras: cada caixa vivo da rede da casa, na ordem, e a internet de reserva). op.ms: tempo máximo por caixa. */
+async function api(metodo, rota, corpo, op) {
+  op = op || {};
+  // "semLocal" = o caixa respondeu "não conheço este tablet" (chave nova leva até 5 min) ou "esta mesa não foi montada
+  // comigo": nada foi lançado → pode tentar outro caminho
+  const semLocalDe = r => (r.status === 401 && r.j.semChave) || r.j.outroPc || r.status === 404 || r.status >= 500;
+  if (op.via === 'local') {
+    // sem rede da casa (página aberta pelo site) um pedido "local" NÃO vai pela internet: fica sem confirmação
+    if (!LOCAL) return {ok: false, rede: true, local: true, erro: 'o caixa não respondeu'};
+    const base = op.base || location.origin;
+    try { const r = await pedir(base + '/api/clube', metodo, rota, corpo, op.ms || 6000); return Object.assign(r.j, {local: true, base, semLocal: !!semLocalDe(r)}); }
+    catch (e) { delete pingVisto[base]; return {ok: false, rede: true, local: true, base, erro: 'o caixa não respondeu'}; }
+  }
+  if (LOCAL && op.via !== 'nuvem' && ROTA_LOCAL(rota)) {
+    for (const base of LOCAIS) {
+      if (!(await caixaVivo(base))) continue;
+      try { const r = await pedir(base + '/api/clube', metodo, rota, corpo, op.ms || 6000); if (!semLocalDe(r)) return Object.assign(r.j, {local: true, base}); }
+      catch (e) { delete pingVisto[base]; }
+    }
+  }
   let ult = null;
   for (const base of API_BASES) {
     try {
-      const r = await fetch(base + rota, {method: metodo, headers: {'Content-Type': 'application/json', 'X-Tablet-Chave': S.tabletChave},
-        body: corpo ? JSON.stringify(corpo) : undefined});
-      const j = await r.json().catch(() => ({ok: false, erro: 'resposta estranha do servidor (' + r.status + ')'}));
-      if (r.status === 401 && j.semChave) return j;      // chave errada: não adianta o reserva
-      if (r.status >= 500) { ult = j; continue; }
-      return j;
+      const r = await pedir(base, metodo, rota, corpo, 15000);
+      if (r.status === 401 && r.j.semChave) return r.j;      // chave errada: não adianta o reserva
+      if (r.status >= 500) { ult = r.j; continue; }
+      return r.j;
     } catch (e) { ult = {ok: false, rede: true, erro: 'sem internet'}; }
   }
   return ult || {ok: false, rede: true, erro: 'sem internet'};
 }
+/* Qual caixa atende pela rede da casa agora? Devolve o endereço do primeiro vivo, na ordem (o PC que serve o tablet,
+   depois os outros), pulando os de `fora`; null = nenhum. "Vivo" = respondeu e já tem cardápio e tablets liberados. */
+async function caixaLocalVivo(fora) {
+  if (!LOCAL) return null;
+  const bases = LOCAIS.filter(b => !(fora || []).includes(b));
+  const vivos = await Promise.all(bases.map(b => caixaVivo(b, true)));   // pergunta de novo: é a decisão do caminho do pedido
+  const i = vivos.indexOf(true); return i < 0 ? null : bases[i];
+}
 const b64 = buf => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
-/* Cifra a senha do garçom pros PCs do caixa (cada PC só abre a dele). Vale só pra esta mesa e por 16 h. */
+/* ---- RSA-OAEP (SHA-1) em JavaScript puro ----
+   O navegador só oferece crypto.subtle em https. Aberto pela rede da casa (http) o tablet cifra a senha por aqui:
+   mesmo resultado, mesma chave pública do PC do caixa. (crypto.getRandomValues existe em http também.) */
+function sha1(msg) {
+  const ml = msg.length, cheio = ((ml + 8) >> 6 << 6) + 64, m = new Uint8Array(cheio); m.set(msg); m[ml] = 0x80;
+  const dv = new DataView(m.buffer); dv.setUint32(cheio - 8, Math.floor(ml / 0x20000000)); dv.setUint32(cheio - 4, (ml << 3) >>> 0);
+  let h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0; const w = new Uint32Array(80);
+  const rot = (x, n) => (x << n) | (x >>> (32 - n));
+  for (let i = 0; i < cheio; i += 64) {
+    for (let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4);
+    for (let j = 16; j < 80; j++) w[j] = rot(w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16], 1);
+    let a = h0, b = h1, c = h2, d = h3, e = h4;
+    for (let j = 0; j < 80; j++) {
+      const f = j < 20 ? ((b & c) | (~b & d)) : j < 40 ? (b ^ c ^ d) : j < 60 ? ((b & c) | (b & d) | (c & d)) : (b ^ c ^ d);
+      const k = j < 20 ? 0x5A827999 : j < 40 ? 0x6ED9EBA1 : j < 60 ? 0x8F1BBCDC : 0xCA62C1D6;
+      const t = (rot(a, 5) + f + e + k + w[j]) | 0; e = d; d = c; c = rot(b, 30); b = a; a = t;
+    }
+    h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+  }
+  const out = new Uint8Array(20), o = new DataView(out.buffer); [h0, h1, h2, h3, h4].forEach((h, i) => o.setUint32(i * 4, h >>> 0)); return out;
+}
+function mgf1(semente, n) {
+  const out = new Uint8Array(n), blk = new Uint8Array(semente.length + 4); blk.set(semente);
+  for (let c = 0, pos = 0; pos < n; c++) { new DataView(blk.buffer).setUint32(semente.length, c); const h = sha1(blk); out.set(h.subarray(0, Math.min(20, n - pos)), pos); pos += 20; }
+  return out;
+}
+const b64uBytes = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+const bytesBig = u => { let h = ''; for (let i = 0; i < u.length; i++) h += u[i].toString(16).padStart(2, '0'); return BigInt('0x' + (h || '0')); };
+function rsaOaepJs(jwk, msg) {
+  const nB = b64uBytes(jwk.n), k = nB[0] === 0 ? nB.length - 1 : nB.length, hLen = 20;
+  if (msg.length > k - 2 * hLen - 2) throw new Error('senha comprida demais');
+  const db = new Uint8Array(k - hLen - 1); db.set(sha1(new Uint8Array(0))); db[db.length - msg.length - 1] = 1; db.set(msg, db.length - msg.length);
+  const semente = new Uint8Array(hLen); crypto.getRandomValues(semente);
+  const mDb = mgf1(semente, db.length); for (let i = 0; i < db.length; i++) db[i] ^= mDb[i];
+  const mS = mgf1(db, hLen); for (let i = 0; i < hLen; i++) semente[i] ^= mS[i];
+  const em = new Uint8Array(k); em.set(semente, 1); em.set(db, 1 + hLen);
+  const n = bytesBig(nB); let e = bytesBig(b64uBytes(jwk.e)), base = bytesBig(em) % n, r = 1n;
+  while (e > 0n) { if (e & 1n) r = (r * base) % n; base = (base * base) % n; e >>= 1n; }
+  const hex = r.toString(16).padStart(k * 2, '0'), out = new Uint8Array(k);
+  for (let i = 0; i < k; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
+  return out;
+}
+/* Cifra a senha do garçom pros PCs do caixa (cada PC só abre a dele). Vale só pra esta mesa e por 16 h.
+   Junta as chaves públicas da rede da casa (o PC que serve o tablet) e da internet (todos os PCs ligados), pra mesa
+   montada funcionar pelos dois caminhos. */
 async function cifrarSenha(senha, mesa) {
-  if (!(window.crypto && crypto.subtle)) throw new Error('Este navegador não consegue cifrar a senha (precisa de https).');
-  const r = await api('GET', '/tablet/chaves');
-  if (!r.ok) throw new Error(r.erro || 'servidor do Clube não respondeu');
-  if (!r.pcs || !r.pcs.length) throw new Error('Nenhum PC do caixa ligado agora. Confira o programa do Clube no caixa.');
+  const pcs = {}; let erro = '';
+  const junta = r => { if (r && r.ok && r.pcs) r.pcs.forEach(p => { if (p && p.pc && p.jwk && !pcs[p.pc]) pcs[p.pc] = p.jwk; }); else if (r && r.erro && !r.rede) erro = r.erro; };
+  if (LOCAL) {   // todos os caixas vivos da rede da casa, ao mesmo tempo (a mesa montada vale em qualquer um deles)
+    await caixaVivo(location.origin);
+    const vivos = await Promise.all(LOCAIS.map(async b => (await caixaVivo(b)) ? b : null));
+    (await Promise.all(vivos.filter(Boolean).map(b => api('GET', '/tablet/chaves', null, {via: 'local', base: b, ms: 4000})))).forEach(junta);
+  }
+  junta(await api('GET', '/tablet/chaves', null, {via: 'nuvem'}));
+  if (!Object.keys(pcs).length) throw new Error(erro || 'Nenhum PC do caixa respondeu agora. Confira o programa do Clube no caixa.');
   const ate = Date.now() + MONTAR_MS;
   const pl = new TextEncoder().encode(JSON.stringify({s: senha, m: mesa, ate}));
   const senhas = {};
-  for (const p of r.pcs) {
-    const k = await crypto.subtle.importKey('jwk', {kty: 'RSA', n: p.jwk.n, e: p.jwk.e, alg: 'RSA-OAEP', ext: true}, {name: 'RSA-OAEP', hash: 'SHA-1'}, false, ['encrypt']);
-    senhas[p.pc] = b64(await crypto.subtle.encrypt({name: 'RSA-OAEP'}, k, pl));
+  for (const pc of Object.keys(pcs)) {
+    const j = pcs[pc];
+    if (window.crypto && crypto.subtle) {
+      const k = await crypto.subtle.importKey('jwk', {kty: 'RSA', n: j.n, e: j.e, alg: 'RSA-OAEP', ext: true}, {name: 'RSA-OAEP', hash: 'SHA-1'}, false, ['encrypt']);
+      senhas[pc] = b64(await crypto.subtle.encrypt({name: 'RSA-OAEP'}, k, pl));
+    } else senhas[pc] = b64(rsaOaepJs(j, pl));
   }
   return {senhas, ate};
 }
 const dorme = ms => new Promise(r => setTimeout(r, ms));
+const acentos = e => (e || '').replace(/\bnao\b/g, 'não').replace(/garcom/g, 'garçom').replace(/\bha\b/g, 'há').replace(/ilegivel/g, 'ilegível').replace(/\bvarias\b/g, 'várias').replace(/cardapio/g, 'cardápio').replace(/Numero/g, 'Número');   // o programa do caixa escreve sem acento
 /* Cria a tarefa e acompanha até o PC do caixa responder.
-   Estados finais: feita | erro | vencida (= NÃO foi lançado, com certeza) | incerto (= não deu pra saber: internet caiu
-   ou o caixa carimbou o pedido e sumiu). Pedido leva `idem` (número único): reenviar o mesmo idem nunca duplica. */
-async function tarefa(corpo) {
-  const c = await api('POST', '/tablet/tarefa', corpo);
-  if (!c.ok) return c.rede ? {estado: 'incerto'} : {estado: 'erro', erro: c.erro || 'não deu pra enviar', travado: !!c.travado};
+   Estados finais: feita | erro | vencida (= NÃO foi lançado, com certeza) | incerto (= não deu pra saber: a rede caiu
+   ou o caixa pegou o pedido e sumiu). Pedido leva `idem` (número único): reenviar o mesmo idem nunca duplica.
+   `via` ('local' | 'nuvem') só vale pra PEDIDO: um pedido que começou num caixa pela rede da casa (`base`) NUNCA é
+   reenviado a outro caixa nem pela internet enquanto esse caixa não responder (outro PC poderia lançar de novo); as
+   leituras (conta, conferir senha) tentam cada caixa da rede da casa e caem pra internet. */
+async function tarefa(corpo, via, base) {
+  let c;
+  if (corpo.tipo === 'pedido' && via === 'local') {
+    c = await api('POST', '/tablet/tarefa', corpo, {via: 'local', base, ms: 30000});
+    if (c.rede) return {estado: 'incerto'};
+    if (c.semLocal) return {estado: 'semLocal'};                      // o caixa respondeu sem lançar nada (tablet/mesa que ele não conhece)
+  } else c = await api('POST', '/tablet/tarefa', corpo, corpo.tipo === 'pedido' ? {via: 'nuvem'} : {ms: 25000});
+  if (!c.ok) return c.rede ? {estado: 'incerto'} : {estado: 'erro', erro: acentos(c.erro) || 'não deu pra enviar', travado: !!c.travado};
+  if (c.final) { if (c.final.erro) c.final.erro = acentos(c.final.erro); return c.final; }   // a rede da casa já responde na hora
   const limite = (c.venceTs || Date.now() + 60000) + 15000;
   for (;;) {
     await dorme(1200);
-    const r = await api('GET', '/tablet/tarefa?id=' + encodeURIComponent(c.id));
+    const r = await api('GET', '/tablet/tarefa?id=' + encodeURIComponent(c.id), null, {via: 'nuvem'});
     if (r.ok) {
-      if (r.erro) r.erro = r.erro.replace(/\bnao\b/g, 'não').replace(/garcom/g, 'garçom').replace(/\bha\b/g, 'há').replace(/ilegivel/g, 'ilegível');   // o programa do caixa escreve sem acento
+      if (r.erro) r.erro = acentos(r.erro);
       if (r.estado === 'feita' || r.estado === 'erro' || r.estado === 'vencida') return r;
       if (r.incerto) return {estado: 'incerto'};
     }
@@ -326,7 +450,19 @@ async function enviarColibri() {
     // se o pedido de antes chegou, o servidor devolve o resultado dele em vez de criar outro.
     if (!S.envio) { S.envio = {idem: novoIdem(), assin, ts: Date.now()}; salvar(); }
     antigo = S.envio.assin !== assin;
-    r = await tarefa({tipo: 'pedido', mesa: S.mesa, senhas: S.equipe.senhas, itens, idem: S.envio.idem});
+    // caminho do pedido: decidido UMA vez por envio e guardado. Rede da casa pelo primeiro caixa que responder na hora
+    // (o PC que serve o tablet, depois os outros); senão internet.
+    if (!S.envio.via) { const b = await caixaLocalVivo(); S.envio.via = b ? 'local' : 'nuvem'; if (b) S.envio.base = b; salvar(); }
+    const corpoP = {tipo: 'pedido', mesa: S.mesa, senhas: S.equipe.senhas, itens, idem: S.envio.idem};
+    r = await tarefa(corpoP, S.envio.via, S.envio.base);
+    // o caixa RESPONDEU que não lançou (não conhece o tablet ou a mesa): aí sim pode ir pro próximo caixa vivo e,
+    // sem mais nenhum, pela internet. Caixa que não respondeu NÃO entra aqui (fica "não deu pra confirmar").
+    while (r.estado === 'semLocal') {
+      S.envio.fora = (S.envio.fora || []).concat(S.envio.base || location.origin);
+      const b = await caixaLocalVivo(S.envio.fora);
+      if (b) S.envio.base = b; else { S.envio.via = 'nuvem'; delete S.envio.base; }
+      salvar(); r = await tarefa(corpoP, S.envio.via, S.envio.base);
+    }
     if (r.estado === 'incerto') break;
     S.envio = null; salvar();
     if (r.estado === 'feita' || !antigo) break;   // o envio antigo NÃO foi lançado → manda o carrinho de agora (número novo)
@@ -818,6 +954,6 @@ setInterval(atualizarPrecos, 3 * 3600000);
 /* Tela sempre acesa e app guardado no aparelho (funciona se o Wi-Fi piscar). Só no site de verdade. */
 async function telaAcesa() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); } catch (e) {} }
 document.addEventListener('visibilitychange', telaAcesa); document.addEventListener('pointerdown', telaAcesa, {once: true});
-if ('serviceWorker' in navigator && /casapellegrini\.com\.br$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!LOCAL && 'serviceWorker' in navigator && /casapellegrini\.com\.br$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (hot && hot.ready) hot.ready(iniciar); else iniciar(hot && hot.data);
 })();
