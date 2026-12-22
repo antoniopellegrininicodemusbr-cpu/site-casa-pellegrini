@@ -733,6 +733,13 @@ async function chamado(tipo, msg) {
   if (r.ok) { c.id = r.id; c.ts = r.abertoTs || c.ts; salvar(); desenharTags(); }
   else toast('Não deu pra avisar o painel agora — chame o garçom com a mão, por favor.');
 }
+/* 22/12/2026 17:18 (Antonio): pedir a conta FECHA a conta no Colibri (é o que faz a conferência sair no caixa). Vai junto
+   com o chamado; se não fechar (rede, mesa já fechada), o chamado e o aviso impresso continuam valendo. Uma vez por mesa. */
+async function fecharNoColibri() {
+  if (!real() || !mesaMontada() || S.contaFechadaTs) return;
+  const r = await tarefa({tipo: 'fechar', mesa: S.mesa, senhas: S.equipe.senhas});
+  if (r && r.estado === 'feita') { S.contaFechadaTs = Date.now(); salvar(); }
+}
 function desenharTags() {
   const el = $('#tags'); if (!el) return;
   const meus = S.abertos.filter(c => c.mesa === S.mesa);
@@ -757,7 +764,7 @@ async function atualizarChamados() {
 function teclado(o) { U.kp = {val: '', erro: '', ocupado: '', ...o}; abrir('kp'); }
 function kpErro(m) { if (!U.kp) return; U.kp.ocupado = ''; U.kp.erro = m; U.kp.val = ''; if (U.modal === 'kp') desenharModal(); }
 function kpOcupado(m) { if (!U.kp) return; U.kp.erro = ''; U.kp.ocupado = m; if (U.modal === 'kp') desenharModal(); }
-function limparMesaLocal() { S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.abertos = []; S.envio = null; S.nPedido = 0; }
+function limparMesaLocal() { S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.abertos = []; S.envio = null; S.nPedido = 0; S.contaFechadaTs = 0; }
 /* Pede a senha do Colibri no teclado, cifra pros PCs do caixa e confere lá. Deu certo → chama depois(cifra, resposta). */
 function senhaColibri(titulo, mesa, depois, texto) {
   teclado({titulo, texto: texto || 'Digite a SUA senha do Colibri.', oculto: true, min: 1, max: 12, voltar: A.verEquipe, ok: async senha => {
@@ -824,7 +831,7 @@ const A = {
       toast(nome ? 'Confirmado. Obrigado, ' + nome.split(' ')[0] + '!' : 'Confirmado.');
     }});
   },
-  pedirConta() { chamado('conta', ''); U.estrelas = {}; abrir('pesquisa'); },
+  pedirConta() { chamado('conta', ''); fecharNoColibri(); U.estrelas = {}; abrir('pesquisa'); },
   estrela(b) { U.estrelas[+b.dataset.q] = +b.dataset.n; desenharModal(); },
   avaliar() { const notas = PERGUNTAS.map((_, i) => U.estrelas[i]); S.avaliacoes.push({notas, mesa: S.mesa, ts: Date.now()}); salvar();
     if (real()) api('POST', '/tablet/avaliacao', {mesa: S.mesa, notas, perguntas: PERGUNTAS, venda: (S.contaColibri && S.contaColibri.venda) || ''}); U.todas5 = notas.every(n => n === 5); abrir('obrigado'); },
