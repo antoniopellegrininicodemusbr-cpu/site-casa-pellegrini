@@ -435,7 +435,7 @@
 
   <!-- ===================== ⭐ AVALIAÇÕES (04/12/2026) ===================== -->
   <section class="tab" id="avaliacoes">
-    <p class="ctx">Avaliações — a nota de 1 a 5 que o membro do Clube dá na pergunta do dia seguinte à visita (WhatsApp).</p>
+    <p class="ctx">Avaliações — a nota de 1 a 5 que o membro do Clube dá na pergunta do dia seguinte à visita (WhatsApp) e, mais abaixo, o que os clientes escreveram sobre a visita.</p>
     <div class="card">
       <h2>⭐ Avaliações dos membros</h2>
       <p class="sub">Só entram notas de <b>membros do Clube</b>, respondidas depois da mensagem do dia seguinte. O <b>turno</b> é o da <b>compra</b> avaliada: até 17:30 é turno do dia; depois disso (e de madrugada) é turno da noite. A média muda junto com os filtros.</p>
@@ -452,6 +452,15 @@
       <div id="avBarras" style="margin-top:12px"></div>
       <div style="overflow-x:auto"><table id="avTabela"></table></div>
       <p class="smallnote" id="avNota"></p>
+    </div>
+    <!-- 22/12/2026: o que os clientes ESCREVERAM (elogio, reclamação, sugestão), de qualquer canal -->
+    <div class="card">
+      <h2>💬 O que os clientes escreveram</h2>
+      <p class="sub">Elogios, reclamações e sugestões <b>escritos</b> pelos clientes — no WhatsApp (resposta à pergunta do dia seguinte), no Instagram ou no Facebook, sendo do Clube ou não. O sistema só separa por tipo e por tema; o texto é exatamente o que a pessoa escreveu. Segue o <b>período</b> e o <b>turno</b> escolhidos acima (quem escreveu sem uma compra ligada só aparece em "Os dois turnos"). Não entra na média das notas.</p>
+      <div class="avseg" id="avEscTipos"></div>
+      <div class="segrid" id="avEscResumo" style="margin-top:16px"></div>
+      <div style="overflow-x:auto"><table id="avEscTabela"></table></div>
+      <p class="smallnote" id="avEscNota"></p>
     </div>
   </section>
 
@@ -1009,9 +1018,9 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 /* ============ ⭐ AVALIAÇÕES (04/12/2026, Antonio) ============
    Notas da pergunta do dia seguinte (WhatsApp), só de membros. Abre sempre no padrão: os dois turnos juntos,
    todas as estrelas, mais recentes primeiro. A média e as contagens acompanham os filtros. */
-let AV=null, avTurno='', avEstrelas=new Set();
+let AV=null, avTurno='', avEstrelas=new Set(), avEscTipo='';
 const AV_STATUS={pediu_review:'Recebeu o link do Google', aguardando_motivo:'Esperando dizer o motivo', sem_motivo:'Não disse o motivo', tratativa_pendente:'Comentou — ver com a gestão'};
-function avAbrir(){ avTurno=''; avEstrelas=new Set(); $('avPeriodo').value='30'; $('avOrdem').value='recentes'; avaliacoesCarregar(); }
+function avAbrir(){ avTurno=''; avEstrelas=new Set(); avEscTipo=''; $('avPeriodo').value='30'; $('avOrdem').value='recentes'; avaliacoesCarregar(); }
 async function avaliacoesCarregar(){
   $('avTabela').innerHTML='<tr><td class="muted">⏳ Carregando avaliações…</td></tr>';
   const r=await chamar('/admin/avaliacoes');
@@ -1062,6 +1071,37 @@ function avRender(){
   $('avNota').textContent='Turno do dia = compra até '+(AV.corteTurno||'17:30')+'; turno da noite = depois disso, inclusive a madrugada (até 5h). '+
     (semHora? semHora+' avaliação(ões) do período não têm a hora da compra: aparecem em "Os dois turnos", mas não em um turno só. ':'')+
     (AV.semConta? AV.semConta+' nota(s) antiga(s) sem conta do Clube ficaram de fora. ':'')+(AV.deTeste? AV.deTeste+' de conta de teste também. ':'');
+  avEscRender(agora);
+}
+/* 22/12/2026 (Antonio): respostas ESCRITAS — elogio, reclamação, sugestão — de qualquer canal. O servidor classifica
+   (tipo e temas vêm de listas fechadas); o texto do cliente é mostrado como texto puro (esc), nunca como HTML. */
+const AV_TIPO={elogio:'👍 Elogio',reclamacao:'👎 Reclamação',misto:'↔️ Elogio + reclamação',sugestao:'💡 Sugestão',neutro:'Neutra'};
+const AV_TEMA={atendimento:'atendimento',comida:'comida',bebida:'bebida',demora:'demora',ambiente:'ambiente',limpeza:'limpeza',preco:'preço',cobranca:'cobrança',delivery:'entrega',clube:'Clube',outro:'outro'};
+const AV_CANAL={whatsapp:'WhatsApp',instagram:'Instagram',facebook:'Facebook'};
+function avEscGrupo(e){ return (e.tipo==='reclamacao'||e.tipo==='misto')?'reclamacao': e.tipo==='elogio'?'elogio':'outras'; }
+function avEscSel(k){ avEscTipo=k; avRender(); }
+function avEscRender(agora){
+  const todas=(AV.escritas||[]).filter(e=>avNoPeriodo(e,agora)).filter(e=>!avTurno || e.turno===avTurno);
+  const n=(k)=>todas.filter(e=>avEscGrupo(e)===k).length;
+  $('avEscTipos').innerHTML=[['','Todas',todas.length],['reclamacao','👎 Reclamações',n('reclamacao')],['elogio','👍 Elogios',n('elogio')],['outras','💡 Sugestões e neutras',n('outras')]]
+    .map(([k,rot,q])=>'<button class="'+(avEscTipo===k?'on':'')+'" onclick="avEscSel(\''+k+'\')">'+rot+' · '+q+'</button>').join('');
+  const box=(v,l,cor)=>'<div class="segbox"><div class="n"'+(cor?' style="color:'+cor+'"':'')+'>'+v+'</div><div class="l">'+l+'</div></div>';
+  const rec=n('reclamacao'), semResp=todas.filter(e=>avEscGrupo(e)==='reclamacao' && e.status==='tratativa_pendente').length;
+  $('avEscResumo').innerHTML=box(todas.length,'Respostas escritas'+(avTurno?' (no turno)':''))+box(rec,'Reclamações',rec?'#ff8f8f':'')+box(n('elogio'),'Elogios')+
+    box(todas.filter(e=>e.origem==='pergunta').length,'Responderam a pergunta do dia seguinte')+box(todas.filter(e=>e.canal!=='whatsapp').length,'Pelo Instagram / Facebook');
+  const l=todas.filter(e=>!avEscTipo || avEscGrupo(e)===avEscTipo).slice().sort((a,b)=>b.quandoTs-a.quandoTs);
+  const turnoTxt={dia:'☀️ dia',noite:'🌙 noite'};
+  $('avEscTabela').innerHTML=l.length? '<tr><th>Recebida em</th><th>Tipo</th><th>Cliente</th><th>Compra</th><th>O que escreveu</th><th>Assunto</th></tr>'+
+    l.map(e=>{ const cor=avEscGrupo(e)==='reclamacao'?' style="color:#ff8f8f"':'';
+      return '<tr><td class="avq">'+avQuando(e.quandoTs)+'<br><span class="muted">'+esc(AV_CANAL[e.canal]||e.canal||'')+'</span></td>'+
+      '<td class="avq"><b'+cor+'>'+esc(AV_TIPO[e.tipo]||e.tipo||'')+'</b></td>'+
+      '<td><b>'+esc(e.nome||'—')+'</b>'+(e.telefone?'<br><span class="muted" style="white-space:nowrap">'+esc(fmtTel(e.telefone))+'</span>':'')+'<br><span class="muted">'+(e.membro?'do Clube':'não é do Clube')+'</span></td>'+
+      '<td class="avq">'+(e.compraTs? avQuando(e.compraTs)+' <span class="avturno">'+(turnoTxt[e.turno]||'')+'</span>'+(e.compraValor?'<br><span class="muted">'+brl(e.compraValor)+(e.compraForma?' · '+esc(avForma(e.compraForma)):'')+'</span>':'') : '<span class="muted">sem compra ligada</span>')+'</td>'+
+      '<td style="min-width:260px;white-space:pre-wrap">'+esc(e.texto||'')+'</td>'+
+      '<td class="muted">'+((e.temas||[]).map(t=>esc(AV_TEMA[t]||t)).join(', ')||'—')+'</td></tr>'; }).join('')
+    : '<tr><td class="muted">Nenhuma resposta escrita com esses filtros.</td></tr>';
+  $('avEscNota').textContent='Reclamação (e elogio com reclamação junto) também sobe no painel de atendimento pra ser respondida por uma pessoa. '+
+    (semResp? semResp+' reclamação(ões) do período aparecem como "pra tratar". ':'')+(AV.escritasDeTeste? AV.escritasDeTeste+' de conta de teste ficaram de fora. ':'');
 }
 
 /* ============ ADMIN ============ */
