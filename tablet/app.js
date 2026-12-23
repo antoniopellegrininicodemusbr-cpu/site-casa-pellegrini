@@ -602,7 +602,7 @@ function desenharModal() {
   }
   else if (U.modal === 'teste') h = htmlTeste();
   else if (U.modal === 'equipe') h = htmlEquipe();
-  else if (U.modal === 'kp') { const k = U.kp, d = k.val, n = Math.min(k.max, Math.max(k.min || 4, d.length + (d.length < k.max ? 1 : 0)));
+  else if (U.modal === 'kp') { const k = U.kp, d = (k.ocupado && k.pontos) ? '•'.repeat(k.pontos) : k.val, n = Math.max(1, d.length);
     h = jan(`<div class="cab"><h2>${esc(k.titulo)}</h2><button class="x" data-act="kpVoltar">Voltar</button></div><div class="corpo">
       ${k.texto ? `<p class="aviso">${esc(k.texto)}</p>` : ''}
       <div class="codigo ${n > 6 ? 'longo' : ''}" aria-label="${esc(k.titulo)}">${Array.from({length: n}, (_, i) => `<span class="dig ${i === d.length ? 'atual' : ''}">${d[i] ? (k.oculto ? '•' : esc(d[i])) : ''}</span>`).join('')}</div>
@@ -762,7 +762,7 @@ async function atualizarChamados() {
 
 /* ---------- teclado numérico (senhas, mesa) ---------- */
 function teclado(o) { U.kp = {val: '', erro: '', ocupado: '', ...o}; abrir('kp'); }
-function kpErro(m) { if (!U.kp) return; U.kp.ocupado = ''; U.kp.erro = m; U.kp.val = ''; if (U.modal === 'kp') desenharModal(); }
+function kpErro(m) { if (!U.kp) return; U.kp.ocupado = ''; U.kp.erro = m; U.kp.val = ''; U.kp.pontos = 0; if (U.modal === 'kp') desenharModal(); }
 function kpOcupado(m) { if (!U.kp) return; U.kp.erro = ''; U.kp.ocupado = m; if (U.modal === 'kp') desenharModal(); }
 function limparMesaLocal() { S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.abertos = []; S.envio = null; S.nPedido = 0; S.contaFechadaTs = 0; }
 /* Pede a senha do Colibri no teclado, cifra pros PCs do caixa e confere lá. Deu certo → chama depois(cifra, resposta). */
@@ -814,7 +814,7 @@ const A = {
   garcom() { chamado('garcom', 'Garçom chamado — já vem até a mesa'); },
   limpar() { chamado('limpar', 'Avisamos a equipe — já vêm limpar a mesa'); },
   kpTecla(b) { const k = U.kp, x = b.dataset.k; if (!k || k.ocupado) return; k.erro = ''; if (x === '⌫') k.val = k.val.slice(0, -1); else if (k.val.length < k.max) k.val += x; desenharModal(); },
-  async kpOk() { const k = U.kp; if (!k || k.ocupado || k.val.length < (k.min || 1)) return; const v = k.val; if (k.oculto) k.val = ''; await k.ok(v); },
+  async kpOk() { const k = U.kp; if (!k || k.ocupado || k.val.length < (k.min || 1)) return; const v = k.val; if (k.oculto) { k.pontos = v.length; k.val = ''; } await k.ok(v); },
   kpVoltar() { const k = U.kp; if (k && k.ocupado) return; if (k && k.voltar) k.voltar(); else fechar(); },
   confirmarChamado(b) {
     const c = S.abertos.find(x => x.tipo === b.dataset.tipo && x.mesa === S.mesa); if (!c) return;
