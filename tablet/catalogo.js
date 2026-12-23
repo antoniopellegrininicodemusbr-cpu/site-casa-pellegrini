@@ -208,7 +208,7 @@ window.CATALOGO = {
 {
 "id": "sanduiches",
 "nome": "Sanduíches",
-"aviso": "Acrescente batata frita com molho de alho por + R$ 9,90"
+"aviso": "Acrescente batata frita com molho de alho por + 9,90"
 },
 {
 "id": "saladas",
