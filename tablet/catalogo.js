@@ -208,12 +208,7 @@ window.CATALOGO = {
 {
 "id": "sanduiches",
 "nome": "Sanduíches",
-"aviso": "Os acompanhamentos estão logo abaixo dos sanduíches"
-},
-{
-"id": "acomp",
-"nome": "Acompanhamentos",
-"dentroDe": "sanduiches"
+"aviso": "Acrescente batata frita com molho de alho por + R$ 9,90"
 },
 {
 "id": "saladas",
@@ -1010,7 +1005,7 @@ window.CATALOGO = {
 },
 {
 "id": "p287",
-"cat": "acomp",
+"cat": "sanduiches",
 "nome": "Batata frita",
 "desc": "Porção individual pra acompanhar o sanduíche, com molho de alho.",
 "grupo": "",
@@ -1020,44 +1015,6 @@ window.CATALOGO = {
 "Para viagem"
 ],
 "foto": "batata-frita.webp"
-},
-{
-"id": "p567",
-"cat": "acomp",
-"nome": "Anéis de cebola",
-"desc": "Porção individual.",
-"grupo": "",
-"cod": "2",
-"preco": 13.9,
-"obs": [
-"Para viagem"
-],
-"foto": "aneis-de-cebola.webp"
-},
-{
-"id": "p237",
-"cat": "acomp",
-"nome": "Dadinhos de tapioca",
-"desc": "Porção individual.",
-"grupo": "",
-"cod": "3",
-"preco": 16.9,
-"obs": [
-"Para viagem"
-]
-},
-{
-"id": "p781",
-"cat": "acomp",
-"nome": "Aipim frito",
-"desc": "Porção individual.",
-"grupo": "",
-"cod": "3053",
-"preco": 13.9,
-"obs": [
-"Para viagem"
-],
-"foto": "aipim-frito.webp"
 },
 {
 "id": "p522",
@@ -2410,10 +2367,7 @@ window.CATALOGO = {
 ],
 "sugestoes": {
 "acomp": [
-"p287",
-"p567",
-"p237",
-"p781"
+"p287"
 ],
 "salada": {
 "nome": "Mini salada",
