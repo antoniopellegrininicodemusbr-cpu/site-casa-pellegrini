@@ -10,7 +10,8 @@ const C = window.CATALOGO;
 const PROD = Object.fromEntries(C.prods.map(p => [p.id, p]));
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brl = v => 'R$ ' + (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+const brl = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');   // sem "R$" (pedido do Antonio, 23/12/2026)
+const brlRS = v => 'R$ ' + brl(v);   // só no total da conta da mesa
 const SERVICO = 0.10;          // igual ao Colibri (R$ 29,90 → R$ 2,99)
 const OCIOSO_MS = 120000;      // volta pra tela de descanso depois de 2 min sem toque
 // horários em minutos do dia
@@ -367,6 +368,8 @@ function porcaoNoCarrinho() {
   salvar(); desenharTopo(); desenharCarrinho();
 }
 
+const ICONES = {"destaques": "<path d=\"M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z\"/>", "cafe": "<path d=\"M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16\"/><path d=\"M8 3.5c-.8 1 .8 1.8 0 3M12 3.5c-.8 1 .8 1.8 0 3\"/>", "belisquetes": "<path d=\"M3 21L21 3\"/><circle cx=\"8.2\" cy=\"15.8\" r=\"2.6\"/><circle cx=\"12.6\" cy=\"11.4\" r=\"2.6\"/><circle cx=\"17\" cy=\"7\" r=\"2.6\"/>", "almoco": "<circle cx=\"12\" cy=\"12\" r=\"5.2\"/><path d=\"M3.5 4v5.5a1.6 1.6 0 0 0 3.2 0V4M5.1 4v16M20.5 20V4c-1.8 1.2-2.6 3.6-2.6 7h2.6\"/>", "porcoes": "<path d=\"M6 11h12l-1.6 10H7.6z\"/><path d=\"M8.5 11V4.5M11 11V3M13.5 11V4M16 11V5.5\"/>", "sanduiches": "<path d=\"M4 10.5a8 6.5 0 0 1 16 0z\"/><path d=\"M3.5 14h17\"/><path d=\"M4.5 17.2h15v.6a2.7 2.7 0 0 1-2.7 2.7H7.2a2.7 2.7 0 0 1-2.7-2.7z\"/>", "saladas": "<path d=\"M3.5 11.5h17a8.5 8 0 0 1-17 0z\"/><path d=\"M9 20.5h6\"/><path d=\"M9 3.5c-.8 1.2.8 2 0 3.4M13 3.5c-.8 1.2.8 2 0 3.4\"/>", "chopp": "<path d=\"M6 7h10v12.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z\"/><path d=\"M16 9.5h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2\"/><path d=\"M6 7a2.4 2.4 0 0 1 2.2-3.4 2.9 2.9 0 0 1 5.3-.3A2.4 2.4 0 0 1 16 7\"/><path d=\"M9.5 11v6M12.5 11v6\"/>", "drinks": "<path d=\"M4 4.5h16L12 13z\"/><path d=\"M12 13v7.5M8 20.5h8\"/><path d=\"M15 8.5l4.5-5\"/>", "vinhos": "<path d=\"M8 3.5h8c.6 4.6-.9 8.5-4 8.5s-4.6-3.9-4-8.5z\"/><path d=\"M12 12v8.5M8.5 20.5h7M8.2 7.5h7.6\"/>", "semalcool": "<path d=\"M6.5 8h11l-1.2 12.5H7.7z\"/><path d=\"M5.5 8h13\"/><path d=\"M12 8l1.6-5 3 .9\"/>", "sobremesas": "<path d=\"M7 11.5l5 9.5 5-9.5z\"/><path d=\"M6.8 11.5a5.2 5.2 0 0 1 10.4 0\"/><path d=\"M9.3 15.8h5.4\"/>"};
+const icone = id => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES[id] || ICONES.destaques}</svg>`;
 function desenharLado() {
   $('#mesa').textContent = real() && !mesaMontada() ? 'Mesa não liberada' : 'Mesa ' + S.mesa;
   $('#descansoMesa').textContent = 'Mesa ' + S.mesa;
@@ -374,7 +377,7 @@ function desenharLado() {
   if (!vis.some(c => c.id === U.cat)) U.cat = catInicial();
   $('#cats').innerHTML = vis.map(c => {
     const sub = c.id === 'almoco' ? 'até as 17h' : c.id === 'cafe' ? 'até as 11h' : (c.id === 'chopp' && happyOn() ? 'Happy Hour até as 20h' : '');
-    return `<button data-act="cat" data-id="${c.id}" class="${!U.busca && c.id === U.cat ? 'on' : ''}">${esc(c.nome)}${sub ? `<small>${sub}</small>` : ''}</button>`;
+    return `<button data-act="cat" data-id="${c.id}" class="${!U.busca && c.id === U.cat ? 'on' : ''}">${icone(c.id)}<span class="rt">${esc(c.nome)}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
   }).join('');
 }
 function desenharLista() {
@@ -422,7 +425,7 @@ function desenharLista() {
 }
 function desenharTopo() {
   const n = qtdCart();
-  $('#btCarrinho').textContent = n ? `Pedido (${n}) · ${brl(totalCart())}` : 'Pedido vazio';
+  $('#btCarrinho').textContent = n ? `Finalizar pedido (${n})` : 'Pedido vazio';
 }
 function tudo() { desenharLado(); desenharLista(); desenharTopo(); desenharCarrinho(); desenharTags(); }
 
@@ -493,7 +496,7 @@ function desenharCarrinho() {
       ${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}
       <div class="ac"><span class="qt"><button data-act="cq" data-i="${i}" data-d="-1" aria-label="Menos">−</button><span>${l.qtd}</span><button data-act="cq" data-i="${i}" data-d="1" aria-label="Mais">+</button></span>
       <button class="tirar" data-act="tirar" data-i="${i}">Tirar do pedido</button></div></div>`).join('');
-  h += `</div><div class="pe"><div class="tot"><span>Total do pedido</span><span>${brl(totalCart())}</span></div>
+  h += `</div><div class="pe">
     <button class="bt" data-act="fechar">Adicionar mais itens</button>
     <button class="bt verm grande" data-act="revisar" ${S.cart.length ? '' : 'disabled'}>Enviar pedido</button></div>`;
   el.innerHTML = h;
@@ -608,7 +611,7 @@ function desenharModal() {
       <div class="sug">${cardSug({id: '_salada', nome: s.nome + ' — ' + s.desc, preco: s.preco})}</div></div>
       <div class="pe"><button class="bt cheio grande" data-act="fechar">Agora não</button></div>`, true); }
   else if (U.modal === 'revisar') { const n = qtdCart(); h = jan(`<div class="cab"><h2>Enviar pra cozinha?</h2></div><div class="corpo">
-      <p><b>Mesa ${esc(S.mesa)}</b> · ${n} ${n === 1 ? 'item' : 'itens'} · ${brl(totalCart())}</p>
+      <p><b>Mesa ${esc(S.mesa)}</b> · ${n} ${n === 1 ? 'item' : 'itens'}</p>
       ${S.cart.map(l => `<div class="linha"><div class="nm">${l.qtd}× ${esc(l.nome)}</div><div class="vl">${brl(totalLinha(l))}</div>${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}</div>`).join('')}
       <p class="aviso" style="margin-top:12px">Depois de enviar, o pedido já começa a ser preparado.</p></div>
       <div class="pe"><div class="peRow"><button class="bt grande" data-act="voltarCart">Voltar</button><button class="bt verm grande" data-act="enviar">Enviar agora</button></div></div>`, true); }
@@ -624,7 +627,7 @@ function desenharModal() {
       ${cc ? `<p class="nota">Conta do caixa às ${new Date(cc.ts).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})} — inclui o que o garçom lançou.</p>` : ''}
       </div><div class="pe"><div class="tot menor"><span>Consumo</span><span>${brl(subC)}</span></div>
       <div class="tot menor"><span>Serviço (10%)</span><span>${brl(serv)}</span></div>
-      <div class="tot"><span>Total</span><span>${brl(subC + serv)}</span></div>
+      <div class="tot"><span>Total</span><span>${brlRS(subC + serv)}</span></div>
       <div class="peRow"><button class="bt" data-act="limpar">Limpar a mesa</button><button class="bt" data-act="garcom">Chamar garçom</button></div>
       <button class="bt verm grande" data-act="pedirConta" ${its.length ? '' : 'disabled'}>Pedir a conta</button></div>`);
   }
@@ -641,7 +644,7 @@ function desenharModal() {
       ${S.conta.length ? S.conta.map(l => `<div class="linha"><div class="nm">${l.qtd}× ${esc(l.nome)}</div><div class="vl">${brl(totalLinha(l))}</div>${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}</div>`).join('') : '<p class="vazio">Nenhum pedido enviado ainda.</p>'}
       </div><div class="pe"><div class="tot menor"><span>Consumo</span><span>${brl(sub)}</span></div>
       <div class="tot menor"><span>Serviço (10%)</span><span>${brl(serv)}</span></div>
-      <div class="tot"><span>Total</span><span>${brl(sub + serv)}</span></div>
+      <div class="tot"><span>Total</span><span>${brlRS(sub + serv)}</span></div>
       <div class="peRow"><button class="bt" data-act="limpar">Limpar a mesa</button><button class="bt" data-act="garcom">Chamar garçom</button></div>
       <button class="bt verm grande" data-act="pedirConta" ${S.conta.length ? '' : 'disabled'}>Pedir a conta</button></div>`);
   }
