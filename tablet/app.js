@@ -235,7 +235,7 @@ function itensDoCarrinho() {
   for (const l of S.cart) {
     const obs = [...(l.obs || []), l.nota].filter(Boolean).join(', ');
     out.push({id: C.mids[l.cod], cod: l.cod, qtd: l.qtd, nome: (l.nome + (l.varNome ? ' ' + l.varNome : '')).slice(0, 60), obs});
-    for (const e of (l.extras || [])) out.push({id: C.mids[e.cod], cod: e.cod, qtd: e.qtd * l.qtd, nome: e.nome.slice(0, 60)});
+    for (const e of (l.extras || [])) out.push({id: C.mids[e.cod], cod: e.cod, qtd: e.qtd * l.qtd, nome: e.nome.slice(0, 60), ...(e.obs ? {obs: e.obs} : {})});
   }
   return out;
 }
@@ -275,7 +275,7 @@ const totalLinha = l => (l.preco + l.extras.reduce((s, e) => s + e.preco * e.qtd
 const totalCart = () => S.cart.reduce((s, l) => s + totalLinha(l), 0);
 const qtdCart = () => S.cart.reduce((s, l) => s + l.qtd, 0);
 const subtotalConta = () => S.conta.reduce((s, l) => s + totalLinha(l), 0);
-const detalhe = l => [l.varNome, ...l.extras.map(e => '+ ' + (e.qtd > 1 ? e.qtd + '× ' : '') + e.nome), ...l.obs, l.nota ? '“' + l.nota + '”' : ''].filter(Boolean).join(' · ');
+const detalhe = l => [l.varNome, ...l.extras.map(e => '+ ' + (e.qtd > 1 ? e.qtd + '× ' : '') + e.nome), ...(l.rotulo || l.obs), l.nota ? '“' + l.nota + '”' : ''].filter(Boolean).join(' · ');
 
 /* ---------- desenho: lateral e lista ---------- */
 function thumb(p, grande) {
@@ -304,10 +304,76 @@ function card(p) {
       <div class="pr">${brl(p.preco)}</div></div>
     <button class="mais" data-act="rapido" data-id="${p.id}" aria-label="Adicionar ${esc(p.nome)}">+</button></div>`;
 }
+/* ---------- porções: inteira, meio a meio (duas metades) e meia ---------- */
+const MODOS_PORCAO = [
+  {m: 'inteira', nome: 'Porções inteiras', desc: 'Escolha uma porção inteira.', v: 'Inteira', capa: ['alcatra-em-tiras.webp']},
+  {m: 'meio', nome: 'Porções meio a meio', desc: 'Escolha duas metades diferentes: sai uma porção com os dois sabores.', v: 'Meia', capa: ['frango-frito.webp', 'batata-frita.webp']},
+  {m: 'meia', nome: 'Meia porção', desc: 'Escolha uma meia porção.', v: 'Meia', capa: ['aneis-de-cebola.webp']},
+  {m: 'acomp', nome: 'Acompanhamentos', desc: 'Porção individual pra acompanhar o sanduíche.', capa: ['batata-frita.webp', 'aneis-de-cebola.webp']},
+];
+const MODO = m => MODOS_PORCAO.find(x => x.m === m);
+const acomps = () => ((C.sugestoes || {}).acomp || []).map(id => PROD[id]).filter(p => p && visivel(p));
+const itensModo = M => M.m === 'acomp' ? acomps() : porcoes();
+const porcoes = () => C.prods.filter(p => p.cat === 'porcoes' && !p.evento && visivel(p) && p.vars && p.vars.some(v => v.nome === 'Meia') && p.vars.some(v => v.nome === 'Inteira'));
+const varPorcao = (p, nome) => nome ? vEf(p.vars.find(v => v.nome === nome)) : {nome: '', cod: p.cod, preco: p.preco};
+function cardPorcao(M) {
+  const ps = itensModo(M);
+  const chips = ps.map(p => { const v = varPorcao(p, M.v);
+    return `<button class="sab" data-act="porcaoChip" data-m="${M.m}" data-id="${p.id}" aria-label="${esc(M.nome)}: ${esc(p.nome)}">${esc(p.nome)}<b>${brl(v.preco)}</b></button>`; }).join('');
+  return `<div class="card comvar porc" role="button" tabindex="0" data-act="porcao" data-m="${M.m}">
+    <div class="th ${M.capa.length > 1 ? 'duas' : ''}">${M.capa.map(f => `<img src="img/${esc(f)}" alt="" loading="lazy">`).join('')}</div>
+    <div class="tx"><div class="nm">${esc(M.nome)}</div><div class="ds">${esc(M.desc)}${M.m === 'meio' ? ' O preço é a soma das duas metades.' : ''}</div>
+      <div class="sabs">${chips}</div></div></div>`;
+}
+function abrirPorcao(m, id) {
+  U.sel = {porcao: m, ids: id && PROD[id] ? [id] : [], obs: [], nota: '', qtd: 1};
+  abrir('porcao');
+}
+function precoPorcao() {
+  const s = U.sel, M = MODO(s.porcao);
+  return s.ids.reduce((t, id) => t + varPorcao(PROD[id], M.v).preco, 0) * s.qtd;
+}
+function htmlPorcao() {
+  const s = U.sel, M = MODO(s.porcao), n = M.m === 'meio' ? 2 : 1, falta = n - s.ids.length;
+  let h = `<div class="cab"><h2>${esc(M.nome)}</h2><button class="x" data-act="fechar">Fechar</button></div><div class="corpo">
+    <h3 class="sec" style="margin-top:0">${M.m === 'meio' ? 'As duas metades' : M.m === 'meia' ? 'Qual meia porção' : M.m === 'acomp' ? 'Qual acompanhamento' : 'Qual porção'}<small>${M.m === 'meio' ? 'escolha 2 diferentes' : 'escolha 1'}</small></h3><div class="opcs">` +
+    itensModo(M).map(p => { const v = varPorcao(p, M.v), i = s.ids.indexOf(p.id);
+      return `<button class="opc ${i >= 0 ? 'on' : ''}" data-act="porcaoSel" data-id="${p.id}" aria-pressed="${i >= 0}">
+        <span class="ft">${thumb(p)}${i >= 0 ? `<i>${M.m === 'meio' ? (i + 1) + 'ª metade' : 'Escolhida'}</i>` : ''}</span>
+        <span class="n">${esc(p.nome)}</span>${p.desc ? `<span class="d">${esc(p.desc)}</span>` : ''}<b>${brl(v.preco)}</b></button>`; }).join('') + '</div>';
+  const obs = [...new Set(s.ids.flatMap(id => PROD[id].obs || []))].sort((a, b) => (a === 'Para viagem') - (b === 'Para viagem'));
+  s.obs = s.obs.filter(o => obs.includes(o));
+  if (obs.length) h += `<h3 class="sec">Observações</h3><div class="chips">` +
+    obs.map(o => `<button class="chip ${s.obs.includes(o) ? 'on' : ''}" data-act="obs" data-o="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
+  h += `<h3 class="sec">Quer trocar alguma coisa?<small>escreva aqui</small></h3>
+    <textarea id="nota" maxlength="120" placeholder="Ex.: molho à parte">${esc(s.nota)}</textarea>`;
+  h += `</div><div class="pe"><div class="peRow">
+    <span class="qt"><button data-act="qtd" data-d="-1" aria-label="Diminuir quantidade">−</button><span>${s.qtd}</span><button data-act="qtd" data-d="1" aria-label="Aumentar quantidade">+</button></span>
+    <button class="bt verm grande" data-act="porcaoAdd" ${falta ? 'disabled' : ''}>${falta ? (M.m === 'meio' ? (falta === 2 ? 'Escolha as duas metades' : 'Escolha a outra metade') : M.m === 'acomp' ? 'Escolha o acompanhamento' : 'Escolha a porção') : 'Adicionar · ' + brl(precoPorcao())}</button></div></div>`;
+  return h;
+}
+function porcaoNoCarrinho() {
+  const s = U.sel, M = MODO(s.porcao), nota = (s.nota || '').trim();
+  const lado = id => { const p = PROD[id], v = varPorcao(p, M.v); return {p, v, obs: s.obs.filter(o => (p.obs || []).includes(o))}; };
+  const a = lado(s.ids[0]);
+  let l;
+  if (M.m === 'meio') {
+    const b = lado(s.ids[1]);
+    l = {pid: a.p.id, nome: 'Porção meio a meio', varNome: 'Meia ' + a.p.nome, cod: a.v.cod, preco: a.v.preco, qtd: s.qtd,
+      extras: [{nome: 'Meia ' + b.p.nome, cod: b.v.cod, preco: b.v.preco, qtd: 1, obs: [...b.obs, nota].filter(Boolean).join(', ')}], obs: a.obs, nota,
+      rotulo: [...new Set([...a.obs, ...b.obs])]};
+  } else if (M.m === 'acomp') return porNoCarrinho(a.p, {v: null, ex: {}, obs: a.obs, nota, qtd: s.qtd});
+  else l = {pid: a.p.id, nome: a.p.nome, varNome: a.v.nome, cod: a.v.cod, preco: a.v.preco, qtd: s.qtd, extras: [], obs: a.obs, nota};
+  const chave = x => [x.nome, x.cod, x.varNome, x.extras.map(e => e.cod + 'x' + e.qtd + (e.obs || '')).join(','), x.obs.join(','), x.nota].join('|');
+  const igual = S.cart.find(x => chave(x) === chave(l));
+  if (igual) igual.qtd += l.qtd; else S.cart.push(l);
+  salvar(); desenharTopo(); desenharCarrinho();
+}
+
 function desenharLado() {
   $('#mesa').textContent = real() && !mesaMontada() ? 'Mesa não liberada' : 'Mesa ' + S.mesa;
   $('#descansoMesa').textContent = 'Mesa ' + S.mesa;
-  const vis = C.cats.filter(catVisivel);
+  const vis = C.cats.filter(c => catVisivel(c) && !c.dentroDe);
   if (!vis.some(c => c.id === U.cat)) U.cat = catInicial();
   $('#cats').innerHTML = vis.map(c => {
     const sub = c.id === 'almoco' ? 'até as 17h' : c.id === 'cafe' ? 'até as 11h' : (c.id === 'chopp' && happyOn() ? 'Happy Hour até as 20h' : '');
@@ -338,6 +404,10 @@ function desenharLista() {
   }
   $('#titulo').textContent = titulo;
   let html = aviso ? `<p class="aviso">${esc(aviso)}</p>` : '';
+  if (!U.busca && U.cat === 'porcoes' && porcoes().length) {
+    $('#lista').innerHTML = html + '<div class="grade umacol">' + MODOS_PORCAO.filter(M => M.m !== 'acomp').map(cardPorcao).join('') + '</div>';
+    $('#lista').scrollTop = 0; return;
+  }
   const semGrupo = !!U.busca;
   let grupo = null, aberto = false;
   for (const p of ps) {
@@ -350,6 +420,7 @@ function desenharLista() {
     html += card(p);
   }
   if (aberto) html += '</div>';
+  if (!U.busca && U.cat === 'sanduiches' && acomps().length) html += '<div class="grade umacol" style="margin-top:12px">' + cardPorcao(MODO('acomp')) + '</div>';
   $('#lista').innerHTML = html;
   $('#lista').scrollTop = 0;
 }
@@ -526,6 +597,7 @@ function desenharModal() {
   const m = $('#modal'); let h = '';
   const sub = subtotalConta();
   if (U.modal === 'produto') h = jan(htmlProduto());
+  else if (U.modal === 'porcao') h = jan(htmlPorcao());
   else if (U.modal === 'sugAcomp') h = jan(`<div class="cab"><h2>Vai um acompanhamento?</h2></div><div class="corpo"><p class="aviso">Seu sanduíche já está no pedido. Quer juntar alguma coisa?</p>
       <div class="sug">${C.sugestoes.acomp.map(id => cardSug(PROD[id])).join('')}</div></div>
       <div class="pe"><button class="bt cheio grande" data-act="fechar">Continuar</button></div>`);
@@ -782,6 +854,22 @@ function senhaColibri(titulo, mesa, depois, texto) {
 const A = {
   cat(b) { U.cat = b.dataset.id; U.busca = ''; $('#busca').value = ''; desenharLado(); desenharLista(); },
   abrir(b) { abrirProduto(b.dataset.id); },
+  porcao(b) { abrirPorcao(b.dataset.m); },
+  porcaoChip(b) {
+    const m = b.dataset.m, p = PROD[b.dataset.id]; if (!p) return;
+    if (m === 'meio') return abrirPorcao(m, p.id);   // falta a outra metade: abre já com esta marcada
+    U.sel = {porcao: m, ids: [p.id], obs: [], nota: '', qtd: 1}; porcaoNoCarrinho(); U.sel = null;
+    toast(p.nome + (m === 'meia' ? ' Meia' : m === 'inteira' ? ' Inteira' : '') + ' no pedido');
+  },
+  porcaoSel(b) {
+    const s = U.sel, id = b.dataset.id; if (!s || !s.porcao) return;
+    const i = s.ids.indexOf(id);
+    if (i >= 0) s.ids.splice(i, 1);
+    else if (s.porcao === 'meio') { if (s.ids.length >= 2) s.ids.shift(); s.ids.push(id); }
+    else s.ids = [id];
+    desenharModal();
+  },
+  porcaoAdd() { const s = U.sel; if (!s || !s.porcao || s.ids.length !== (s.porcao === 'meio' ? 2 : 1)) return; porcaoNoCarrinho(); fechar(); toast('Adicionado ao pedido'); },
   rapido(b) {
     const p = PROD[b.dataset.id];
     if (p.vars) return abrirProduto(p.id);
