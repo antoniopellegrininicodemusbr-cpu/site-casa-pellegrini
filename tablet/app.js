@@ -818,7 +818,9 @@ const A = {
   kpVoltar() { const k = U.kp; if (k && k.ocupado) return; if (k && k.voltar) k.voltar(); else fechar(); },
   confirmarChamado(b) {
     const c = S.abertos.find(x => x.tipo === b.dataset.tipo && x.mesa === S.mesa); if (!c) return;
-    teclado({titulo: 'Garçom: confirmar', texto: c.nome + ' · mesa ' + c.mesa + '. Digite a SUA senha da maquininha.', oculto: true, min: 4, max: 6, ok: async pin => {
+    // uma senha fecha TODOS os chamados abertos desta mesa (22/12/2026 17:47: não pedir a senha uma vez por chamado)
+    const daMesa = S.abertos.filter(x => x.mesa === S.mesa);
+    teclado({titulo: 'Garçom: confirmar', texto: daMesa.map(x => x.nome).join(' + ') + ' · mesa ' + c.mesa + '. Digite a SUA senha da maquininha.', oculto: true, min: 4, max: 6, ok: async pin => {
       let nome = '';
       if (real() && !String(c.id).startsWith('local-')) {
         kpOcupado('Conferindo…');
@@ -827,7 +829,7 @@ const A = {
         nome = r.garcom || '';
       } else if (real()) { atualizarChamados(); return kpErro('Ainda avisando o painel — tente de novo em instantes.'); }
       else if (pin !== '1234') return kpErro('Demonstração: a senha de teste é 1234.');
-      S.abertos = S.abertos.filter(x => x !== c); salvar(); desenharTags(); fechar();
+      S.abertos = S.abertos.filter(x => x.mesa !== S.mesa); salvar(); desenharTags(); fechar();
       toast(nome ? 'Confirmado. Obrigado, ' + nome.split(' ')[0] + '!' : 'Confirmado.');
     }});
   },
