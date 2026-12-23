@@ -58,18 +58,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 
 <!-- ===== App ===== -->
 <style>
-#app{display:grid;grid-template-columns:232px 1fr;height:100%}
+#app{display:grid;grid-template-columns:262px 1fr;height:100%}
 #lado{background:var(--azul);color:var(--branco);display:flex;flex-direction:column;min-height:0}
 #lado .logo{background:var(--branco);margin:14px 16px 10px;padding:8px 10px}
 #lado .logo img{display:block;width:100%;height:auto}
 #mesa{font-family:var(--display);font-size:22px;letter-spacing:.06em;color:var(--laranja);padding:0 18px 6px}
-#cats{flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin}
-#cats button{display:block;width:100%;text-align:left;font-family:var(--display);font-size:clamp(14px,2.5vh,21px);line-height:1;letter-spacing:.03em;padding:clamp(2px,1vh,13px) 8px clamp(2px,1vh,13px) 18px;color:var(--branco);border-left:6px solid transparent;white-space:nowrap}
-#cats button.on{background:var(--papel);color:var(--azul);border-left-color:var(--verm)}
+#cats{flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin;padding:0 10px;display:flex;flex-direction:column;gap:clamp(2px,.45vh,7px)}
+#cats button{display:flex;align-items:center;gap:10px;flex:none;width:100%;text-align:left;font-family:var(--display);font-size:clamp(14px,2.35vh,19px);line-height:1;letter-spacing:.03em;padding:clamp(2px,.5vh,10px) 8px clamp(2px,.5vh,10px) 10px;min-height:clamp(26px,4.6vh,50px);color:var(--branco);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-left:5px solid transparent;white-space:nowrap}
+#cats button .ic{flex:none;width:clamp(20px,3.4vh,28px);height:clamp(20px,3.4vh,28px);fill:none;stroke:var(--laranja);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#cats button .rt{min-width:0}
+#cats button.on .ic{stroke:var(--verm)}
+#cats button.on{background:var(--papel);color:var(--azul);border-color:var(--papel);border-left-color:var(--verm)}
 #cats button small{display:block;font-family:var(--texto);font-size:11px;letter-spacing:0;color:var(--laranja);margin-top:2px}
 #cats button.on small{color:var(--verm)}
 #ladoFim{padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px}
-#btClube{background:var(--verm);color:var(--branco);font-family:var(--display);font-size:24px;letter-spacing:.04em;padding:12px}
+#btClube{background:var(--verm);color:var(--branco);font-family:var(--display);font-size:24px;letter-spacing:.04em;padding:9px 12px 11px;display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1}
+#btClube .rg{background:var(--branco);color:var(--verm);font-size:15px;letter-spacing:.12em;padding:2px 10px 1px}
 #btTeste{font-size:12px;color:#B9BCD0;text-decoration:underline;padding:4px}
 #centro{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
 #topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 22px;border-bottom:2px solid var(--azul);background:var(--papel)}
@@ -129,12 +133,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   #lado{flex-direction:row;align-items:center;overflow:hidden}
   #lado .logo{margin:8px;width:92px;flex:none;padding:5px}
   #mesa{display:none}
-  #cats{display:flex;overflow-x:auto;overflow-y:hidden}
-  #cats button{width:auto;white-space:nowrap;font-size:20px;padding:14px 12px;border-left:0;border-bottom:5px solid transparent}
+  #cats{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0;gap:0}
+  #cats button{width:auto;white-space:nowrap;font-size:20px;padding:14px 12px;background:none;border:0;border-bottom:5px solid transparent}
+  #cats button .ic{display:none}
   #cats button.on{border-bottom-color:var(--verm)}
   #cats button small{display:none}
   #ladoFim{flex-direction:row;padding:6px;flex:none}
-  #btClube{font-size:18px;padding:9px 10px}
+  #btClube{font-size:18px;padding:6px 10px}
+  #btClube .rg{font-size:12px}
   #btTeste{display:none}
   #topo{flex-wrap:wrap;padding:10px 12px}
   #titulo{font-size:32px;width:100%}
@@ -150,7 +156,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <div id="mesa"></div>
     <div id="cats"></div>
     <div id="ladoFim">
-      <button id="btClube" data-act="clube">Clube Pellegrini</button>
+      <button id="btClube" data-act="clube" aria-label="Resgate do Clube Pellegrini"><span class="rg">Resgate</span><span>Clube Pellegrini</span></button>
       <button id="btTeste" data-act="teste">Equipe</button>
     </div>
   </nav>
