@@ -309,13 +309,11 @@ const MODOS_PORCAO = [
   {m: 'inteira', nome: 'Porções inteiras', desc: 'Escolha uma porção inteira.', v: 'Inteira', capa: ['alcatra-em-tiras.webp']},
   {m: 'meio', nome: 'Porções meio a meio', desc: 'Escolha duas metades diferentes: sai uma porção com os dois sabores.', v: 'Meia', capa: ['frango-frito.webp', 'batata-frita.webp']},
   {m: 'meia', nome: 'Meia porção', desc: 'Escolha uma meia porção.', v: 'Meia', capa: ['aneis-de-cebola.webp']},
-  {m: 'acomp', nome: 'Acompanhamentos', desc: 'Porção individual pra acompanhar o sanduíche.', capa: ['batata-frita.webp', 'aneis-de-cebola.webp']},
 ];
 const MODO = m => MODOS_PORCAO.find(x => x.m === m);
-const acomps = () => ((C.sugestoes || {}).acomp || []).map(id => PROD[id]).filter(p => p && visivel(p));
-const itensModo = M => M.m === 'acomp' ? acomps() : porcoes();
+const itensModo = M => porcoes();
 const porcoes = () => C.prods.filter(p => p.cat === 'porcoes' && !p.evento && visivel(p) && p.vars && p.vars.some(v => v.nome === 'Meia') && p.vars.some(v => v.nome === 'Inteira'));
-const varPorcao = (p, nome) => nome ? vEf(p.vars.find(v => v.nome === nome)) : {nome: '', cod: p.cod, preco: p.preco};
+const varPorcao = (p, nome) => vEf(p.vars.find(v => v.nome === nome));
 function cardPorcao(M) {
   const ps = itensModo(M);
   const chips = ps.map(p => { const v = varPorcao(p, M.v);
@@ -336,7 +334,7 @@ function precoPorcao() {
 function htmlPorcao() {
   const s = U.sel, M = MODO(s.porcao), n = M.m === 'meio' ? 2 : 1, falta = n - s.ids.length;
   let h = `<div class="cab"><h2>${esc(M.nome)}</h2><button class="x" data-act="fechar">Fechar</button></div><div class="corpo">
-    <h3 class="sec" style="margin-top:0">${M.m === 'meio' ? 'As duas metades' : M.m === 'meia' ? 'Qual meia porção' : M.m === 'acomp' ? 'Qual acompanhamento' : 'Qual porção'}<small>${M.m === 'meio' ? 'escolha 2 diferentes' : 'escolha 1'}</small></h3><div class="opcs">` +
+    <h3 class="sec" style="margin-top:0">${M.m === 'meio' ? 'As duas metades' : M.m === 'meia' ? 'Qual meia porção' : 'Qual porção'}<small>${M.m === 'meio' ? 'escolha 2 diferentes' : 'escolha 1'}</small></h3><div class="opcs">` +
     itensModo(M).map(p => { const v = varPorcao(p, M.v), i = s.ids.indexOf(p.id);
       return `<button class="opc ${i >= 0 ? 'on' : ''}" data-act="porcaoSel" data-id="${p.id}" aria-pressed="${i >= 0}">
         <span class="ft">${thumb(p)}${i >= 0 ? `<i>${M.m === 'meio' ? (i + 1) + 'ª metade' : 'Escolhida'}</i>` : ''}</span>
@@ -349,7 +347,7 @@ function htmlPorcao() {
     <textarea id="nota" maxlength="120" placeholder="Ex.: molho à parte">${esc(s.nota)}</textarea>`;
   h += `</div><div class="pe"><div class="peRow">
     <span class="qt"><button data-act="qtd" data-d="-1" aria-label="Diminuir quantidade">−</button><span>${s.qtd}</span><button data-act="qtd" data-d="1" aria-label="Aumentar quantidade">+</button></span>
-    <button class="bt verm grande" data-act="porcaoAdd" ${falta ? 'disabled' : ''}>${falta ? (M.m === 'meio' ? (falta === 2 ? 'Escolha as duas metades' : 'Escolha a outra metade') : M.m === 'acomp' ? 'Escolha o acompanhamento' : 'Escolha a porção') : 'Adicionar · ' + brl(precoPorcao())}</button></div></div>`;
+    <button class="bt verm grande" data-act="porcaoAdd" ${falta ? 'disabled' : ''}>${falta ? (M.m === 'meio' ? (falta === 2 ? 'Escolha as duas metades' : 'Escolha a outra metade') : 'Escolha a porção') : 'Adicionar · ' + brl(precoPorcao())}</button></div></div>`;
   return h;
 }
 function porcaoNoCarrinho() {
@@ -362,8 +360,7 @@ function porcaoNoCarrinho() {
     l = {pid: a.p.id, nome: 'Porção meio a meio', varNome: 'Meia ' + a.p.nome, cod: a.v.cod, preco: a.v.preco, qtd: s.qtd,
       extras: [{nome: 'Meia ' + b.p.nome, cod: b.v.cod, preco: b.v.preco, qtd: 1, obs: [...b.obs, nota].filter(Boolean).join(', ')}], obs: a.obs, nota,
       rotulo: [...new Set([...a.obs, ...b.obs])]};
-  } else if (M.m === 'acomp') return porNoCarrinho(a.p, {v: null, ex: {}, obs: a.obs, nota, qtd: s.qtd});
-  else l = {pid: a.p.id, nome: a.p.nome, varNome: a.v.nome, cod: a.v.cod, preco: a.v.preco, qtd: s.qtd, extras: [], obs: a.obs, nota};
+  } else l = {pid: a.p.id, nome: a.p.nome, varNome: a.v.nome, cod: a.v.cod, preco: a.v.preco, qtd: s.qtd, extras: [], obs: a.obs, nota};
   const chave = x => [x.nome, x.cod, x.varNome, x.extras.map(e => e.cod + 'x' + e.qtd + (e.obs || '')).join(','), x.obs.join(','), x.nota].join('|');
   const igual = S.cart.find(x => chave(x) === chave(l));
   if (igual) igual.qtd += l.qtd; else S.cart.push(l);
@@ -405,7 +402,7 @@ function desenharLista() {
   $('#titulo').textContent = titulo;
   let html = aviso ? `<p class="aviso">${esc(aviso)}</p>` : '';
   if (!U.busca && U.cat === 'porcoes' && porcoes().length) {
-    $('#lista').innerHTML = html + '<div class="grade umacol">' + MODOS_PORCAO.filter(M => M.m !== 'acomp').map(cardPorcao).join('') + '</div>';
+    $('#lista').innerHTML = html + '<div class="grade umacol">' + MODOS_PORCAO.map(cardPorcao).join('') + '</div>';
     $('#lista').scrollTop = 0; return;
   }
   const semGrupo = !!U.busca;
@@ -420,7 +417,6 @@ function desenharLista() {
     html += card(p);
   }
   if (aberto) html += '</div>';
-  if (!U.busca && U.cat === 'sanduiches' && acomps().length) html += '<div class="grade umacol" style="margin-top:12px">' + cardPorcao(MODO('acomp')) + '</div>';
   $('#lista').innerHTML = html;
   $('#lista').scrollTop = 0;
 }
@@ -481,7 +477,7 @@ function porNoCarrinho(p, s) {
   salvar(); desenharTopo(); desenharCarrinho();
 }
 function depoisDeAdicionar(p, s) {
-  if (p.sugere === 'acomp') return abrir('sugAcomp');
+  if (p.sugere === 'acomp' && PROD[(C.sugestoes.acomp || [])[0]]) return abrir('sugAcomp');
   if (p.sugere === 'salada' && !(s.ex[C.sugestoes.salada.cod] > 0) && !S.cart.some(l => l.cod === C.sugestoes.salada.cod)) return abrir('sugSalada');
   fechar(); toast('Adicionado ao pedido');
 }
@@ -598,9 +594,15 @@ function desenharModal() {
   const sub = subtotalConta();
   if (U.modal === 'produto') h = jan(htmlProduto());
   else if (U.modal === 'porcao') h = jan(htmlPorcao());
-  else if (U.modal === 'sugAcomp') h = jan(`<div class="cab"><h2>Vai um acompanhamento?</h2></div><div class="corpo"><p class="aviso">Seu sanduíche já está no pedido. Quer juntar alguma coisa?</p>
-      <div class="sug">${C.sugestoes.acomp.map(id => cardSug(PROD[id])).join('')}</div></div>
-      <div class="pe"><button class="bt cheio grande" data-act="fechar">Continuar</button></div>`);
+  else if (U.modal === 'sugAcomp') { const b = PROD[C.sugestoes.acomp[0]];
+    h = jan(`<div class="cab"><h2>Vai uma batatinha?</h2><button class="x" data-act="fechar">Agora não</button></div><div class="corpo"><div class="prod">
+      <div class="ft">${thumb(b)}</div><div>
+      <p class="aviso">Seu sanduíche já está no pedido.</p>
+      <h3 class="sec" style="margin-top:6px;font-size:34px;color:var(--azul)">${esc(b.nome)}</h3>
+      ${b.desc ? `<p class="ds">${esc(b.desc)}</p>` : ''}
+      <p style="font-family:var(--display);font-size:40px;color:var(--preto);margin-top:10px">+ ${brl(b.preco)}</p></div></div></div>
+      <div class="pe"><div class="peRow"><button class="bt grande" data-act="fechar">Agora não</button>
+      <button class="bt verm grande" data-act="sugBatata" data-id="${b.id}">Quero a batata · + ${brl(b.preco)}</button></div></div>`); }
   else if (U.modal === 'sugSalada') { const s = C.sugestoes.salada; h = jan(`<div class="cab"><h2>Que tal uma mini salada?</h2></div><div class="corpo">
       <p class="aviso">Seu prato já está no pedido.</p>
       <div class="sug">${cardSug({id: '_salada', nome: s.nome + ' — ' + s.desc, preco: s.preco})}</div></div>
@@ -859,7 +861,7 @@ const A = {
     const m = b.dataset.m, p = PROD[b.dataset.id]; if (!p) return;
     if (m === 'meio') return abrirPorcao(m, p.id);   // falta a outra metade: abre já com esta marcada
     U.sel = {porcao: m, ids: [p.id], obs: [], nota: '', qtd: 1}; porcaoNoCarrinho(); U.sel = null;
-    toast(p.nome + (m === 'meia' ? ' Meia' : m === 'inteira' ? ' Inteira' : '') + ' no pedido');
+    toast(p.nome + (m === 'meia' ? ' Meia' : ' Inteira') + ' no pedido');
   },
   porcaoSel(b) {
     const s = U.sel, id = b.dataset.id; if (!s || !s.porcao) return;
@@ -887,6 +889,7 @@ const A = {
   obs(b) { const o = b.dataset.o, i = U.sel.obs.indexOf(o); if (i < 0) U.sel.obs.push(o); else U.sel.obs.splice(i, 1); desenharModal(); },
   qtd(b) { U.sel.qtd = Math.max(1, Math.min(20, U.sel.qtd + +b.dataset.d)); desenharModal(); },
   add() { const p = PROD[U.sel.id], s = U.sel; if (p.vars && s.v == null) return; porNoCarrinho(p, s); depoisDeAdicionar(p, s); },
+  sugBatata(b) { const p = PROD[b.dataset.id]; if (!p) return; porNoCarrinho(p, {v: null, ex: {}, obs: [], nota: '', qtd: 1}); fechar(); toast(p.nome + ' no pedido'); },
   sugAdd(b) {
     if (b.dataset.id === '_salada') { const s = C.sugestoes.salada; S.cart.push({pid: '_salada', nome: s.nome, varNome: '', cod: s.cod, preco: s.preco, qtd: 1, extras: [], obs: [], nota: ''}); salvar(); desenharTopo(); desenharCarrinho(); fechar(); return toast('Mini salada no pedido'); }
     const p = PROD[b.dataset.id]; porNoCarrinho(p, {v: null, ex: {}, obs: [], nota: '', qtd: 1}); toast(p.nome + ' no pedido');
