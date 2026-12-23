@@ -203,16 +203,17 @@ window.CATALOGO = {
 {
 "id": "porcoes",
 "nome": "Porções",
-"aviso": "Peça duas meias diferentes e monte a sua porção"
+"aviso": "Inteira, meio a meio ou meia: toque num sabor ou abra para ver as fotos"
 },
 {
 "id": "sanduiches",
 "nome": "Sanduíches",
-"aviso": "Peça com batata, anéis de cebola, dadinhos ou aipim"
+"aviso": "Os acompanhamentos estão logo abaixo dos sanduíches"
 },
 {
 "id": "acomp",
-"nome": "Acompanhamentos"
+"nome": "Acompanhamentos",
+"dentroDe": "sanduiches"
 },
 {
 "id": "saladas",
