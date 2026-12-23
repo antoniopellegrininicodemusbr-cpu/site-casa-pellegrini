@@ -192,7 +192,7 @@ window.CATALOGO = {
 },
 {
 "id": "belisquetes",
-"nome": "Belisquetes"
+"nome": "Petiscos Individuais"
 },
 {
 "id": "almoco",
@@ -220,7 +220,7 @@ window.CATALOGO = {
 },
 {
 "id": "drinks",
-"nome": "Drinks e Caipirinhas"
+"nome": "Drinks, Caips e Destilados"
 },
 {
 "id": "vinhos",
@@ -228,7 +228,7 @@ window.CATALOGO = {
 },
 {
 "id": "semalcool",
-"nome": "Sem álcool"
+"nome": "Bebidas sem Álcool"
 },
 {
 "id": "sobremesas",
