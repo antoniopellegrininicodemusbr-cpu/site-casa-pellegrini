@@ -440,7 +440,37 @@ function desenharLista() {
 function desenharTopo() {
   const n = qtdCart();
   $('#btCarrinho').textContent = n ? `Finalizar pedido (${n})` : 'Pedido vazio';
+  avisoPendente(n);
 }
+/* 24/12/2026 (Antonio): evitar que a pessoa ponha o item no pedido e ache que já pediu.
+   1) no PRIMEIRO item do pedido, um aviso com "Continuar pedindo" / "Enviar pedido agora";
+   2) enquanto houver item não enviado, uma barra vermelha fixa embaixo da lista;
+   3) 40 s sem toque com item não enviado: a barra pisca e o aviso volta UMA vez. */
+const LEMBRETE_MS = 40000; let tPend;
+const descansoOn = () => { const d = document.getElementById('descanso'); return !!d && !d.hidden; };
+function avisoPendente(n) {
+  const p = $('#pend'); if (!p) return;
+  p.hidden = !n;
+  document.body.classList.toggle('pendOn', !!n);
+  if (n) p.innerHTML = `<span>${n} ${n === 1 ? 'item ainda NÃO enviado' : 'itens ainda NÃO enviados'}</span><b>Enviar pedido ›</b>`;
+  if (U.nAnt === undefined) U.nAnt = n;            // ao abrir o app com pedido guardado: só a barra, sem aviso
+  if (!n) { U.avisoPrim = false; U.lembrou = false; p.classList.remove('pisca'); }
+  else if (!U.nAnt) U.avisoPrim = true;
+  U.nAnt = n; armarLembrete(); setTimeout(talvezAviso, 0);
+}
+function talvezAviso() {
+  if (!U.avisoPrim || U.modal || U.cartOpen || descansoOn() || !qtdCart()) return;
+  U.avisoPrim = false; $('#toast').hidden = true; U.avisoTipo = 'primeiro'; abrir('aviso');
+}
+function armarLembrete() {
+  clearTimeout(tPend); const p = $('#pend'); if (p) p.classList.remove('pisca');
+  if (qtdCart()) tPend = setTimeout(() => {
+    if (!qtdCart()) return;
+    $('#pend').classList.add('pisca');
+    if (!U.lembrou && !U.modal && !U.cartOpen && !descansoOn()) { U.lembrou = true; U.avisoPrim = false; U.avisoTipo = 'lembrete'; abrir('aviso'); }
+  }, LEMBRETE_MS);
+}
+document.addEventListener('pointerdown', armarLembrete, true);
 function tudo() { desenharLado(); desenharLista(); desenharTopo(); desenharCarrinho(); desenharTags(); }
 
 /* ---------- produto ---------- */
@@ -602,7 +632,7 @@ async function atualizarConta() {
 
 /* ---------- janelas ---------- */
 function abrir(tipo) { U.modal = tipo; desenharModal(); }
-function fechar() { pararLeitorQr(); U.modal = null; U.sel = null; $('#modal').hidden = true; $('#modal').innerHTML = ''; }
+function fechar() { pararLeitorQr(); U.modal = null; U.sel = null; $('#modal').hidden = true; $('#modal').innerHTML = ''; setTimeout(talvezAviso, 0); }
 function jan(html, estreita) { return `<div class="jan ${estreita ? 'estreita' : ''}" role="dialog" aria-modal="true">${html}</div>`; }
 function cardSug(p) {
   return `<div class="card" style="min-height:92px"><div class="th">${thumb(p)}</div><div class="tx"><div class="nm">${esc(p.nome)}</div><div class="pr">+ ${brl(p.preco)}</div></div>
@@ -651,6 +681,11 @@ function desenharModal() {
       ${S.cart.map(l => `<div class="linha">${corpoLinha(l, true, true)}</div>`).join('')}
       <p class="aviso" style="margin-top:12px">Depois de enviar, o pedido já começa a ser preparado.</p></div>
       <div class="pe"><div class="peRow"><button class="bt grande" data-act="voltarCart">Voltar</button><button class="bt verm grande" data-act="enviar">Enviar agora</button></div></div>`, true); }
+  else if (U.modal === 'aviso') { const n = qtdCart(), lem = U.avisoTipo === 'lembrete';
+    h = jan(`<div class="corpo"><div class="centro"><div class="ok falta">!</div>
+      <h3>${lem ? 'Seu pedido ainda não foi enviado' : 'Está no pedido. Falta enviar!'}</h3>
+      <p>${n === 1 ? 'O item só vai' : 'Os ' + n + ' itens só vão'} pra cozinha quando você tocar em <b>Enviar pedido</b>.</p></div></div>
+      <div class="pe"><div class="peRow"><button class="bt grande" data-act="fechar">Continuar pedindo</button><button class="bt verm grande" data-act="revisar">Enviar pedido agora</button></div></div>`, true); }
   else if (U.modal === 'enviado') h = jan(`<div class="corpo"><div class="centro"><div class="ok">✓</div><h3>Pedido enviado!</h3><p>Em alguns instantes ele chega na sua mesa.</p></div></div>
       <div class="pe"><button class="bt cheio grande" data-act="fechar">Ok, obrigado</button></div>`, true);
   else if (U.modal === 'conta' && real()) {
@@ -942,11 +977,11 @@ const A = {
     if (b.dataset.id === '_salada') { const s = C.sugestoes.salada; S.cart.push({pid: '_salada', nome: s.nome, varNome: '', cod: s.cod, preco: s.preco, qtd: 1, extras: [], obs: [], nota: ''}); salvar(); desenharTopo(); desenharCarrinho(); fechar(); return toast('Mini salada no pedido'); }
     const p = PROD[b.dataset.id]; porNoCarrinho(p, {v: null, ex: {}, obs: [], nota: '', qtd: 1}); toast(p.nome + ' no pedido');
   },
-  carrinho() { U.cartOpen = true; desenharCarrinho(); },
+  carrinho() { U.cartOpen = true; U.avisoPrim = false; desenharCarrinho(); },
   fechar() { if (U.modal) fechar(); else { U.cartOpen = false; desenharCarrinho(); } },
   cq(b) { const l = S.cart[+b.dataset.i]; l.qtd += +b.dataset.d; if (l.qtd < 1) S.cart.splice(+b.dataset.i, 1); salvar(); desenharTopo(); desenharCarrinho(); },
   tirar(b) { S.cart.splice(+b.dataset.i, 1); salvar(); desenharTopo(); desenharCarrinho(); },
-  revisar() { if (S.cart.length) abrir('revisar'); },
+  revisar() { U.avisoPrim = false; if (S.cart.length) abrir('revisar'); },
   voltarCart() { fechar(); U.cartOpen = true; desenharCarrinho(); },
   enviar() { enviar(); },
   conta() { U.cartOpen = false; desenharCarrinho(); abrir('conta'); atualizarConta(); },
