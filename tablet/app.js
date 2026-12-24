@@ -276,6 +276,16 @@ const totalLinha = l => (l.preco + l.extras.reduce((s, e) => s + e.preco * e.qtd
 const totalCart = () => S.cart.reduce((s, l) => s + totalLinha(l), 0);
 const qtdCart = () => S.cart.reduce((s, l) => s + l.qtd, 0);
 const subtotalConta = () => S.conta.reduce((s, l) => s + totalLinha(l), 0);
+const ehMeio = l => l.nome === 'Porção meio a meio' && l.extras && l.extras.length === 1;
+// corpo de uma linha de pedido: o meio a meio são dois itens no Colibri, então mostra as duas meias, cada uma com o seu valor
+function corpoLinha(l, comQtd) {
+  const q = comQtd ? l.qtd + '× ' : '';
+  if (!ehMeio(l)) return `<div class="nm">${q}${esc(l.nome)}</div><div class="vl">${brl(totalLinha(l))}</div>${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}`;
+  const e = l.extras[0], obs = [...(l.rotulo || l.obs), l.nota ? '“' + l.nota + '”' : ''].filter(Boolean).join(' · ');
+  return `<div class="dt tagm">Porção meio a meio</div>
+    <div class="nm">${q}${esc(l.varNome)}</div><div class="vl">${brl(l.preco * l.qtd)}</div>
+    <div class="nm">${q}${esc(e.nome)}</div><div class="vl">${brl(e.preco * e.qtd * l.qtd)}</div>${obs ? `<div class="dt">${esc(obs)}</div>` : ''}`;
+}
 const detalhe = l => [l.varNome, ...l.extras.map(e => '+ ' + (e.qtd > 1 ? e.qtd + '× ' : '') + e.nome), ...(l.rotulo || l.obs), l.nota ? '“' + l.nota + '”' : ''].filter(Boolean).join(' · ');
 
 /* ---------- desenho: lateral e lista ---------- */
@@ -493,8 +503,7 @@ function desenharCarrinho() {
   $('#fundo').hidden = !U.cartOpen;
   let h = `<div class="cab"><h2>Seu pedido</h2><button class="x" data-act="fechar">Fechar</button></div><div class="corpo">`;
   if (!S.cart.length) h += '<p class="vazio">Seu pedido está vazio.<br>Toque no <b>+</b> de um produto pra começar.</p>';
-  h += S.cart.map((l, i) => `<div class="linha"><div class="nm">${esc(l.nome)}</div><div class="vl">${brl(totalLinha(l))}</div>
-      ${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}
+  h += S.cart.map((l, i) => `<div class="linha">${corpoLinha(l, false)}
       <div class="ac"><span class="qt"><button data-act="cq" data-i="${i}" data-d="-1" aria-label="Menos">−</button><span>${l.qtd}</span><button data-act="cq" data-i="${i}" data-d="1" aria-label="Mais">+</button></span>
       <button class="tirar" data-act="tirar" data-i="${i}">Tirar do pedido</button></div></div>`).join('');
   h += `</div><div class="pe">
@@ -614,7 +623,7 @@ function desenharModal() {
       <div class="pe"><button class="bt cheio grande" data-act="fechar">Agora não</button></div>`, true); }
   else if (U.modal === 'revisar') { const n = qtdCart(); h = jan(`<div class="cab"><h2>Enviar pra cozinha?</h2></div><div class="corpo">
       <p><b>Mesa ${esc(S.mesa)}</b> · ${n} ${n === 1 ? 'item' : 'itens'}</p>
-      ${S.cart.map(l => `<div class="linha"><div class="nm">${l.qtd}× ${esc(l.nome)}</div><div class="vl">${brl(totalLinha(l))}</div>${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}</div>`).join('')}
+      ${S.cart.map(l => `<div class="linha">${corpoLinha(l, true)}</div>`).join('')}
       <p class="aviso" style="margin-top:12px">Depois de enviar, o pedido já começa a ser preparado.</p></div>
       <div class="pe"><div class="peRow"><button class="bt grande" data-act="voltarCart">Voltar</button><button class="bt verm grande" data-act="enviar">Enviar agora</button></div></div>`, true); }
   else if (U.modal === 'enviado') h = jan(`<div class="corpo"><div class="centro"><div class="ok">✓</div><h3>Pedido enviado!</h3><p>Em alguns instantes ele chega na sua mesa.</p></div></div>
@@ -649,7 +658,7 @@ function desenharModal() {
   else if (U.modal === 'conta') {
     const serv = sub * SERVICO;
     h = jan(`<div class="cab"><h2>Conta da mesa ${esc(S.mesa)}</h2><button class="x" data-act="fechar">Fechar</button></div><div class="corpo">
-      ${S.conta.length ? S.conta.map(l => `<div class="linha"><div class="nm">${l.qtd}× ${esc(l.nome)}</div><div class="vl">${brl(totalLinha(l))}</div>${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}</div>`).join('') : '<p class="vazio">Nenhum pedido enviado ainda.</p>'}
+      ${S.conta.length ? S.conta.map(l => `<div class="linha">${corpoLinha(l, true)}</div>`).join('') : '<p class="vazio">Nenhum pedido enviado ainda.</p>'}
       </div><div class="pe"><div class="tot menor"><span>Consumo</span><span>${brl(sub)}</span></div>
       <div class="tot menor"><span>Serviço (10%)</span><span>${brl(serv)}</span></div>
       <div class="tot"><span>Total</span><span>${brlRS(sub + serv)}</span></div>${porPessoa(sub + serv)}
