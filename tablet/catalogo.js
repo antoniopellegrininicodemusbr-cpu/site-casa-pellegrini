@@ -1500,7 +1500,7 @@ window.CATALOGO = {
 "id": "v177",
 "cat": "drinks",
 "nome": "Caipirinha",
-"desc": "Cachaça, fruta e açúcar. Em \"Duas frutas\", escreva quais você quer.",
+"desc": "Cachaça, fruta e açúcar. Em \"Duas frutas\", você escolhe as duas.",
 "grupo": "Caipirinhas",
 "varTitulo": "Fruta",
 "vars": [
@@ -1568,7 +1568,7 @@ window.CATALOGO = {
 "id": "v185",
 "cat": "drinks",
 "nome": "Caipivodka Smirnoff",
-"desc": "Vodka Smirnoff, fruta e açúcar. Em \"Duas frutas\", escreva quais você quer.",
+"desc": "Vodka Smirnoff, fruta e açúcar. Em \"Duas frutas\", você escolhe as duas.",
 "grupo": "Caipirinhas",
 "varTitulo": "Fruta",
 "vars": [
@@ -2100,7 +2100,7 @@ window.CATALOGO = {
 "id": "v52",
 "cat": "semalcool",
 "nome": "Suco natural 300ml",
-"desc": "Em \"Duas frutas\", escreva quais você quer.",
+"desc": "Em \"Duas frutas\", você escolhe as duas.",
 "grupo": "Sucos e sodas",
 "varTitulo": "Fruta",
 "vars": [
