@@ -297,7 +297,8 @@ th{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:.04e
 #pend b{font-weight:400;background:var(--branco);color:var(--verm);padding:8px 14px;white-space:nowrap}
 #pend.pisca{animation:pendP .7s ease-in-out infinite alternate}
 @keyframes pendP{from{background:var(--verm)}to{background:#7E0F17}}
-.centro .ok.falta{background:var(--verm);color:var(--branco)}
+.centro .ok.carr{display:flex;align-items:center;justify-content:center}
+.centro .ok.carr svg{width:56px;height:56px}
 body.pendOn #toast{bottom:96px}
 @media (max-width:700px){.prod{grid-template-columns:1fr}.prod .ft{aspect-ratio:16/9;font-size:70px}}
 </style>
