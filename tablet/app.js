@@ -607,7 +607,7 @@ async function enviarColibri() {
   if (r.estado === 'feita' && antigo) {
     // o pedido de antes TINHA chegado, e o carrinho mudou depois: não apaga nada sozinho
     if (r.resultado && r.resultado.itens) S.contaColibri = {ts: Date.now(), ...r.resultado};
-    salvar(); U.msgErro = 'O pedido que você enviou antes JÁ chegou na cozinha. Confira em "Minha conta" e tire do pedido o que já foi antes de enviar de novo.';
+    salvar(); U.msgErro = 'O pedido que você enviou antes JÁ foi recebido. Confira em "Minha conta" e tire do pedido o que já foi antes de enviar de novo.';
     return abrir('falhou');
   }
   if (r.estado === 'feita') {
@@ -676,15 +676,15 @@ function desenharModal() {
       <p class="aviso">Seu prato já está no pedido.</p>
       <div class="sug">${cardSug({id: '_salada', nome: s.nome + ' — ' + s.desc, preco: s.preco})}</div></div>
       <div class="pe"><button class="bt cheio grande" data-act="fechar">Agora não</button></div>`, true); }
-  else if (U.modal === 'revisar') { const n = qtdCart(); h = jan(`<div class="cab"><h2>Enviar pra cozinha?</h2></div><div class="corpo">
+  else if (U.modal === 'revisar') { const n = qtdCart(); h = jan(`<div class="cab"><h2>Enviar o pedido?</h2></div><div class="corpo">
       <p><b>Mesa ${esc(S.mesa)}</b> · ${n} ${n === 1 ? 'item' : 'itens'}</p>
       ${S.cart.map(l => `<div class="linha">${corpoLinha(l, true, true)}</div>`).join('')}
       <p class="aviso" style="margin-top:12px">Depois de enviar, o pedido já começa a ser preparado.</p></div>
       <div class="pe"><div class="peRow"><button class="bt grande" data-act="voltarCart">Voltar</button><button class="bt verm grande" data-act="enviar">Enviar agora</button></div></div>`, true); }
   else if (U.modal === 'aviso') { const n = qtdCart(), lem = U.avisoTipo === 'lembrete';
-    h = jan(`<div class="corpo"><div class="centro"><div class="ok falta">!</div>
+    h = jan(`<div class="corpo"><div class="centro"><div class="ok carr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h2.6l2.3 10.2h10.2l2-7.2H6.3"/><circle cx="9" cy="18.6" r="1.5"/><circle cx="16.4" cy="18.6" r="1.5"/></svg></div>
       <h3>${lem ? 'Seu pedido ainda não foi enviado' : 'Está no pedido. Falta enviar!'}</h3>
-      <p>${n === 1 ? 'O item só vai' : 'Os ' + n + ' itens só vão'} pra cozinha quando você tocar em <b>Enviar pedido</b>.</p></div></div>
+      <p>${n === 1 ? 'O item só é pedido' : 'Os ' + n + ' itens só são pedidos'} quando você tocar em <b>Enviar pedido</b>.</p></div></div>
       <div class="pe"><div class="peRow"><button class="bt grande" data-act="fechar">Continuar pedindo</button><button class="bt verm grande" data-act="revisar">Enviar pedido agora</button></div></div>`, true); }
   else if (U.modal === 'enviado') h = jan(`<div class="corpo"><div class="centro"><div class="ok">✓</div><h3>Pedido enviado!</h3><p>Em alguns instantes ele chega na sua mesa.</p></div></div>
       <div class="pe"><button class="bt cheio grande" data-act="fechar">Ok, obrigado</button></div>`, true);
@@ -708,9 +708,9 @@ function desenharModal() {
       <p class="aviso">Em quantas pessoas vamos dividir? O garçom já traz a conta dividida.</p>
       <div class="npes">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button class="tec" data-act="pessoas" data-n="${n}">${n === 1 ? 'Não dividir' : n}</button>`).join('')}
       <button class="tec" data-act="pessoasMais">Mais de 8</button></div></div>`, true);
-  else if (U.modal === 'enviando') h = jan(`<div class="corpo"><div class="centro"><div class="gira" aria-hidden="true"></div><h3>Enviando pra cozinha…</h3><p>Só um instante.</p></div></div>`, true);
+  else if (U.modal === 'enviando') h = jan(`<div class="corpo"><div class="centro"><div class="gira" aria-hidden="true"></div><h3>Enviando pedido…</h3><p>Só um instante.</p></div></div>`, true);
   else if (U.modal === 'incerto') h = jan(`<div class="corpo"><div class="centro"><div class="ok erro-x">?</div><h3>Não deu pra confirmar</h3>
-      <p>Não conseguimos confirmar se o seu pedido chegou na cozinha. <b>Ele não será enviado duas vezes</b>: toque em Verificar, ou chame o garçom.</p></div></div>
+      <p>Não conseguimos confirmar se o seu pedido chegou. <b>Ele não será enviado duas vezes</b>: toque em Verificar, ou chame o garçom.</p></div></div>
       <div class="pe"><div class="peRow"><button class="bt grande" data-act="garcom">Chamar garçom</button><button class="bt verm grande" data-act="enviar">Verificar agora</button></div>
       <button class="bt" data-act="fechar">Fechar</button></div>`, true);
   else if (U.modal === 'falhou') h = jan(`<div class="corpo"><div class="centro"><div class="ok erro-x">!</div><h3>Pedido não enviado</h3><p>${esc(U.msgErro)}</p></div></div>
@@ -900,7 +900,7 @@ function desenharTags() {
   // 21/12 23:28 (Antonio): o TEMPO só aparece no painel dos garçons — no tablet do cliente, não (pra não expor a demora)
   document.body.classList.toggle('real', real());
   const av = $('#aviso');
-  if (av) av.innerHTML = !real() ? '<b>Demonstração</b> — os pedidos deste aparelho NÃO vão pra cozinha.'
+  if (av) av.innerHTML = !real() ? '<b>Demonstração</b> — os pedidos deste aparelho NÃO são enviados de verdade.'
     : !mesaMontada() ? '<b>Mesa ainda não liberada.</b> Olhe o cardápio à vontade — pra pedir, chame o garçom. <button data-act="teste">Garçom: liberar</button>' : '';
   el.innerHTML = meus.map(c => `<div class="tag"><div><b>${esc(c.nome)}</b><br><small>a equipe já foi avisada</small></div>
     <button data-act="confirmarChamado" data-tipo="${esc(c.tipo)}">Garçom: confirmar</button></div>`).join('');
