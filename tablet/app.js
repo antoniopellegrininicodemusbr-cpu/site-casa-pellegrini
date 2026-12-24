@@ -283,6 +283,9 @@ function corpoLinha(l, comQtd, semPreco) {
   const q = comQtd ? l.qtd + '× ' : '';
   if (!ehMeio(l)) return `<div class="nm">${q}${esc(l.nome)}</div>${vl(totalLinha(l))}${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}`;
   const e = l.extras[0], obs = [...(l.rotulo || l.obs), l.nota ? '“' + l.nota + '”' : ''].filter(Boolean).join(' · ');
+  // sem preço (Seu pedido / confirmar): as duas metades numa linha só, "Meia X com meia Y" (Antonio, 24/12/2026)
+  if (semPreco) return `<div class="dt tagm">Porção meio a meio</div>
+    <div class="nm" style="grid-column:1/-1">${q}${esc(l.varNome)} com ${esc(e.nome.charAt(0).toLowerCase() + e.nome.slice(1))}</div>${obs ? `<div class="dt">${esc(obs)}</div>` : ''}`;
   return `<div class="dt tagm">Porção meio a meio</div>
     <div class="nm">${q}${esc(l.varNome)}</div>${vl(l.preco * l.qtd)}
     <div class="nm">${q}${esc(e.nome)}</div>${vl(e.preco * e.qtd * l.qtd)}${obs ? `<div class="dt">${esc(obs)}</div>` : ''}`;
@@ -329,7 +332,7 @@ const varPorcao = (p, nome) => vEf(p.vars.find(v => v.nome === nome));
 function cardPorcao(M) {
   const ps = itensModo(M);
   const chips = ps.map(p => { const v = varPorcao(p, M.v);
-    return `<button class="sab" data-act="porcaoChip" data-m="${M.m}" data-id="${p.id}" aria-label="${esc(M.nome)}: ${esc(p.nome)}">${esc(p.nome)}<b>${brl(v.preco)}</b></button>`; }).join('');
+    return `<button class="sab" data-act="porcaoChip" data-m="${M.m}" data-id="${p.id}" aria-label="${esc(M.nome)}: ${esc(p.nome)}">${esc(p.nome)}</button>`; }).join('');
   return `<div class="card comvar porc" role="button" tabindex="0" data-act="porcao" data-m="${M.m}">
     <div class="th ${M.capa.length > 1 ? 'duas' : ''}">${M.capa.map(f => `<img src="img/${esc(f)}" alt="" loading="lazy">`).join('')}</div>
     <div class="tx"><div class="nm">${esc(M.nome)}</div><div class="ds">${esc(M.desc)}${M.m === 'meio' ? ' O preço é a soma das duas metades.' : ''}</div>
@@ -355,8 +358,7 @@ function htmlPorcao() {
   s.obs = s.obs.filter(o => obs.includes(o));
   if (obs.length) h += `<h3 class="sec">Observações</h3><div class="chips">` +
     obs.map(o => `<button class="chip ${s.obs.includes(o) ? 'on' : ''}" data-act="obs" data-o="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
-  h += `<h3 class="sec">Quer trocar alguma coisa?<small>escreva aqui</small></h3>
-    <textarea id="nota" maxlength="120" placeholder="Ex.: molho à parte">${esc(s.nota)}</textarea>`;
+  // 24/12/2026 (Antonio): sem campo de escrever — convidava o cliente a inventar pedido que a casa não faz. Ficam só as observações prontas.
   h += `</div><div class="pe"><div class="peRow">
     <span class="qt"><button data-act="qtd" data-d="-1" aria-label="Diminuir quantidade">−</button><span>${s.qtd}</span><button data-act="qtd" data-d="1" aria-label="Aumentar quantidade">+</button></span>
     <button class="bt verm grande" data-act="porcaoAdd" ${falta ? 'disabled' : ''}>${falta ? (M.m === 'meio' ? (falta === 2 ? 'Escolha as duas metades' : 'Escolha a outra metade') : 'Escolha a porção') : 'Adicionar'}</button></div></div>`;
@@ -454,6 +456,12 @@ function precoSel() {
   for (const g of p.extras || []) for (const e of g.itens) ex += (s.ex[e.cod] || 0) * e.preco;
   return (base + ex) * s.qtd;
 }
+/* 24/12/2026 (Antonio): "Duas frutas" (caipirinha, caipivodka, suco) escolhe as frutas como o meio a meio: 1ª fruta, 2ª fruta.
+   As frutas são observações do produto no Colibri; fora do "Duas frutas" elas não aparecem. */
+const semAcento = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const FRUTAS = {abacaxi: 'Abacaxi', kiwi: 'Kiwi', laranja: 'Laranja', limao: 'Limão', manga: 'Manga', maracuja: 'Maracujá', morango: 'Morango'};
+const ehFruta = o => semAcento(o) in FRUTAS;
+const duasFrutas = (p, i) => !!(p.vars && i != null && p.vars[i] && semAcento(p.vars[i].nome) === 'duas frutas' && (p.obs || []).filter(ehFruta).length >= 2);
 function htmlProduto() {
   const p = PROD[U.sel.id], s = U.sel;
   let h = `<div class="cab"><h2>${esc(p.nome)}</h2><button class="x" data-act="fechar">Fechar</button></div><div class="corpo"><div class="prod">
@@ -461,7 +469,16 @@ function htmlProduto() {
   if (p.desc) h += `<p class="ds">${esc(p.desc)}</p>`;
   if (p.vars) {
     h += `<h3 class="sec">${esc(p.varTitulo)}<small>escolha 1</small></h3><div class="chips">` +
-      p.vars.map((v0, i) => { const v = vEf(v0); return `<button class="chip ${s.v === i ? 'on' : ''}" data-act="var" data-i="${i}">${esc(v.nome)}${v.hh ? '<em>Happy Hour</em>' : ''}<b>${brl(v.preco)}</b>${v.hh ? `<s>${brl(v.de)}</s>` : ''}</button>`; }).join('') + '</div>';
+      (() => {
+        // 24/12/2026 (Antonio): quando quase todos os sabores custam igual (caipirinhas), o quadradinho não repete o preço;
+        // só o sabor mais caro mostra a diferença ("+ 2,90"). Tamanhos e listas pequenas seguem com o preço cheio.
+        const pr = p.vars.map(v => vEf(v).preco), cont = {}; pr.forEach(x => cont[x] = (cont[x] || 0) + 1);
+        const comum = +Object.keys(cont).sort((a, b) => cont[b] - cont[a])[0];
+        const maioria = pr.some(x => x !== pr[0]) && p.vars.length > 3 && cont[comum] > p.vars.length / 2;
+        return p.vars.map((v0, i) => { const v = vEf(v0), d = Math.round((v.preco - comum) * 100) / 100;
+          const preco = maioria ? (d ? `<b>${d > 0 ? '+' : '−'} ${brl(Math.abs(d))}</b>` : '') : `<b>${brl(v.preco)}</b>${v.hh ? `<s>${brl(v.de)}</s>` : ''}`;
+          return `<button class="chip ${s.v === i ? 'on' : ''}" data-act="var" data-i="${i}">${esc(v.nome)}${v.hh ? '<em>Happy Hour</em>' : ''}${preco}</button>`; }).join('');
+      })() + '</div>';
   }
   for (const g of p.extras || []) {
     h += `<h3 class="sec">${esc(g.titulo)}<small>opcional</small></h3>` + g.itens.map(e => {
@@ -470,22 +487,29 @@ function htmlProduto() {
         <span class="qt"><button data-act="ex" data-cod="${e.cod}" data-d="-1" aria-label="Menos ${esc(e.nome)}">−</button><span>${q}</span><button data-act="ex" data-cod="${e.cod}" data-d="1" aria-label="Mais ${esc(e.nome)}">+</button></span></div>`;
     }).join('');
   }
-  if (p.obs && p.obs.length) {
+  const duas = duasFrutas(p, s.v), temFrutas = (p.obs || []).some(ehFruta) && (p.vars || []).some((_, i) => duasFrutas(p, i));
+  if (!duas) s.frutas = [];
+  if (duas) h += `<h3 class="sec">Frutas<small>escolha 2</small></h3><div class="chips">` +
+    p.obs.filter(ehFruta).map(o => { const i = s.frutas.indexOf(o);
+      return `<button class="chip ${i >= 0 ? 'on' : ''}" data-act="fruta" data-o="${esc(o)}">${esc(FRUTAS[semAcento(o)])}${i >= 0 ? `<em>${i + 1}ª fruta</em>` : ''}</button>`; }).join('') + '</div>';
+  const obsL = (p.obs || []).filter(o => !(temFrutas && ehFruta(o)));
+  s.obs = s.obs.filter(o => obsL.includes(o));
+  if (obsL.length) {
     h += `<h3 class="sec">Observações</h3><div class="chips">` +
-      p.obs.map(o => `<button class="chip ${s.obs.includes(o) ? 'on' : ''}" data-act="obs" data-o="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
+      obsL.map(o => `<button class="chip ${s.obs.includes(o) ? 'on' : ''}" data-act="obs" data-o="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
   }
-  h += `<h3 class="sec">Quer trocar alguma coisa?<small>escreva aqui</small></h3>
-    <textarea id="nota" maxlength="120" placeholder="Ex.: sem cebola, molho à parte">${esc(s.nota)}</textarea>`;
+  const faltaF = duas ? 2 - s.frutas.length : 0;
+  // 24/12/2026 (Antonio): sem campo de escrever — convidava o cliente a inventar pedido que a casa não faz. Ficam só as observações prontas.
   h += `</div></div></div><div class="pe"><div class="peRow">
     <span class="qt"><button data-act="qtd" data-d="-1" aria-label="Diminuir quantidade">−</button><span>${s.qtd}</span><button data-act="qtd" data-d="1" aria-label="Aumentar quantidade">+</button></span>
-    <button class="bt verm grande" data-act="add" ${p.vars && s.v == null ? 'disabled' : ''}>${p.vars && s.v == null ? 'Escolha ' + esc(p.varTitulo.toLowerCase()) : 'Adicionar · ' + brl(precoSel())}</button></div></div>`;
+    <button class="bt verm grande" data-act="add" ${(p.vars && s.v == null) || faltaF ? 'disabled' : ''}>${p.vars && s.v == null ? 'Escolha ' + esc(p.varTitulo.toLowerCase()) : faltaF ? (faltaF === 2 ? 'Escolha as duas frutas' : 'Escolha a outra fruta') : 'Adicionar · ' + brl(precoSel())}</button></div></div>`;
   return h;
 }
 function porNoCarrinho(p, s) {
   const v = p.vars ? vEf(p.vars[s.v]) : null;
   const extras = [];
   for (const g of p.extras || []) for (const e of g.itens) if (s.ex[e.cod]) extras.push({nome: e.nome, cod: e.cod, preco: e.preco, qtd: s.ex[e.cod]});
-  const l = {pid: p.id, nome: p.nome, varNome: v ? v.nome + (v.hh ? ' (Happy Hour)' : '') : '', cod: v ? v.cod : p.cod, preco: v ? v.preco : p.preco, qtd: s.qtd, extras, obs: [...s.obs], nota: (s.nota || '').trim()};
+  const l = {pid: p.id, nome: p.nome, varNome: v ? v.nome + (v.hh ? ' (Happy Hour)' : '') : '', cod: v ? v.cod : p.cod, preco: v ? v.preco : p.preco, qtd: s.qtd, extras, obs: [...(s.frutas || []), ...s.obs], nota: (s.nota || '').trim()};
   const chave = x => [x.cod, x.varNome, x.extras.map(e => e.cod + 'x' + e.qtd).join(','), x.obs.join(','), x.nota].join('|');
   const igual = S.cart.find(x => chave(x) === chave(l));
   if (igual) igual.qtd += l.qtd; else S.cart.push(l);
@@ -617,7 +641,7 @@ function desenharModal() {
       ${b.desc ? `<p class="ds">${esc(b.desc)}</p>` : ''}
       <p style="font-family:var(--display);font-size:40px;color:var(--preto);margin-top:10px">+ ${brl(b.preco)}</p></div></div></div>
       <div class="pe"><div class="peRow"><button class="bt grande" data-act="fechar">Agora não</button>
-      <button class="bt verm grande" data-act="sugBatata" data-id="${b.id}">Quero a batata · + ${brl(b.preco)}</button></div></div>`); }
+      <button class="bt verm grande" data-act="sugBatata" data-id="${b.id}">Quero a batata</button></div></div>`); }
   else if (U.modal === 'sugSalada') { const s = C.sugestoes.salada; h = jan(`<div class="cab"><h2>Que tal uma mini salada?</h2></div><div class="corpo">
       <p class="aviso">Seu prato já está no pedido.</p>
       <div class="sug">${cardSug({id: '_salada', nome: s.nome + ' — ' + s.desc, preco: s.preco})}</div></div>
@@ -880,9 +904,9 @@ const A = {
   porcao(b) { abrirPorcao(b.dataset.m); },
   porcaoChip(b) {
     const m = b.dataset.m, p = PROD[b.dataset.id]; if (!p) return;
-    if (m === 'meio') return abrirPorcao(m, p.id);   // falta a outra metade: abre já com esta marcada
-    U.sel = {porcao: m, ids: [p.id], obs: [], nota: '', qtd: 1}; porcaoNoCarrinho(); U.sel = null;
-    toast(p.nome + (m === 'meia' ? ' Meia' : ' Inteira') + ' no pedido');
+    // 24/12/2026 (Antonio): os preços saíram dos quadradinhos de fora e ficam só dentro — então o quadradinho sempre
+    // abre a tela com o sabor já marcado (lá a pessoa vê o preço e toca em Adicionar), em vez de lançar direto.
+    return abrirPorcao(m, p.id);
   },
   porcaoSel(b) {
     const s = U.sel, id = b.dataset.id; if (!s || !s.porcao) return;
@@ -902,14 +926,17 @@ const A = {
   },
   rapidoVar(b) {
     const p = PROD[b.dataset.id], s = {v: +b.dataset.i, ex: {}, obs: [], nota: '', qtd: 1};
+    if (duasFrutas(p, s.v)) { U.sel = {id: p.id, v: s.v, ex: {}, obs: [], frutas: [], nota: '', qtd: 1}; return abrir('produto'); }   // precisa escolher as duas frutas
     porNoCarrinho(p, s);
     if (p.sugere) depoisDeAdicionar(p, s); else toast(p.nome + ' ' + p.vars[s.v].nome + ' no pedido');
   },
   var(b) { U.sel.v = +b.dataset.i; desenharModal(); },
+  fruta(b) { const f = U.sel.frutas || (U.sel.frutas = []), o = b.dataset.o, i = f.indexOf(o);
+    if (i >= 0) f.splice(i, 1); else { if (f.length >= 2) f.pop(); f.push(o); } desenharModal(); },
   ex(b) { const c = b.dataset.cod; U.sel.ex[c] = Math.max(0, Math.min(9, (U.sel.ex[c] || 0) + +b.dataset.d)); desenharModal(); },
   obs(b) { const o = b.dataset.o, i = U.sel.obs.indexOf(o); if (i < 0) U.sel.obs.push(o); else U.sel.obs.splice(i, 1); desenharModal(); },
   qtd(b) { U.sel.qtd = Math.max(1, Math.min(20, U.sel.qtd + +b.dataset.d)); desenharModal(); },
-  add() { const p = PROD[U.sel.id], s = U.sel; if (p.vars && s.v == null) return; porNoCarrinho(p, s); depoisDeAdicionar(p, s); },
+  add() { const p = PROD[U.sel.id], s = U.sel; if (p.vars && s.v == null) return; if (duasFrutas(p, s.v) && (s.frutas || []).length < 2) return; porNoCarrinho(p, s); depoisDeAdicionar(p, s); },
   sugBatata(b) { const p = PROD[b.dataset.id]; if (!p) return; porNoCarrinho(p, {v: null, ex: {}, obs: [], nota: '', qtd: 1}); fechar(); toast(p.nome + ' no pedido'); },
   sugAdd(b) {
     if (b.dataset.id === '_salada') { const s = C.sugestoes.salada; S.cart.push({pid: '_salada', nome: s.nome, varNome: '', cod: s.cod, preco: s.preco, qtd: 1, extras: [], obs: [], nota: ''}); salvar(); desenharTopo(); desenharCarrinho(); fechar(); return toast('Mini salada no pedido'); }
