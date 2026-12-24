@@ -1,7 +1,7 @@
 /* Tablet de Mesa Pellegrini — guarda o app no aparelho pra abrir mesmo se o Wi-Fi piscar (22/12/2026).
    Página, programa e cardápio: tenta a internet primeiro (pega atualização na hora) e cai pra cópia guardada.
    Fotos e letra: usa a cópia guardada e renova por trás. Chamadas ao servidor do Clube NÃO passam por aqui. */
-const CACHE = 'tablet-pellegrini-v24';
+const CACHE = 'tablet-pellegrini-v25';
 const CASCA = ['./', 'index.html', 'app.js', 'local.js', 'catalogo.js', 'jsQR.min.js', 'painel.html', 'fonts/bebas-neue.woff2',
   'img/logo-sm.webp', 'img/qr-google.svg', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCA)).then(() => self.skipWaiting())); });
