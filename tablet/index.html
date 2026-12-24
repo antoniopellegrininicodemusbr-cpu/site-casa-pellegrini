@@ -197,6 +197,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .tirar{margin-left:auto;font-size:13px;text-decoration:underline;color:var(--verm);padding:8px}
 .tot{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-size:30px;color:var(--azul)}
 .tot.menor{font-size:20px;color:var(--cinza)}
+.npes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.npes .tec{min-height:64px;font-size:30px}
+.npes .tec[data-n="1"],.npes .tec[data-act="pessoasMais"]{grid-column:span 2;font-size:22px}
 .vazio{color:var(--cinza);padding:30px 0;text-align:center}
 </style>
 <div id="fundo" hidden data-act="fechar"></div>
