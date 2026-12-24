@@ -1846,16 +1846,6 @@ window.CATALOGO = {
 ]
 },
 {
-"id": "p86",
-"cat": "vinhos",
-"nome": "Taça Jota Pe — suave",
-"desc": "Taça de 175ml (¼ de garrafa).",
-"grupo": "Taças",
-"cod": "901",
-"preco": 19.9,
-"obs": []
-},
-{
 "id": "v785",
 "cat": "vinhos",
 "nome": "Taça Miolo",
@@ -1871,6 +1861,23 @@ window.CATALOGO = {
 {
 "nome": "Rosé seco",
 "cod": "3654",
+"preco": 19.9
+}
+],
+"preco": 19.9,
+"obs": []
+},
+{
+"id": "p86",
+"cat": "vinhos",
+"nome": "Taça Jota Pe",
+"desc": "Taça de 175ml (¼ de garrafa).",
+"grupo": "Taças",
+"varTitulo": "Tipo",
+"vars": [
+{
+"nome": "Suave",
+"cod": "901",
 "preco": 19.9
 }
 ],
