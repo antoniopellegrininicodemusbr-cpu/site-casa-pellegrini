@@ -307,8 +307,8 @@ function card(p) {
 }
 /* ---------- porções: inteira, meio a meio (duas metades) e meia ---------- */
 const MODOS_PORCAO = [
-  {m: 'inteira', nome: 'Porções inteiras', desc: 'Escolha uma porção inteira.', v: 'Inteira', capa: ['alcatra-em-tiras.webp']},
   {m: 'meio', nome: 'Porções meio a meio', desc: 'Escolha duas metades diferentes: sai uma porção com os dois sabores.', v: 'Meia', capa: ['frango-frito.webp', 'batata-frita.webp']},
+  {m: 'inteira', nome: 'Porções inteiras', desc: 'Escolha uma porção inteira.', v: 'Inteira', capa: ['alcatra-em-tiras.webp']},
   {m: 'meia', nome: 'Meia porção', desc: 'Escolha uma meia porção.', v: 'Meia', capa: ['aneis-de-cebola.webp']},
 ];
 const MODO = m => MODOS_PORCAO.find(x => x.m === m);
@@ -592,6 +592,7 @@ function validarCodigoDemo(cod) {
   const p = CODIGOS_DEMO[cod];
   return p ? {ok: true, premio: p} : {ok: false, erro: 'Código não encontrado ou vencido. Confira o código no Site do Clube.'};
 }
+const porPessoa = total => S.pessoas > 1 && total > 0 ? `<div class="tot menor"><span>Dividindo por ${S.pessoas} pessoas</span><span>${brlRS(total / S.pessoas)} cada</span></div>` : '';
 function desenharModal() {
   const m = $('#modal'); let h = '';
   const sub = subtotalConta();
@@ -619,6 +620,7 @@ function desenharModal() {
       <div class="pe"><button class="bt cheio grande" data-act="fechar">Ok, obrigado</button></div>`, true);
   else if (U.modal === 'conta' && real()) {
     const cc = S.contaColibri, its = (cc && cc.itens) || [], subC = cc ? (cc.total || 0) : 0, serv = subC * SERVICO;
+    const pago = (cc && cc.pago > 0) ? cc.pago : 0, falta = pago ? (cc.falta != null ? cc.falta : Math.max(0, subC + serv - pago)) : 0;
     h = jan(`<div class="cab"><h2>Conta da mesa ${esc(S.mesa)}</h2><button class="x" data-act="fechar">Fechar</button></div><div class="corpo">
       ${U.contaCarregando ? '<p class="aviso">Buscando a conta no caixa…</p>' : ''}${U.contaErro ? `<p class="erro">${esc(U.contaErro)}</p>` : ''}
       ${!mesaMontada() ? '<p class="erro">Mesa ainda não liberada pelo garçom.</p>' : ''}
@@ -627,10 +629,15 @@ function desenharModal() {
       ${cc ? `<p class="nota">Conta do caixa às ${new Date(cc.ts).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})} — inclui o que o garçom lançou.</p>` : ''}
       </div><div class="pe"><div class="tot menor"><span>Consumo</span><span>${brl(subC)}</span></div>
       <div class="tot menor"><span>Serviço (10%)</span><span>${brl(serv)}</span></div>
-      <div class="tot"><span>Total</span><span>${brlRS(subC + serv)}</span></div>
+      <div class="tot${pago ? ' menor' : ''}"><span>Total</span><span>${brlRS(subC + serv)}</span></div>
+      ${pago ? `<div class="tot menor"><span>Já pago</span><span>− ${brl(pago)}</span></div><div class="tot"><span>Falta pagar</span><span>${brlRS(falta)}</span></div>` : ''}${porPessoa(pago ? falta : subC + serv)}
       <div class="peRow"><button class="bt" data-act="limpar">Limpar a mesa</button><button class="bt" data-act="garcom">Chamar garçom</button></div>
       <button class="bt verm grande" data-act="pedirConta" ${its.length ? '' : 'disabled'}>Pedir a conta</button></div>`);
   }
+  else if (U.modal === 'pessoas') h = jan(`<div class="cab"><h2>Dividir a conta?</h2><button class="x" data-act="fechar">Voltar</button></div><div class="corpo">
+      <p class="aviso">Em quantas pessoas vamos dividir? O garçom já traz a conta dividida.</p>
+      <div class="npes">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button class="tec" data-act="pessoas" data-n="${n}">${n === 1 ? 'Não dividir' : n}</button>`).join('')}
+      <button class="tec" data-act="pessoasMais">Mais de 8</button></div></div>`, true);
   else if (U.modal === 'enviando') h = jan(`<div class="corpo"><div class="centro"><div class="gira" aria-hidden="true"></div><h3>Enviando pra cozinha…</h3><p>Só um instante.</p></div></div>`, true);
   else if (U.modal === 'incerto') h = jan(`<div class="corpo"><div class="centro"><div class="ok erro-x">?</div><h3>Não deu pra confirmar</h3>
       <p>Não conseguimos confirmar se o seu pedido chegou na cozinha. <b>Ele não será enviado duas vezes</b>: toque em Verificar, ou chame o garçom.</p></div></div>
@@ -644,7 +651,7 @@ function desenharModal() {
       ${S.conta.length ? S.conta.map(l => `<div class="linha"><div class="nm">${l.qtd}× ${esc(l.nome)}</div><div class="vl">${brl(totalLinha(l))}</div>${detalhe(l) ? `<div class="dt">${esc(detalhe(l))}</div>` : ''}</div>`).join('') : '<p class="vazio">Nenhum pedido enviado ainda.</p>'}
       </div><div class="pe"><div class="tot menor"><span>Consumo</span><span>${brl(sub)}</span></div>
       <div class="tot menor"><span>Serviço (10%)</span><span>${brl(serv)}</span></div>
-      <div class="tot"><span>Total</span><span>${brlRS(sub + serv)}</span></div>
+      <div class="tot"><span>Total</span><span>${brlRS(sub + serv)}</span></div>${porPessoa(sub + serv)}
       <div class="peRow"><button class="bt" data-act="limpar">Limpar a mesa</button><button class="bt" data-act="garcom">Chamar garçom</button></div>
       <button class="bt verm grande" data-act="pedirConta" ${S.conta.length ? '' : 'disabled'}>Pedir a conta</button></div>`);
   }
@@ -798,7 +805,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = fal
 /* Chamado (21/12/2026 23h): vira uma TAG no topo do tablet até o garçom confirmar com a senha da maquininha.
    No modo real vai pro servidor e aparece no PAINEL do salão em ordem de chegada, com o tempo correndo. */
 const NOME_CHAMADO = {garcom: 'Chamar garçom', limpar: 'Limpar a mesa', conta: 'Pedir a conta'};
-async function chamado(tipo, msg) {
+async function chamado(tipo, msg, extra) {
   const nome = NOME_CHAMADO[tipo];
   if (real() && !mesaMontada()) return toast('Esta mesa ainda não foi liberada — chame o garçom, por favor.');
   S.chamados.push({tipo: nome, mesa: S.mesa, ts: Date.now()});
@@ -806,7 +813,7 @@ async function chamado(tipo, msg) {
   const c = {id: 'local-' + Date.now(), tipo, nome, mesa: S.mesa, ts: Date.now()};
   S.abertos.push(c); salvar(); desenharTags(); if (msg) toast(msg);
   if (!real()) return;
-  const r = await api('POST', '/tablet/chamado', {tipo, mesa: S.mesa});
+  const r = await api('POST', '/tablet/chamado', {tipo, mesa: S.mesa, ...(extra || {})});
   if (r.ok) { c.id = r.id; c.ts = r.abertoTs || c.ts; salvar(); desenharTags(); }
   else toast('Não deu pra avisar o painel agora — chame o garçom com a mão, por favor.');
 }
@@ -841,7 +848,7 @@ async function atualizarChamados() {
 function teclado(o) { U.kp = {val: '', erro: '', ocupado: '', ...o}; abrir('kp'); }
 function kpErro(m) { if (!U.kp) return; U.kp.ocupado = ''; U.kp.erro = m; U.kp.val = ''; U.kp.pontos = 0; if (U.modal === 'kp') desenharModal(); }
 function kpOcupado(m) { if (!U.kp) return; U.kp.erro = ''; U.kp.ocupado = m; if (U.modal === 'kp') desenharModal(); }
-function limparMesaLocal() { S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.abertos = []; S.envio = null; S.nPedido = 0; S.contaFechadaTs = 0; }
+function limparMesaLocal() { S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.abertos = []; S.envio = null; S.nPedido = 0; S.contaFechadaTs = 0; S.pessoas = 0; }
 /* Pede a senha do Colibri no teclado, cifra pros PCs do caixa e confere lá. Deu certo → chama depois(cifra, resposta). */
 function senhaColibri(titulo, mesa, depois, texto) {
   teclado({titulo, texto: texto || 'Digite a SUA senha do Colibri.', oculto: true, min: 1, max: 12, voltar: A.verEquipe, ok: async senha => {
@@ -927,7 +934,14 @@ const A = {
       toast(nome ? 'Confirmado. Obrigado, ' + nome.split(' ')[0] + '!' : 'Confirmado.');
     }});
   },
-  pedirConta() { chamado('conta', ''); fecharNoColibri(); U.estrelas = {}; abrir('pesquisa'); },
+  pedirConta() { if (real() && !mesaMontada()) return toast('Esta mesa ainda não foi liberada — chame o garçom, por favor.'); abrir('pessoas'); },
+  pessoas(b) {
+    const n = Math.max(1, Math.min(30, +b.dataset.n || 1));
+    S.pessoas = n; salvar();
+    chamado('conta', '', {pessoas: n}); fecharNoColibri(); U.estrelas = {}; abrir('pesquisa');
+  },
+  pessoasMais() { teclado({titulo: 'Quantas pessoas?', texto: 'Em quantas pessoas vamos dividir a conta?', min: 1, max: 2, botao: 'Continuar', voltar: () => abrir('pessoas'),
+    ok: async v => { const n = +v; if (!n || n > 30) return kpErro('Digite de 1 a 30.'); A.pessoas({dataset: {n}}); }}); },
   estrela(b) { U.estrelas[+b.dataset.q] = +b.dataset.n; desenharModal(); },
   avaliar() { const notas = PERGUNTAS.map((_, i) => U.estrelas[i]); S.avaliacoes.push({notas, mesa: S.mesa, ts: Date.now()}); salvar();
     if (real()) api('POST', '/tablet/avaliacao', {mesa: S.mesa, notas, perguntas: PERGUNTAS, venda: (S.contaColibri && S.contaColibri.venda) || ''}); U.todas5 = notas.every(n => n === 5); abrir('obrigado'); },
