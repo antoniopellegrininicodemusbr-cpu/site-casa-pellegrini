@@ -893,7 +893,8 @@
   "17861258367647198",
   "18078101990787656",
   "18047732255836967",
-  "18042666104854454"
+  "18042666104854454",
+  "18035403311920483"
  ],
  "failed": {
   "18159851395114721": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The req",
@@ -963,7 +964,7 @@
   "18104220556969284": "sem media_url (provavel copyright/indisponivel)",
   "18354188032212426": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user"
  },
- "day": "2026-12-22",
+ "day": "2026-12-24",
  "day_count": 0,
  "failed_historico_21_08": {
   "17978040793056788": "HTTP Error 400: Bad Request",
