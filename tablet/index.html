@@ -172,6 +172,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <div id="aviso" aria-live="polite"></div>
     <div id="tags" aria-live="polite"></div>
     <main id="lista"></main>
+    <button id="pend" hidden data-act="revisar" aria-live="polite"></button>
   </div>
 </div>
 
@@ -291,6 +292,13 @@ th{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:.04e
 .cfg input,.cfg select{padding:9px;border:2px solid var(--azul);background:var(--branco);font:inherit;border-radius:0;min-width:120px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--azul);color:var(--branco);font-family:var(--display);font-size:24px;letter-spacing:.03em;padding:12px 22px;z-index:60;border-left:8px solid var(--laranja);max-width:92%}
 #toast[hidden]{display:none}
+#pend{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;border:0;background:var(--verm);color:var(--branco);font-family:var(--display);font-size:26px;letter-spacing:.04em;padding:16px 22px;text-align:left;line-height:1.05}
+#pend[hidden]{display:none}
+#pend b{font-weight:400;background:var(--branco);color:var(--verm);padding:8px 14px;white-space:nowrap}
+#pend.pisca{animation:pendP .7s ease-in-out infinite alternate}
+@keyframes pendP{from{background:var(--verm)}to{background:#7E0F17}}
+.centro .ok.falta{background:var(--verm);color:var(--branco)}
+body.pendOn #toast{bottom:96px}
 @media (max-width:700px){.prod{grid-template-columns:1fr}.prod .ft{aspect-ratio:16/9;font-size:70px}}
 </style>
 <div id="modal" hidden></div>
