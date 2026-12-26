@@ -77,7 +77,7 @@
   #cm-sub button.ativo{background:var(--txt2);color:#14100c;border-color:var(--txt2);font-weight:600}
   .cm-nada{padding:24px 16px;color:var(--txt2);font-size:13px;text-align:center;line-height:1.5}
   #coment{display:none;flex:1;flex-direction:column;overflow-y:auto;padding:16px;gap:12px}
-  body.vendo-coment #chat-topo,body.vendo-coment #mensagens,body.vendo-coment #resposta{display:none}
+  body.vendo-coment #chat-topo,body.vendo-coment #mensagens,body.vendo-coment #resposta{display:none} body.vendo-coment #janela{display:none!important}
   body.vendo-coment #coment{display:flex}
   #cm-detalhe{display:flex;flex-direction:column;gap:12px}
   .cm-aviso{background:#3a2a12;border:1px solid #e8933a;color:#ffd9a8;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
@@ -117,6 +117,12 @@
     border-top:2px solid var(--ouro);padding:12px 20px;font-size:16px;line-height:1.45}
   #legenda b.passo{color:var(--ouro);margin-right:6px}
   body.demo #legenda{display:block}
+  /* 26/12/2026 — vídeo da Meta: nome e prévia de outros clientes borrados */
+  body.demo .conv.priv:not(.sel) .nome,body.demo .conv.priv:not(.sel) .previa{filter:blur(6px)}
+  body.demo #filtros button[data-f="comentarios"]{display:none}
+  /* prazo pra responder (Instagram/Messenger) */
+  #janela{display:none;padding:7px 16px;font-size:12.5px;line-height:1.4;border-bottom:1px solid var(--linha);background:var(--card)}
+  #janela.ok{color:#86d993}#janela.tag{color:#f0b05a}#janela.fim{color:#f08a7a}
   .destaque{outline:3px solid var(--ouro)!important;outline-offset:3px;animation:pulsa 1.4s ease-in-out infinite}
   @keyframes pulsa{0%,100%{outline-color:var(--ouro)}50%{outline-color:rgba(201,162,75,.25)}}
   @media(max-width:700px){
@@ -171,7 +177,7 @@
       <button data-f="aguardando_confirmacao"><span data-i18n="f_aguardando_confirmacao">🟣 Reservas</span> <span class="fbadge" id="fb-aguardando_confirmacao"></span></button>
       <button data-f="respondida" data-i18n-title="f_respondida_title" title="Já respondidas — pelo bot ou por um atendente"><span data-i18n="f_respondida">🟢 Resolvidas</span></button>
       <button data-f="fechada"><span data-i18n="f_fechada">Fechadas</span></button>
-      <button data-f="comentarios" title="Comentários públicos do Instagram, Facebook, Threads e YouTube que esperam um atendente">💬 Comentários <span class="fbadge" id="fb-comentarios"></span></button>
+      <button data-f="comentarios" title="Comentários públicos do Instagram, Facebook, Threads e YouTube que esperam um atendente"><span data-i18n="f_comentarios">💬 Comentários</span> <span class="fbadge" id="fb-comentarios"></span></button>
     </div>
     <div id="cm-sub">
       <button data-cm="pendentes" class="ativo">Esperando atendente</button>
@@ -194,6 +200,7 @@
         <button id="btn-fechar" onclick="mudarStatus('fechada')" data-i18n="fechar" data-i18n-title="fechar_title" title="Encerrar a conversa">Fechar</button>
       </div>
     </div>
+    <div id="janela"></div>
     <div id="mensagens"><div id="vazio" data-i18n="selecione">Selecione uma conversa</div></div>
     <div id="resposta">
       <textarea id="texto" data-i18n-ph="texto_ph" placeholder="Escreva a resposta… (Enter envia, Shift+Enter quebra linha)"></textarea>
@@ -256,7 +263,7 @@ const TXT = {
     conectado_title:"Conectado. Clique pra reconectar/atualizar o acesso.",
     modal_titulo:"🤖 Bot de atendimento",
     modal_desc:"Escolha em quais canais o bot responde sozinho. Onde estiver desligado, tudo cai na fila pra vocês.",
-    modal_ig:"(só após o corte do ManyChat)", modal_wa:"(só após migrar o número)",
+    modal_ig:"", modal_wa:"",
     salvar:"Salvar", fechar_modal:"Fechar",
     f_todas:"Todas", f_precisa_humano:"🙋 Precisa humano", f_nao_lida:"🔴 Não lidas",
     f_aguardando_confirmacao:"🟣 Reservas", f_respondida:"🟢 Resolvidas",
@@ -279,6 +286,10 @@ const TXT = {
     rot_bot:"🤖 bot", rot_atendente:"👤 atendente (painel)", rot_pagina:"📱 Página (Business Suite / ManyChat)",
     audio:"🎤 áudio", sem_transcricao:"(sem transcrição)", baixar:"abrir arquivo",
     indisponivel:"conteúdo indisponível", abrir_link:"abrir link", arquivo:"arquivo",
+    f_comentarios:"💬 Comentários", st_undefined:"respondida",
+    jan_ok:"🟢 Dá pra responder até ", jan_tag:"🟠 Passou de 24h da última mensagem do cliente. A Meta ainda não liberou responder depois disso por aqui (pedido em andamento). Se for urgente, responda pelo app do Instagram ou do Messenger. Prazo final: ",
+    jan_fim:"🔴 Passou de 7 dias da última mensagem do cliente: não dá mais pra responder por aqui.",
+    fora24h:"Não foi enviada: passou de 24 horas da última mensagem do cliente e a Meta ainda não liberou responder depois disso por aqui. Se for urgente, responda pelo app do Instagram ou do Messenger.",
     locale:"pt-BR",
   },
   en: {
@@ -295,7 +306,7 @@ const TXT = {
     conectado_title:"Connected. Click to reconnect/refresh access.",
     modal_titulo:"🤖 Automatic bot",
     modal_desc:"Choose the channels where the bot replies automatically. Where it is off, every message goes to the human agents' queue.",
-    modal_ig:"(after the ManyChat migration)", modal_wa:"(after the number migration)",
+    modal_ig:"", modal_wa:"",
     salvar:"Save", fechar_modal:"Close",
     f_todas:"All", f_precisa_humano:"🙋 Needs human", f_nao_lida:"🔴 Unread",
     f_aguardando_confirmacao:"🟣 Reservations", f_respondida:"🟢 Handled",
@@ -315,9 +326,13 @@ const TXT = {
     envio_falhou:"Sending failed: ", agora:"now", midia:"media",
     foto_title:"Send a photo to the customer", foto_so_imagem:"Images only (JPG, PNG).",
     foto_falhou:"Could not prepare the photo: ", foto_enviando:"Sending photo…",
-    rot_bot:"🤖 bot", rot_atendente:"👤 human agent (inbox)", rot_pagina:"📱 Page (Business Suite / ManyChat)",
+    rot_bot:"🤖 bot", rot_atendente:"👤 human agent (inbox)", rot_pagina:"📱 Page (Meta Business Suite)",
     audio:"🎤 voice message", sem_transcricao:"(no transcript)", baixar:"open file",
     indisponivel:"content unavailable", abrir_link:"open link", arquivo:"file",
+    f_comentarios:"💬 Comments", st_undefined:"replied",
+    jan_ok:"🟢 Within the 24-hour messaging window — closes ", jan_tag:"🟠 More than 24 hours since the customer's last message. A reply typed here by our staff is sent with the human_agent tag — allowed until ",
+    jan_fim:"🔴 More than 7 days since the customer's last message: replying is no longer allowed.",
+    fora24h:"Not sent: more than 24 hours since the customer's last message and the human_agent reply was not accepted.",
     locale:"en-US",
   },
 };
@@ -334,10 +349,10 @@ const LEGENDAS = {
   en: {
     relogin:"<b class='passo'>Step 3.</b> Back in the inbox, the staff member signs in with the team access key.",
     login:"<b class='passo'>Step 1.</b> Inbox sign-in screen. The blue <b>Continue with Facebook</b> button runs Facebook Login to connect our Facebook Page and Instagram account.",
-    lista:"<b class='passo'>Step 3.</b> Inbox: every Messenger and Instagram message sent to Casa Pellegrini. The <b>🙋 Needs human</b> filter lists questions the bot can't answer, which our staff must reply to.",
-    conversa:"<b class='passo'>Step 4.</b> A human agent from our restaurant team opens the conversation and reads the customer's message. The badge shows whether the bot or a <b>HUMAN AGENT</b> is handling it.",
-    digitando:"<b class='passo'>Step 5.</b> The human agent types a personal reply and clicks <b>Send</b>. Our staff often answer after service hours, which is why we need the <b>human_agent</b> permission (reply window of up to 7 days).",
-    enviado:"<b class='passo'>Step 6.</b> The reply is sent through the Messenger/Instagram Send API and delivered to the customer's inbox. The conversation is now marked 👤 HUMAN AGENT.",
+    lista:"<b class='passo'>Step 3.</b> Inbox: every Messenger and Instagram message sent to Casa Pellegrini. The <b>🙋 Needs human</b> filter lists questions the bot can't answer, which our staff must reply to. Other customers' names are blurred for privacy.",
+    conversa:"<b class='passo'>Step 4.</b> A human agent from our restaurant team opens the conversation and reads the customer's message. The line under the name shows the reply window: <b>24 hours</b> by default, <b>up to 7 days</b> when our staff reply with the <b>human_agent</b> tag.",
+    digitando:"<b class='passo'>Step 5.</b> The human agent types a personal reply and clicks <b>Send</b>. Questions such as lost items, large groups or billing need our manager, who may only be back after 24 hours. That is why we need <b>human_agent</b>.",
+    enviado:"<b class='passo'>Step 6.</b> The reply is delivered to the customer. If the 24-hour window has closed, the app sends it with <b>messaging_type=MESSAGE_TAG</b> and <b>tag=HUMAN_AGENT</b>. Only replies typed by our staff use this tag; the bot never does.",
   },
 };
 const qs = new URLSearchParams(location.search);
@@ -346,6 +361,9 @@ function gravarLS(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 let LANG = (qs.get("lang") || lerLS("atd_lang") || "pt").toLowerCase().startsWith("en") ? "en" : "pt";
 if (qs.get("lang")) gravarLS("atd_lang", LANG);
 const DEMO = qs.get("demo") === "1";
+// no vídeo, &ver=Nome deixa SÓ essa pessoa sem borrar (guardado na aba, porque o login do Facebook recarrega a página)
+let VER = (qs.get("ver") || "").toLowerCase();
+try{ if (VER) sessionStorage.setItem("atd_ver", VER); else VER = sessionStorage.getItem("atd_ver") || ""; }catch(e){}
 const T = (k) => (TXT[LANG][k] !== undefined ? TXT[LANG][k] : TXT.pt[k] !== undefined ? TXT.pt[k] : k);
 
 function aplicarIdioma(){
@@ -373,7 +391,7 @@ function atualizarTitulo(){ document.title = (pendentesTitulo ? "(" + pendentesT
 
 // ===== LEGENDAS (modo demo) =====
 let passoAtual = "login";
-const ALVOS = {relogin:"btn-entrar", login:"btn-fb-login", lista:"filtros", conversa:"chat-modo", digitando:"enviar", enviado:"mensagens"};
+const ALVOS = {relogin:"btn-entrar", login:"btn-fb-login", lista:"filtros", conversa:"janela", digitando:"enviar", enviado:"mensagens"};
 function legenda(passo){
   passoAtual = passo;
   if (!DEMO) return;
@@ -486,6 +504,8 @@ async function carregarConversas(){
     const r = await fetch(API + "/conversas", {headers: headers()});
     if (!r.ok) throw new Error(r.status);
     conversas = (await r.json()).conversas || [];
+    // vídeo da Meta: só Messenger e Instagram (o WhatsApp não faz parte do pedido)
+    if (DEMO) conversas = conversas.filter((c) => c.canal === "facebook" || c.canal === "instagram");
     $("conexao").textContent = T("atualizado") + new Date().toLocaleTimeString(T("locale"),{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     // alerta sonoro: se aumentou o nº de conversas que precisam de humano, toca
     const pend = conversas.filter(precisaHumano).length;
@@ -532,7 +552,7 @@ function desenharLista(){
     })
     .forEach((c) => {
       const div = document.createElement("div");
-      div.className = "conv" + (c.id === convSel ? " sel" : "");
+      div.className = "conv" + (c.id === convSel ? " sel" : "") + ((VER ? !String(c.nome || "").toLowerCase().includes(VER) : minutosDesde(c.ultimaEm) > 30) ? " priv" : "");
       div.innerHTML =
         '<div class="topo"><span class="nome">' + esc(c.nome || c.usuarioId) + '</span>' +
         (c.naoLidas ? '<span class="naoLidas">' + c.naoLidas + "</span>" : "") +
@@ -560,11 +580,27 @@ async function abrirConversa(id){
   if (c.naoLidas) fetch(API + "/status", {method:"POST", headers: headers({"Content-Type":"application/json"}), body: JSON.stringify({conv:id, status: c.status === "nao_lida" ? "respondida" : c.status})});
 }
 
+// 26/12/2026: prazo da Meta pra responder no Instagram/Messenger (24h; até 7
+// dias se for atendente, quando o Human Agent for aprovado).
+function mostrarJanela(ms){
+  const el = $("janela"), c = conversas.find((x) => x.id === convSel);
+  const seg = (x) => (x.timestamp._seconds ? x.timestamp._seconds*1000 : new Date(x.timestamp).getTime());
+  const ult = ms.filter((m) => m.de === "cliente" && m.timestamp).sort((a, b) => seg(a) - seg(b)).pop();
+  if (!c || (c.canal !== "facebook" && c.canal !== "instagram") || !ult){ el.style.display = "none"; return; }
+  const t = seg(ult);
+  const horas = (Date.now() - t) / 36e5;
+  const quando = (h) => new Date(t + h*36e5).toLocaleString(T("locale"),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+  el.className = horas < 24 ? "ok" : horas < 168 ? "tag" : "fim";
+  el.textContent = horas < 24 ? T("jan_ok") + quando(24) : horas < 168 ? T("jan_tag") + quando(168) + "." : T("jan_fim");
+  el.style.display = "block";
+  if (DEMO && passoAtual === "conversa") legenda("conversa");
+}
 async function carregarMensagens(){
   if (!convSel) return;
   const r = await fetch(API + "/mensagens?conv=" + encodeURIComponent(convSel), {headers: headers()});
   if (!r.ok) return;
   const ms = (await r.json()).mensagens || [];
+  mostrarJanela(ms);
   const el = $("mensagens"); el.innerHTML = "";
   ms.forEach((m) => {
     const de = ["cliente","bot","atendente","pagina"].includes(m.de) ? m.de : "cliente";
@@ -632,7 +668,7 @@ async function responder(){
     const r = await fetch(API + "/responder", {method:"POST", headers: headers({"Content-Type":"application/json"}), body: JSON.stringify({conv: convSel, texto})});
     if (!r.ok){
       const j = await r.json().catch(() => ({}));
-      alert(T("envio_falhou") + JSON.stringify(j.detalhe || j.erro || r.status));
+      alert(j.fora24h ? T("fora24h") : T("envio_falhou") + JSON.stringify(j.detalhe || j.erro || r.status));
     } else {
       $("texto").value = "";
       await carregarMensagens(); await carregarConversas();
@@ -697,7 +733,7 @@ async function enviarFoto(file){
         nomeArquivo: "foto.jpg", legenda: cap})});
     if (!r.ok){
       const j = await r.json().catch(() => ({}));
-      alert(T("envio_falhou") + JSON.stringify(j.detalhe || j.erro || r.status));
+      alert(j.fora24h ? T("fora24h") : T("envio_falhou") + JSON.stringify(j.detalhe || j.erro || r.status));
       return;
     }
     $("texto").value = "";
