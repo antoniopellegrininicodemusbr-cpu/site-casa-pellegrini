@@ -799,7 +799,7 @@ function cmAtual(){
 }
 function cmEstado(c){
   if (c.apagado) return ["fechada", "apagado"];
-  if (c.pendente) return ["precisa_humano", "esperando"];
+  if (c.pendente) return ["precisa_humano", c.oculto ? "oculto · conferir" : "esperando"];
   if (c.oculto) return ["fechada", "oculto"];
   if (c.respostaHumana || c.publicaEnviada || (c.dmEnviada && c.dmPor === "atendente")) return ["respondida", "respondido"];
   if (c.publicarEm) return ["aguardando_confirmacao", "na espera"];
@@ -826,7 +826,7 @@ function desenharComentarios(){
   const lista = cmVer === "pendentes" ? cmPend : cmTodos;
   if (!lista.length){
     el.innerHTML = '<div class="cm-nada">' + (cmVer === "pendentes" ?
-      "Nenhum comentário esperando atendente 🎉<br>Aqui aparecem reclamações e perguntas que o robô não soube responder." :
+      "Nenhum comentário esperando atendente 🎉<br>Aqui aparecem reclamações, ofensas e perguntas que o robô não soube responder." :
       "Nenhum comentário por aqui ainda.") + "</div>";
     return;
   }
@@ -862,12 +862,19 @@ function desenharComent(){
   if (!c) return;
   const q = (t) => "“" + esc(t || "") + "”";
   let robo = "";
+  // 26/12/2026: ofensa (clara = esconde ou, no modo teste, só avisa; dúvida = atendente decide)
+  const motivoOf = c.ofensaMotivo ? " Motivo: " + esc(c.ofensaMotivo) + "." : "";
+  if (c.ofensa === "clara" && c.ofensaErrada) robo += '<div class="cm-linha">🤖 O robô tinha escondido como ofensa e um atendente mostrou de novo.</div>';
+  else if (c.ofensa === "clara" && c.oculto && c.ocultoPor === "robo") robo += '<div class="cm-linha">🤖 <b>O robô escondeu este comentário por ser ofensa.</b>' + motivoOf + " Se ele errou, clique em “Mostrar de novo”.</div>";
+  else if (c.ofensa === "clara" && c.ofensaTeste) robo += '<div class="cm-linha">🤖 <b>Modo teste: o robô esconderia este comentário por ser ofensa.</b>' + motivoOf + (c.oculto ? "" : " Ele não escondeu nada. Se concordar, clique em “Ocultar”; se não, em “Resolver sem responder”.") + "</div>";
+  else if (c.ofensa === "clara") robo += '<div class="cm-linha">🤖 <b>O robô achou ofensa, mas não conseguiu esconder.</b>' + motivoOf + " Tente em “Ocultar”.</div>";
+  else if (c.ofensa === "duvida") robo += '<div class="cm-linha">🤖 <b>O robô ficou na dúvida se é ofensa</b> e deixou pra você decidir.' + motivoOf + "</div>";
   if (c.dmEnviada) robo += '<div class="cm-linha">📩 <b>' + (c.dmPor === "atendente" ? "Atendente mandou no direct" : "O robô mandou no direct") + ":</b> " + q(c.dmTexto || c.dmInfo) + "</div>";
   else if (c.dmErro) robo += '<div class="cm-linha">📩 A mensagem no direct <b>falhou</b>.</div>';
   if (c.respostaHumana) robo += '<div class="cm-linha">💬 <b>Atendente respondeu em público:</b> ' + q(c.respostaHumana) + "</div>";
   else if (c.publicaEnviada) robo += '<div class="cm-linha">💬 <b>O robô respondeu em público:</b> ' + q(c.respostaSugerida) + "</div>";
   else if (c.publicarEm) robo += '<div class="cm-linha">⏳ <b>Resposta pública do robô na espera</b> (sai às ' + cmHora(c.publicarEm) + "): " + q(c.respostaSugerida) + "</div>";
-  else robo += '<div class="cm-linha">💬 <b>Sem resposta pública.</b> ' + (c.categoria === "reclamacao" ? "Reclamação o robô não responde em público." :
+  else robo += '<div class="cm-linha">💬 <b>Sem resposta pública.</b> ' + (c.ofensa ? "O robô não responde ofensa." : c.categoria === "reclamacao" ? "Reclamação o robô não responde em público." :
     c.acao ? esc(c.acao) + "." : c.pendente ? "O robô não tinha a informação pra responder." : "") + "</div>";
   if (c.oculto) robo += '<div class="cm-linha">🙈 <b>Comentário oculto</b> (não aparece pro público).</div>';
   if (c.apagado) robo += '<div class="cm-linha">🗑 <b>Comentário apagado.</b></div>';
