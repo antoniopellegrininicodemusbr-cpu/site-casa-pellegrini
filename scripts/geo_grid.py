@@ -262,7 +262,10 @@ def main():
         out_dir = os.path.dirname(args.out) or "."
         date_str = out.get("generated_at", "")[:10]
         if date_str:
-            snap = os.path.join(out_dir, f"geo-grid-{date_str}.json")
+            # prefixo = nome do --out sem "-latest" (geo-grid ou geo-grid-madrugada)
+            base = os.path.basename(args.out)
+            prefixo = base[:-len("-latest.json")] if base.endswith("-latest.json") else "geo-grid"
+            snap = os.path.join(out_dir, f"{prefixo}-{date_str}.json")
             with open(snap, "w", encoding="utf-8") as fs:
                 json.dump(out, fs, ensure_ascii=False, indent=2)
             print(f"Snapshot datado salvo em {snap}")

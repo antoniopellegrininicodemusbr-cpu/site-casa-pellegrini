@@ -96,11 +96,15 @@
 
 <section>
   <h2><span class="ico">📍</span> SEO local &amp; GEO <span id="seo-badge"></span>
+    <select id="seo-serie" class="date-sel" onchange="trocarSerie()" title="Dia = o que o cliente vê com a casa aberta. Madrugada = tudo fechado, comparação neutra.">
+      <option value="dia">Dia (11h–17h)</option>
+      <option value="madrugada">Madrugada (2h–6h)</option>
+    </select>
     <select id="seo-date" class="date-sel" onchange="loadSEO(this.value)" title="Ver rodadas anteriores">
       <option value="">📅 Atual</option>
     </select>
   </h2>
-  <div class="blocknote">Mapa de calor do ranking da Casa Pellegrini no Google Maps por termo, ponto a ponto ao redor do Centro. Número = posição naquele ponto; quanto mais verde e baixo, melhor. Atualiza toda segunda, com leitura sempre entre 11h e 17h (depois das 18h as hamburguerias concorrentes abrem e o ranking muda — leitura fora do horário é descartada).</div>
+  <div class="blocknote">Mapa de calor do ranking da Casa Pellegrini no Google Maps por termo, ponto a ponto ao redor do Centro. Número = posição naquele ponto; quanto mais verde e baixo, melhor. Atualiza de 15 em 15 dias, na segunda, em duas leituras: <b>Dia</b> (entre 11h e 17h, o que o cliente vê com a casa aberta e as hamburguerias concorrentes ainda fechadas) e <b>Madrugada</b> (entre 2h e 6h, com tudo fechado — comparação neutra). Leitura fora desses horários é descartada. Compare sempre dentro da mesma série.</div>
   <div id="seo-aviso" class="err" style="display:none"></div>
   <div id="seo"></div>
   <div class="legend">
@@ -185,16 +189,29 @@ async function getAuthHeaders(){
   return token ? {'Authorization': 'Bearer ' + token} : {};
 }
 
+function seoPrefixo(){
+  const s=document.getElementById('seo-serie');
+  return (s&&s.value==='madrugada') ? 'geo-grid-madrugada' : 'geo-grid';
+}
+async function trocarSerie(){
+  const sel=document.getElementById('seo-date');
+  while(sel.options.length>1) sel.remove(1);
+  sel.value='';
+  await populateDates();
+  loadSEO('');
+}
+
 async function loadSEO(date){
   date = date || '';
-  const url = date ? '/data/geo-grid-'+date+'.json' : '/data/geo-grid-latest.json';
+  const pre = seoPrefixo();
+  const url = date ? '/data/'+pre+'-'+date+'.json' : '/data/'+pre+'-latest.json';
   const headers = await getAuthHeaders();
   fetch(url, {cache:'no-store', headers})
     .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
     .then(renderSEO)
     .catch(e=>{
       const m = e.message === '404'
-        ? 'Não tem snapshot dessa data ainda — snapshots datados começaram em 28/05/2026. Rodadas anteriores só têm stats agregadas no histórico.'
+        ? (seoPrefixo()==='geo-grid-madrugada' ? 'Ainda não existe leitura da madrugada — a série começou em 12/2026.' : 'Não tem snapshot dessa data ainda — snapshots datados começaram em 28/05/2026. Rodadas anteriores só têm stats agregadas no histórico.')
         : 'Falhou ao carregar ('+e.message+'). Tenta Sair e entrar de novo.';
       document.getElementById('updated').textContent='SEO/GEO: '+m;
       document.getElementById('seo').innerHTML='<div class="err">'+m+'</div>';
@@ -204,7 +221,7 @@ async function loadSEO(date){
 async function populateDates(){
   try {
     const headers = await getAuthHeaders();
-    const r = await fetch('/data/geo-grid-history.jsonl', {headers});
+    const r = await fetch('/data/'+seoPrefixo()+'-history.jsonl', {headers});
     if(!r.ok) return;
     const text = await r.text();
     const sel = document.getElementById('seo-date');
@@ -240,21 +257,16 @@ function renderSEO(data){
   badge.className='badge '+(data.sample?'sample':'live');
   const _dt=data.generated_at?new Date(data.generated_at):null;
   badge.textContent=data.sample?'exemplo':(_dt?_dt.toLocaleDateString('pt-BR')+' · '+_dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'}):'—');
-  // Aviso: a leitura desta segunda ainda nao saiu ou foi descartada por cair fora do horario
+  // Aviso: leitura quinzenal atrasada (mais de 16 dias sem leitura na serie)
   const av=document.getElementById('seo-aviso');
   if(av){
     av.style.display='none';
     const sel=document.getElementById('seo-date');
     const vendoAtual=!sel||!sel.value;
     if(vendoAtual&&_dt&&!data.sample){
-      const agora=new Date();
-      const brt=new Date(agora.toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
-      const seg=new Date(brt); seg.setHours(17,0,0,0); seg.setDate(seg.getDate()-((brt.getDay()+6)%7));
-      if(brt<seg) seg.setDate(seg.getDate()-7); // segunda ainda antes das 17h -> vale a anterior
-      const ultBrt=new Date(_dt.toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
-      const segDia=new Date(seg); segDia.setHours(0,0,0,0);
-      if(ultBrt<segDia){
-        av.textContent='⚠ A leitura de segunda '+segDia.toLocaleDateString('pt-BR')+' não saiu entre 11h e 17h e foi descartada (o GitHub atrasou o robô). Mostrando a última leitura válida, de '+_dt.toLocaleDateString('pt-BR')+'.';
+      const dias=Math.floor((Date.now()-_dt.getTime())/86400000);
+      if(dias>16){
+        av.textContent='⚠ A última leitura desta série é de '+_dt.toLocaleDateString('pt-BR')+' ('+dias+' dias). A leitura é quinzenal — se passou disso, a rodada não saiu no horário e foi descartada.';
         av.style.display='block';
       }
     }
