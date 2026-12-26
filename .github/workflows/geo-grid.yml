@@ -2,12 +2,14 @@ name: Geo-grid SEO/GEO local (Casa Pellegrini)
 
 on:
   schedule:
-    # Leitura vale so entre 11h e 17h BRT (segunda). O agendador do GitHub atrasa 4h-8h30 neste repo
-    # (medido out-nov/2026: agendado 11h rodava 16h40-19h40). Depois das ~18h as hamburguerias concorrentes
+    # Leitura vale so entre 11h e 16h45 BRT de segunda. O agendador do GitHub atrasa de 5h a 21h neste repo
+    # (medido nov-dez/2026: agendado 07:30 e 10:30 rodava de 16h53 ate 07h55 do dia seguinte) e TODAS as
+    # leituras de 02/11 a 21/12 foram descartadas pela trava. Depois das ~18h as hamburguerias concorrentes
     # abrem e o Google favorece quem esta aberto -> leitura da noite nao e comparavel (ver painel).
-    # Mesma logica do robo do clima: agenda cedo contando com o atraso.
-    - cron: '30 10 * * 1'   # 07:30 BRT -> deve cair ~11h30-16h
-    - cron: '30 13 * * 1'   # 10:30 BRT -> reserva, se a 1a caiu cedo demais e foi descartada
+    # Solucao (26/12/2026): uma tentativa por hora, de domingo 14h17 BRT ate segunda 16h17 BRT. A primeira
+    # que cair na janela faz a leitura; as outras sao descartadas em segundos pela trava.
+    - cron: '17 17-23 * * 0'   # domingo 14h17-20h17 BRT (cobre atraso de 15h a 21h)
+    - cron: '17 0-19 * * 1'    # domingo 21h17 BRT ate segunda 16h17 BRT (cobre atraso de 0h a 14h)
   workflow_dispatch:
     inputs:
       forcar:
@@ -36,10 +38,18 @@ jobs:
           FORCAR: ${{ inputs.forcar }}
         run: |
           H=$(TZ=America/Sao_Paulo date +%H%M); HOJE=$(date -u +%Y-%m-%d)
-          echo "Agora (BRT): $H"
+          DIA=$(TZ=America/Sao_Paulo date +%u); ONTEM=$(date -u -d 'yesterday' +%Y-%m-%d)
+          echo "Agora (BRT): $H, dia da semana $DIA (1=segunda)"
           if [ "$FORCAR" = "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; echo "Forcado manualmente."; exit 0; fi
           if [ "$H" -lt 1100 ] || [ "$H" -gt 1645 ]; then
             echo "Fora da janela 11h-16h45 BRT -> descartado (leitura nao seria comparavel)."
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # So segunda. Terca vale como reserva apenas se a segunda ficou sem leitura.
+          if [ "$DIA" = "2" ] && [ ! -f "data/geo-grid-$ONTEM.json" ]; then
+            echo "Terca sem leitura de segunda ($ONTEM) -> vale como reserva."
+          elif [ "$DIA" != "1" ]; then
+            echo "Nao e segunda (nem terca de reserva) -> descartado."
             echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if [ -f "data/geo-grid-$HOJE.json" ]; then
