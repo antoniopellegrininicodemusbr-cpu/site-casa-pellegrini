@@ -99,6 +99,35 @@
   .avbar i{display:block;height:100%;background:var(--gold)}
   .avstars{color:var(--gold);letter-spacing:1px;white-space:nowrap;font-size:15px}
   #avTabela td{vertical-align:top} #avTabela td.avq{white-space:nowrap}
+  /* 26/12/2026: etiqueta de origem e modo reunião */
+  .avtopo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .avtopo button.btn{width:auto;margin-top:0}
+  .avtag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin-bottom:3px;white-space:nowrap}
+  .avitem{display:inline-block;border:1px solid var(--linha2);border-radius:8px;padding:1px 8px;margin:0 3px 4px 0;font-size:12.5px;white-space:nowrap}
+  .avitem.ruim{border-color:#ff8f8f;color:#ff8f8f}
+  #reu{display:none;position:fixed;inset:0;z-index:100;background:var(--bg0);overflow-y:auto;padding:24px clamp(16px,3vw,48px) 60px}
+  #reu.on{display:block}
+  .reutopo{position:static;background:none;border:0;padding:0;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:nowrap;z-index:auto}
+  .reutopo::before{display:none}
+  .reutopo h2{font-size:clamp(30px,4vw,54px);color:var(--cream)}
+  .reutopo p{color:var(--muted);font-size:clamp(15px,1.5vw,20px)}
+  .reutopo button.btn{width:auto;margin-top:0;flex:0 0 auto}
+  .reufil i{width:1px;background:var(--linha2);margin:0 4px}
+  .reufil{margin-bottom:16px}
+  .reutemas{font-size:clamp(16px,1.6vw,21px);color:var(--text);margin:14px 0}
+  .reumesas{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--bg1);border-radius:14px;padding:12px 18px;font-size:clamp(16px,1.6vw,21px);margin:14px 0}
+  .reumesas span b{color:var(--gold)} .reumesas span.ruim b{color:#ff8f8f}
+  .reucols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,32px);align-items:start}
+  @media(max-width:760px){.reucols{grid-template-columns:1fr}}
+  #reu h3{font-size:clamp(24px,2.6vw,36px);color:var(--cream);margin:14px 0 10px}
+  #reu h3 span{color:var(--muted)}
+  .reucard{position:relative;background:var(--bg1);border-radius:14px;padding:16px 48px 14px 18px;margin-bottom:12px}
+  .reutxt{font-size:clamp(18px,1.9vw,27px);line-height:1.4;color:var(--cream);white-space:pre-wrap;overflow-wrap:anywhere}
+  .reupe{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:10px;font-size:clamp(14px,1.2vw,17px);color:var(--muted)}
+  .reupe .avtag{margin:0;font-size:13px} .reupe b{color:var(--text)}
+  .reux{position:absolute;top:8px;right:8px;width:36px;height:36px;background:none;border:0;color:var(--muted);font-size:17px;cursor:pointer;border-radius:8px}
+  .reux:hover{background:var(--bg2);color:var(--text)}
+  .reuvazio{color:var(--muted);font-size:clamp(16px,1.5vw,20px)}
   .avturno{font-size:11px;border:1px solid var(--linha2);border-radius:999px;padding:1px 8px;white-space:nowrap;color:var(--cream)}
   #anDiario td,#anRanking td,#anRanking th,#anDiario th{white-space:nowrap} #anRanking td:first-child{white-space:normal;min-width:150px}
   .danger{background:transparent;color:#ff7a85;border:1px solid #ff7a85}
@@ -433,36 +462,33 @@
     </div>
   </section>
 
-  <!-- ===================== ⭐ AVALIAÇÕES (04/12/2026) ===================== -->
+  <!-- ===================== ⭐ AVALIAÇÕES (04/12/2026; 26/12/2026: tudo junto, com a origem) ===================== -->
   <section class="tab" id="avaliacoes">
-    <p class="ctx">Avaliações — a nota de 1 a 5 que o membro do Clube dá na pergunta do dia seguinte à visita (WhatsApp) e, mais abaixo, o que os clientes escreveram sobre a visita.</p>
+    <p class="ctx">Avaliações — tudo que os clientes disseram da casa num lugar só: Clube, WhatsApp, Instagram, Messenger, Google e tablet de mesa.</p>
     <div class="card">
-      <h2>⭐ Avaliações dos membros</h2>
-      <p class="sub">Só entram notas de <b>membros do Clube</b>, respondidas depois da mensagem do dia seguinte. O <b>turno</b> é o da <b>compra</b> avaliada: até 17:30 é turno do dia; depois disso (e de madrugada) é turno da noite. A média muda junto com os filtros.</p>
+      <div class="avtopo"><h2>⭐ Avaliações</h2><button class="btn gold" onclick="reuAbrir()">📣 Mostrar pra equipe</button></div>
+      <p class="sub">Cada avaliação tem a <b>etiqueta de onde veio</b>. "Clube" é a resposta à mensagem do dia seguinte. O <b>turno</b> é o da compra (ou o da hora em que a mesa avaliou no tablet): até 17:30 é turno do dia. Google, Instagram e Messenger quase sempre vêm sem turno.</p>
       <div class="row" style="align-items:flex-end">
-        <div><label>Período (dia em que a nota chegou)</label><select id="avPeriodo" onchange="avRender()"><option value="hoje">Hoje</option><option value="ontem">Ontem</option><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="tudo">Tudo</option></select></div>
+        <div><label>Período (dia em que chegou)</label><select id="avPeriodo" onchange="avRender()"><option value="hoje">Hoje</option><option value="ontem">Ontem</option><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="tudo">Tudo</option></select></div>
         <div><label>Ordem</label><select id="avOrdem" onchange="avRender()"><option value="recentes" selected>Mais recentes primeiro</option><option value="antigas">Mais antigas primeiro</option><option value="nota_menor">Nota: da menor pra maior</option><option value="nota_maior">Nota: da maior pra menor</option></select></div>
         <div><button class="btn sec" onclick="avaliacoesCarregar()">🔄 Atualizar</button></div>
       </div>
-      <label>Turno da compra</label>
+      <label>De onde veio — toque em um ou mais</label>
+      <div class="avseg" id="avOrigens"></div>
+      <label>Tipo</label>
+      <div class="avseg" id="avTipos"></div>
+      <label>Turno</label>
       <div class="avseg" id="avTurnos"></div>
-      <label>Estrelas — toque em uma ou mais (sem nenhuma marcada, mostra todas)</label>
+      <label>Estrelas — toque em uma ou mais (só quem deu nota)</label>
       <div class="avseg" id="avEstrelas"></div>
       <div class="segrid" id="avResumo" style="margin-top:16px"></div>
       <div id="avBarras" style="margin-top:12px"></div>
       <div style="overflow-x:auto"><table id="avTabela"></table></div>
       <p class="smallnote" id="avNota"></p>
     </div>
-    <!-- 22/12/2026: o que os clientes ESCREVERAM (elogio, reclamação, sugestão), de qualquer canal -->
-    <div class="card">
-      <h2>💬 O que os clientes escreveram</h2>
-      <p class="sub">Elogios, reclamações e sugestões <b>escritos</b> pelos clientes — no WhatsApp (resposta à pergunta do dia seguinte), no Instagram ou no Facebook, sendo do Clube ou não. O sistema só separa por tipo e por tema; o texto é exatamente o que a pessoa escreveu. Segue o <b>período</b> e o <b>turno</b> escolhidos acima (quem escreveu sem uma compra ligada só aparece em "Os dois turnos"). Não entra na média das notas.</p>
-      <div class="avseg" id="avEscTipos"></div>
-      <div class="segrid" id="avEscResumo" style="margin-top:16px"></div>
-      <div style="overflow-x:auto"><table id="avEscTabela"></table></div>
-      <p class="smallnote" id="avEscNota"></p>
-    </div>
   </section>
+  <!-- 26/12/2026: modo reunião (tela cheia, sem telefone nem valor) -->
+  <div id="reu" role="dialog" aria-modal="true" aria-label="Avaliações pra equipe"><div id="reuCorpo"></div></div>
 
   <!-- ===================== SAÚDE DO CLUBE ===================== -->
   <section class="tab" id="saude">
@@ -1015,93 +1041,127 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   abaAtual=b.dataset.tab; if(abaAtual==='avaliacoes') avAbrir(); renderAba(); carregar();
 });
 
-/* ============ ⭐ AVALIAÇÕES (04/12/2026, Antonio) ============
-   Notas da pergunta do dia seguinte (WhatsApp), só de membros. Abre sempre no padrão: os dois turnos juntos,
-   todas as estrelas, mais recentes primeiro. A média e as contagens acompanham os filtros. */
-let AV=null, avTurno='', avEstrelas=new Set(), avEscTipo='';
-const AV_STATUS={pediu_review:'Recebeu o link do Google', aguardando_motivo:'Esperando dizer o motivo', sem_motivo:'Não disse o motivo', tratativa_pendente:'Comentou — ver com a gestão'};
-function avAbrir(){ avTurno=''; avEstrelas=new Set(); avEscTipo=''; $('avPeriodo').value='30'; $('avOrdem').value='recentes'; avaliacoesCarregar(); }
+/* ============ ⭐ AVALIAÇÕES (04/12/2026; 26/12/2026: tudo junto) ============
+   Uma lista só, com a origem de cada uma: nota e resposta da pergunta do dia seguinte (Clube), o que a pessoa escreveu
+   por conta própria (WhatsApp, Instagram, Messenger), Google (só leitura, 30 dias) e a pesquisa do tablet de mesa.
+   O texto do cliente é sempre mostrado como texto puro (esc), nunca como HTML. */
+let AV=null, avTurno='', avEstrelas=new Set(), avOrig=new Set(), avTipo='';
+const AV_STATUS={pediu_review:'Recebeu o link do Google', aguardando_motivo:'Esperando dizer o motivo', sem_motivo:'Não disse o motivo', tratativa_pendente:'Ver com a gestão'};
+const AV_ORIGEM={clube:['Clube','#FF9E21','#1B1F3C'],whatsapp:['WhatsApp','#25D366','#04210f'],instagram:['Instagram','#C2307E','#fff'],facebook:['Messenger','#2F6FE4','#fff'],google:['Google','#F6F5F1','#1B1F3C'],tablet:['Tablet da mesa','#7C6FE0','#fff']};
+const AV_TIPO={elogio:'👍 Elogio',reclamacao:'👎 Reclamação',misto:'↔️ Elogio + reclamação',sugestao:'💡 Sugestão',neutro:'Neutra'};
+const AV_TEMA={atendimento:'atendimento',comida:'comida',bebida:'bebida',demora:'demora',ambiente:'ambiente',limpeza:'limpeza',preco:'preço',cobranca:'cobrança',delivery:'entrega',clube:'Clube',outro:'outro'};
+const AV_TURNO={dia:'☀️ dia',noite:'🌙 noite'};
+function avAbrir(){ avTurno=''; avEstrelas=new Set(); avOrig=new Set(); avTipo=''; $('avPeriodo').value='30'; $('avOrdem').value='recentes'; avaliacoesCarregar(); }
 async function avaliacoesCarregar(){
   $('avTabela').innerHTML='<tr><td class="muted">⏳ Carregando avaliações…</td></tr>';
   const r=await chamar('/admin/avaliacoes');
   if(!r.ok){ AV=null; $('avTabela').innerHTML='<tr><td class="muted">'+esc(r.erro||'Não carregou.')+'</td></tr>'; return; }
-  AV=r; avRender();
+  AV=r; AV.tudo=avJuntar(r); avRender();
+  if($('reu').classList.contains('on')) reuRender();
+}
+function avGrupoNota(n){ return n<=3?'reclamacao':'elogio'; }
+function avJuntar(r){
+  const l=[];
+  (r.avaliacoes||[]).forEach(a=>l.push({id:'n'+a.id,origem:'clube',quandoTs:a.quandoTs,nota:a.nota,grupo:avGrupoNota(a.nota),texto:[a.textoDaNota,a.comentario].filter(Boolean).join('\n'),
+    nome:a.nome,telefone:a.telefone,compraTs:a.compraTs,compraValor:a.compraValor,compraForma:a.compraForma,turno:a.turno||'',temas:[],extra:AV_STATUS[a.status]||''}));
+  (r.escritas||[]).forEach(e=>l.push({id:'e'+e.id,origem:e.origem==='pergunta'?'clube':(AV_ORIGEM[e.canal]?e.canal:'whatsapp'),quandoTs:e.quandoTs,nota:null,tipo:e.tipo,
+    grupo:(e.tipo==='reclamacao'||e.tipo==='misto')?'reclamacao':e.tipo==='elogio'?'elogio':'outras',texto:e.texto||'',nome:e.nome,telefone:e.telefone,compraTs:e.compraTs,compraValor:e.compraValor,
+    compraForma:e.compraForma,turno:e.turno||'',temas:e.temas||[],extra:e.membro?'do Clube':'não é do Clube'}));
+  ((r.google||{}).itens||[]).forEach(g=>l.push({id:'g'+g.id,origem:'google',quandoTs:g.quandoTs,nota:g.nota,grupo:avGrupoNota(g.nota),texto:g.texto||'',nome:g.nome,telefone:'',compraTs:0,turno:'',temas:[],
+    extra:g.respondida?'Respondida no Google':'Sem resposta no Google'}));
+  (r.tablet||[]).forEach(t=>l.push({id:'t'+t.id,origem:'tablet',quandoTs:t.quandoTs,nota:Math.round(t.media),media:t.media,itens:t.itens||[],
+    grupo:(t.itens||[]).some(i=>i.nota<=3)?'reclamacao':'elogio',texto:'',nome:'Mesa '+t.mesa,telefone:'',compraTs:0,turno:t.turno||'',temas:[],extra:''}));
+  return l;
 }
 function avDiaBR(ts){ return new Date(ts).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}); }
 function avNoPeriodo(a,agora){ const p=$('avPeriodo').value; if(p==='tudo') return true; if(p==='hoje') return avDiaBR(a.quandoTs)===avDiaBR(agora); if(p==='ontem') return avDiaBR(a.quandoTs)===avDiaBR(agora-86400000); return a.quandoTs>=agora-(+p)*86400000; }
 function avStars(n){ return '<span class="avstars" title="'+n+' de 5">'+'★★★★★'.slice(0,n)+'<span style="opacity:.25">'+'★★★★★'.slice(n)+'</span></span>'; }
-function avMedia(l){ return l.length? l.reduce((t,a)=>t+a.nota,0)/l.length : null; }
+function avMedia(l){ const c=l.filter(a=>a.nota!=null); return c.length? c.reduce((t,a)=>t+(a.media!=null?a.media:a.nota),0)/c.length : null; }
 function avNum(m){ return m==null? '—' : m.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}); }
 function avQuando(ts){ return ts? new Date(ts).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '—'; }
 function avForma(f){ return String(f||'').replace(/credito/g,'crédito').replace(/debito/g,'débito'); }
+function avTag(o){ const t=AV_ORIGEM[o]||[o,'#4A5180','#fff']; return '<span class="avtag" style="background:'+t[1]+';color:'+t[2]+'">'+esc(t[0])+'</span>'; }
+function avItens(l){ return (l||[]).map(i=>'<span class="avitem'+(i.nota<=3?' ruim':'')+'">'+esc(i.pergunta)+' <b>'+i.nota+'</b></span>').join(' '); }
 function avTurnoSel(k){ avTurno=k; avRender(); }
-function avEstrelaSel(n){ if(n===0) avEstrelas=new Set(); else if(avEstrelas.has(n)) avEstrelas.delete(n); else avEstrelas.add(n); avRender(); }
+function avTipoSel(k){ avTipo=k; avRender(); }
+function avAlternar(c,v){ if(v===0||v==='') c.clear(); else if(c.has(v)) c.delete(v); else c.add(v); avRender(); }
+function avOrigemSel(k){ avAlternar(avOrig,k); }
+function avEstrelaSel(n){ avAlternar(avEstrelas,n); }
 function avRender(){
   if(!AV) return;
-  const agora=Date.now();
-  const noPeriodo=(AV.avaliacoes||[]).filter(a=>avNoPeriodo(a,agora));
-  const base=noPeriodo.filter(a=>!avTurno || a.turno===avTurno);            // período + turno
-  const lista=base.filter(a=>!avEstrelas.size || avEstrelas.has(a.nota));   // + estrelas
-  const nT=(t)=>noPeriodo.filter(a=>a.turno===t).length;
-  $('avTurnos').innerHTML=[['','Os dois turnos',noPeriodo.length],['dia','☀️ Turno do dia (até 17:30)',nT('dia')],['noite','🌙 Turno da noite (depois das 17:30)',nT('noite')]]
-    .map(([k,rot,n])=>'<button class="'+(avTurno===k?'on':'')+'" onclick="avTurnoSel(\''+k+'\')">'+rot+' · '+n+'</button>').join('');
-  const nE=(n)=>base.filter(a=>a.nota===n).length;
-  $('avEstrelas').innerHTML='<button class="'+(avEstrelas.size?'':'on')+'" onclick="avEstrelaSel(0)">Todas · '+base.length+'</button>'+
-    [1,2,3,4,5].map(n=>'<button class="'+(avEstrelas.has(n)?'on':'')+'" onclick="avEstrelaSel('+n+')">'+n+(n===1?' estrela':' estrelas')+' · '+nE(n)+'</button>').join('');
+  const agora=Date.now(), turnoDe=a=>a.turno||'sem';
+  const noPeriodo=AV.tudo.filter(a=>avNoPeriodo(a,agora));
+  // cada fileira de botões conta com os OUTROS filtros ligados, então o número do botão é o que vai aparecer
+  const passa=(a,menos)=>(menos==='o'||!avOrig.size||avOrig.has(a.origem))&&(menos==='p'||!avTipo||a.grupo===avTipo)&&(menos==='t'||!avTurno||turnoDe(a)===avTurno)&&(menos==='e'||!avEstrelas.size||avEstrelas.has(a.nota));
+  const bt=(on,fn,rot,n)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+rot+' · '+n+'</button>';
+  const cO=noPeriodo.filter(a=>passa(a,'o')), cP=noPeriodo.filter(a=>passa(a,'p')), cT=noPeriodo.filter(a=>passa(a,'t')), cE=noPeriodo.filter(a=>passa(a,'e'));
+  $('avOrigens').innerHTML=bt(!avOrig.size,"avOrigemSel('')",'Todas',cO.length)+Object.keys(AV_ORIGEM).map(k=>bt(avOrig.has(k),"avOrigemSel('"+k+"')",AV_ORIGEM[k][0],cO.filter(a=>a.origem===k).length)).join('');
+  $('avTipos').innerHTML=[['','Todos'],['reclamacao','👎 Reclamações e notas até 3'],['elogio','👍 Elogios e notas 4 e 5'],['outras','💡 Sugestões e neutras']].map(([k,r])=>bt(avTipo===k,"avTipoSel('"+k+"')",r,cP.filter(a=>!k||a.grupo===k).length)).join('');
+  $('avTurnos').innerHTML=[['','Todos'],['dia','☀️ Turno do dia (até 17:30)'],['noite','🌙 Turno da noite'],['sem','Sem turno']].map(([k,r])=>bt(avTurno===k,"avTurnoSel('"+k+"')",r,cT.filter(a=>!k||turnoDe(a)===k).length)).join('');
+  const nE=(n)=>cE.filter(a=>a.nota===n).length;
+  $('avEstrelas').innerHTML=bt(!avEstrelas.size,'avEstrelaSel(0)','Todas',cE.length)+[1,2,3,4,5].map(n=>bt(avEstrelas.has(n),'avEstrelaSel('+n+')',n+(n===1?' estrela':' estrelas'),nE(n))).join('');
+  const lista=noPeriodo.filter(a=>passa(a,''));
   const box=(n,l,cor)=>'<div class="segbox"><div class="n"'+(cor?' style="color:'+cor+'"':'')+'>'+n+'</div><div class="l">'+l+'</div></div>';
-  const media=avMedia(lista), mDia=avMedia(noPeriodo.filter(a=>a.turno==='dia')), mNoite=avMedia(noPeriodo.filter(a=>a.turno==='noite'));
-  const baixas=lista.filter(a=>a.nota<=3).length;
-  $('avResumo').innerHTML=box(avNum(media)+(media==null?'':' <span style="font-size:15px">★</span>'),'Média'+((avTurno||avEstrelas.size)?' (com os filtros)':''))+
-    box(lista.length,'Avaliações'+((avTurno||avEstrelas.size)?' (com os filtros)':''))+
-    box(avNum(mDia),'Média do turno do dia')+box(avNum(mNoite),'Média do turno da noite')+
-    box(baixas,'Notas 1 a 3',baixas?'#ff8f8f':'');
-  const maior=Math.max(1,...[1,2,3,4,5].map(nE));
-  $('avBarras').innerHTML=base.length? [5,4,3,2,1].map(n=>{ const q=nE(n); return '<div class="avbar"><span>'+avStars(n)+'</span><span class="tr"><i style="width:'+Math.round(q/maior*100)+'%"></i></span><span class="muted">'+q+' ('+Math.round(q/base.length*100)+'%)</span></div>'; }).join('') : '';
-  const ord=$('avOrdem').value;
-  const l=lista.slice().sort((a,b)=> ord==='antigas'? a.quandoTs-b.quandoTs : ord==='nota_menor'? (a.nota-b.nota)||(b.quandoTs-a.quandoTs) : ord==='nota_maior'? (b.nota-a.nota)||(b.quandoTs-a.quandoTs) : b.quandoTs-a.quandoTs);
-  const turnoTxt={dia:'☀️ dia',noite:'🌙 noite'};
-  $('avTabela').innerHTML=l.length? '<tr><th>Nota recebida em</th><th>Nota</th><th>Cliente</th><th>Compra avaliada</th><th>Comentário</th><th>Situação</th></tr>'+
-    l.map(a=>{ const com=[a.textoDaNota,a.comentario].filter(Boolean).map(esc).join('<br>');
-      return '<tr><td class="avq">'+avQuando(a.quandoTs)+'</td><td class="avq">'+avStars(a.nota)+' <b>'+a.nota+'</b></td>'+
-      '<td><b>'+esc(a.nome||'—')+'</b>'+(a.telefone?'<br><span class="muted" style="white-space:nowrap">'+esc(fmtTel(a.telefone))+'</span>':'')+'</td>'+
-      '<td class="avq">'+(a.compraTs? avQuando(a.compraTs)+' <span class="avturno">'+turnoTxt[a.turno]+'</span>'+(a.compraValor?'<br><span class="muted">'+brl(a.compraValor)+(a.compraForma?' · '+esc(avForma(a.compraForma)):'')+'</span>':'') : '<span class="muted">sem a hora da compra</span>')+'</td>'+
-      '<td style="min-width:200px">'+(com||'<span class="muted">—</span>')+'</td><td class="muted">'+esc(AV_STATUS[a.status]||a.status||'')+'</td></tr>'; }).join('')
+  const de=(o)=>avMedia(lista.filter(a=>a.origem===o)), rec=lista.filter(a=>a.grupo==='reclamacao').length, g=AV.google||{};
+  $('avResumo').innerHTML=box(lista.length,'Avaliações')+box(rec,'Reclamações e notas até 3',rec?'#ff8f8f':'')+box(avNum(de('clube')),'Média do Clube')+box(avNum(de('google')),'Média do Google no período')+
+    box(avNum(de('tablet')),'Média do tablet')+(g.media?box(avNum(g.media),'Nota geral no Google'+(g.total?' ('+g.total.toLocaleString('pt-BR')+')':'')):'');
+  const comNota=cE.filter(a=>a.nota!=null).length, maior=Math.max(1,...[1,2,3,4,5].map(nE));
+  $('avBarras').innerHTML=comNota? [5,4,3,2,1].map(n=>{ const q=nE(n); return '<div class="avbar"><span>'+avStars(n)+'</span><span class="tr"><i style="width:'+Math.round(q/maior*100)+'%"></i></span><span class="muted">'+q+' ('+Math.round(q/comNota*100)+'%)</span></div>'; }).join('') : '';
+  const ord=$('avOrdem').value, semNota=(a,b)=>(a.nota==null)-(b.nota==null);
+  const l=lista.slice().sort((a,b)=> ord==='antigas'? a.quandoTs-b.quandoTs : ord==='nota_menor'? semNota(a,b)||(a.nota-b.nota)||(b.quandoTs-a.quandoTs) : ord==='nota_maior'? semNota(a,b)||(b.nota-a.nota)||(b.quandoTs-a.quandoTs) : b.quandoTs-a.quandoTs);
+  $('avTabela').innerHTML=l.length? '<tr><th>Chegou em</th><th>Avaliação</th><th>Cliente</th><th>O que disse</th><th>Compra</th></tr>'+
+    l.map(a=>{ const ruim=a.grupo==='reclamacao'?' style="color:#ff8f8f"':'';
+      return '<tr><td class="avq">'+avTag(a.origem)+'<br>'+avQuando(a.quandoTs)+'</td>'+
+      '<td class="avq">'+(a.nota!=null? avStars(a.nota)+' <b>'+(a.media!=null?avNum(a.media):a.nota)+'</b>' : '<b'+ruim+'>'+esc(AV_TIPO[a.tipo]||a.tipo||'')+'</b>')+'</td>'+
+      '<td><b>'+esc(a.nome||'—')+'</b>'+(a.telefone?'<br><span class="muted" style="white-space:nowrap">'+esc(fmtTel(a.telefone))+'</span>':'')+(a.extra?'<br><span class="muted">'+esc(a.extra)+'</span>':'')+'</td>'+
+      '<td style="min-width:240px"><div style="white-space:pre-wrap">'+(a.itens? avItens(a.itens) : esc(a.texto)||'<span class="muted">só a nota</span>')+'</div>'+(a.temas.length?'<span class="muted">Assunto: '+a.temas.map(t=>esc(AV_TEMA[t]||t)).join(', ')+'</span>':'')+'</td>'+
+      '<td class="avq">'+(a.compraTs? avQuando(a.compraTs)+'<br>':'')+(a.turno?'<span class="avturno">'+AV_TURNO[a.turno]+'</span>':'<span class="muted">sem turno</span>')+(a.compraValor?'<br><span class="muted">'+brl(a.compraValor)+(a.compraForma?' · '+esc(avForma(a.compraForma)):'')+'</span>':'')+'</td></tr>'; }).join('')
     : '<tr><td class="muted">Nenhuma avaliação com esses filtros.</td></tr>';
-  const semHora=noPeriodo.filter(a=>!a.turno).length;
-  $('avNota').textContent='Turno do dia = compra até '+(AV.corteTurno||'17:30')+'; turno da noite = depois disso, inclusive a madrugada (até 5h). '+
-    (semHora? semHora+' avaliação(ões) do período não têm a hora da compra: aparecem em "Os dois turnos", mas não em um turno só. ':'')+
-    (AV.semConta? AV.semConta+' nota(s) antiga(s) sem conta do Clube ficaram de fora. ':'')+(AV.deTeste? AV.deTeste+' de conta de teste também. ':'');
-  avEscRender(agora);
+  const per=$('avPeriodo').value;
+  $('avNota').textContent=(g.motivo==='sem_acesso'?'Google: acesso ainda não configurado no servidor. ':g.motivo==='falhou'?'Google: não respondeu agora; '+((g.itens||[]).length?'mostrando a última leitura. ':'tente atualizar daqui a pouco. '):'')+
+    ((per==='90'||per==='tudo')?'Do Google só aparecem os últimos 30 dias (regra do Google) e do tablet, os últimos 90. ':'')+
+    'Reclamação escrita no WhatsApp, Instagram ou Messenger também sobe no painel de atendimento pra uma pessoa responder. '+
+    (AV.semConta? AV.semConta+' nota(s) antiga(s) sem conta do Clube ficaram de fora. ':'')+((AV.deTeste||AV.escritasDeTeste)? ((AV.deTeste||0)+(AV.escritasDeTeste||0))+' de conta de teste também. ':'');
 }
-/* 22/12/2026 (Antonio): respostas ESCRITAS — elogio, reclamação, sugestão — de qualquer canal. O servidor classifica
-   (tipo e temas vêm de listas fechadas); o texto do cliente é mostrado como texto puro (esc), nunca como HTML. */
-const AV_TIPO={elogio:'👍 Elogio',reclamacao:'👎 Reclamação',misto:'↔️ Elogio + reclamação',sugestao:'💡 Sugestão',neutro:'Neutra'};
-const AV_TEMA={atendimento:'atendimento',comida:'comida',bebida:'bebida',demora:'demora',ambiente:'ambiente',limpeza:'limpeza',preco:'preço',cobranca:'cobrança',delivery:'entrega',clube:'Clube',outro:'outro'};
-const AV_CANAL={whatsapp:'WhatsApp',instagram:'Instagram',facebook:'Facebook'};
-function avEscGrupo(e){ return (e.tipo==='reclamacao'||e.tipo==='misto')?'reclamacao': e.tipo==='elogio'?'elogio':'outras'; }
-function avEscSel(k){ avEscTipo=k; avRender(); }
-function avEscRender(agora){
-  const todas=(AV.escritas||[]).filter(e=>avNoPeriodo(e,agora)).filter(e=>!avTurno || e.turno===avTurno);
-  const n=(k)=>todas.filter(e=>avEscGrupo(e)===k).length;
-  $('avEscTipos').innerHTML=[['','Todas',todas.length],['reclamacao','👎 Reclamações',n('reclamacao')],['elogio','👍 Elogios',n('elogio')],['outras','💡 Sugestões e neutras',n('outras')]]
-    .map(([k,rot,q])=>'<button class="'+(avEscTipo===k?'on':'')+'" onclick="avEscSel(\''+k+'\')">'+rot+' · '+q+'</button>').join('');
-  const box=(v,l,cor)=>'<div class="segbox"><div class="n"'+(cor?' style="color:'+cor+'"':'')+'>'+v+'</div><div class="l">'+l+'</div></div>';
-  const rec=n('reclamacao'), semResp=todas.filter(e=>avEscGrupo(e)==='reclamacao' && e.status==='tratativa_pendente').length;
-  $('avEscResumo').innerHTML=box(todas.length,'Respostas escritas'+(avTurno?' (no turno)':''))+box(rec,'Reclamações',rec?'#ff8f8f':'')+box(n('elogio'),'Elogios')+
-    box(todas.filter(e=>e.origem==='pergunta').length,'Responderam a pergunta do dia seguinte')+box(todas.filter(e=>e.canal!=='whatsapp').length,'Pelo Instagram / Facebook');
-  const l=todas.filter(e=>!avEscTipo || avEscGrupo(e)===avEscTipo).slice().sort((a,b)=>b.quandoTs-a.quandoTs);
-  const turnoTxt={dia:'☀️ dia',noite:'🌙 noite'};
-  $('avEscTabela').innerHTML=l.length? '<tr><th>Recebida em</th><th>Tipo</th><th>Cliente</th><th>Compra</th><th>O que escreveu</th><th>Assunto</th></tr>'+
-    l.map(e=>{ const cor=avEscGrupo(e)==='reclamacao'?' style="color:#ff8f8f"':'';
-      return '<tr><td class="avq">'+avQuando(e.quandoTs)+'<br><span class="muted">'+esc(AV_CANAL[e.canal]||e.canal||'')+'</span></td>'+
-      '<td class="avq"><b'+cor+'>'+esc(AV_TIPO[e.tipo]||e.tipo||'')+'</b></td>'+
-      '<td><b>'+esc(e.nome||'—')+'</b>'+(e.telefone?'<br><span class="muted" style="white-space:nowrap">'+esc(fmtTel(e.telefone))+'</span>':'')+'<br><span class="muted">'+(e.membro?'do Clube':'não é do Clube')+'</span></td>'+
-      '<td class="avq">'+(e.compraTs? avQuando(e.compraTs)+' <span class="avturno">'+(turnoTxt[e.turno]||'')+'</span>'+(e.compraValor?'<br><span class="muted">'+brl(e.compraValor)+(e.compraForma?' · '+esc(avForma(e.compraForma)):'')+'</span>':'') : '<span class="muted">sem compra ligada</span>')+'</td>'+
-      '<td style="min-width:260px;white-space:pre-wrap">'+esc(e.texto||'')+'</td>'+
-      '<td class="muted">'+((e.temas||[]).map(t=>esc(AV_TEMA[t]||t)).join(', ')||'—')+'</td></tr>'; }).join('')
-    : '<tr><td class="muted">Nenhuma resposta escrita com esses filtros.</td></tr>';
-  $('avEscNota').textContent='Reclamação (e elogio com reclamação junto) também sobe no painel de atendimento pra ser respondida por uma pessoa. '+
-    (semResp? semResp+' reclamação(ões) do período aparecem como "pra tratar". ':'')+(AV.escritasDeTeste? AV.escritasDeTeste+' de conta de teste ficaram de fora. ':'');
+
+/* ============ 📣 MODO REUNIÃO (26/12/2026, Antonio) ============
+   Pra mostrar pra equipe: o que chegou de ontem pra cá. Só o primeiro nome; sem telefone, sem valor, sem compra.
+   O que não tem turno aparece nos dois, com o aviso. Esconder (✕) vale só até fechar a tela. */
+let reuDias=1, reuTurno='', reuFora=new Set();
+function reuAbrir(){ if(!AV) return; reuDias=1; reuTurno=''; reuFora=new Set(); $('reu').classList.add('on'); document.body.style.overflow='hidden'; $('reu').scrollTop=0; reuRender();
+  try{ const p=$('reu').requestFullscreen&&$('reu').requestFullscreen(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+function reuFechar(){ $('reu').classList.remove('on'); document.body.style.overflow=''; try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('reu').classList.contains('on')) reuFechar(); });
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&$('reu').classList.contains('on')) reuFechar(); });
+function reuSet(k,v){ if(k==='d') reuDias=v; else reuTurno=v; reuRender(); }
+function reuEsconder(id){ if(id) reuFora.add(id); else reuFora.clear(); reuRender(); }
+/* telefone, e-mail ou documento que a pessoa tenha escrito no texto não vai pra tela da equipe */
+function reuLimpo(t){ return String(t||'').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'•••').replace(/\+?\d(?:[\s().-]*\d){7,}/g,'•••'); }
+function reuNome(a){ if(a.origem==='tablet') return a.nome; const n=String(a.nome||'').trim().split(/\s+/)[0]||''; return reuLimpo(n); }
+function reuRender(){
+  const agora=Date.now(), dias=new Set(); for(let i=0;i<=reuDias;i++) dias.add(avDiaBR(agora-i*86400000));
+  const todas=AV.tudo.filter(a=>dias.has(avDiaBR(a.quandoTs))&&(!reuTurno||!a.turno||a.turno===reuTurno));
+  const l=todas.filter(a=>!reuFora.has(a.id)).sort((a,b)=>b.quandoTs-a.quandoTs);
+  const bt=(on,k,v,r)=>'<button class="'+(on?'on':'')+'" onclick="reuSet(\''+k+'\','+(typeof v==='number'?v:"'"+v+"'")+')">'+r+'</button>';
+  const cartao=a=>'<article class="reucard '+a.grupo+'"><button class="reux" title="Esconder nesta reunião" aria-label="Esconder" data-id="'+escAttr(a.id)+'" onclick="reuEsconder(this.dataset.id)">✕</button>'+
+    '<div class="reutxt">'+esc(reuLimpo(a.texto))+'</div>'+
+    '<div class="reupe">'+avTag(a.origem)+(a.nota!=null?avStars(a.nota):'')+(reuNome(a)?'<b>'+esc(reuNome(a))+'</b>':'')+'<span>'+(a.turno?AV_TURNO[a.turno]:'turno não informado')+'</span></div></article>';
+  const comTexto=l.filter(a=>a.texto.trim()), col=(g)=>comTexto.filter(a=>a.grupo===g);
+  const bloco=(g,tit,vazio)=>{ const c=col(g); return '<section><h3 class="'+g+'">'+tit+' <span>'+c.length+'</span></h3>'+(c.map(cartao).join('')||'<p class="reuvazio">'+vazio+'</p>')+'</section>'; };
+  const soNota=l.filter(a=>a.nota!=null&&!a.texto.trim()&&a.origem!=='tablet');
+  const mesas=l.filter(a=>a.origem==='tablet'), perg=new Map();
+  mesas.forEach(m=>m.itens.forEach(i=>{ const p=perg.get(i.pergunta)||[0,0]; perg.set(i.pergunta,[p[0]+i.nota,p[1]+1]); }));
+  const temas={}; l.filter(a=>a.grupo==='reclamacao').forEach(a=>a.temas.forEach(t=>temas[t]=(temas[t]||0)+1));
+  const topTemas=Object.entries(temas).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('reuCorpo').innerHTML='<header class="reutopo"><div><h2>O que os clientes disseram</h2><p>'+(reuDias===1?'De ontem pra cá':reuDias===3?'Últimos 3 dias':'Últimos 7 dias')+' · '+new Date(agora).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'2-digit',month:'2-digit'})+'</p></div>'+
+    '<button class="btn sec" onclick="reuFechar()">Fechar</button></header>'+
+    '<div class="avseg reufil">'+bt(reuDias===1,'d',1,'De ontem pra cá')+bt(reuDias===3,'d',3,'3 dias')+bt(reuDias===7,'d',7,'7 dias')+'<i></i>'+bt(!reuTurno,'t','','Os dois turnos')+bt(reuTurno==='dia','t','dia','☀️ Dia')+bt(reuTurno==='noite','t','noite','🌙 Noite')+
+    (reuFora.size?'<i></i><button onclick="reuEsconder(\'\')">Mostrar '+reuFora.size+' escondida'+(reuFora.size>1?'s':'')+'</button>':'')+'</div>'+
+    (topTemas.length?'<p class="reutemas">Mais citado nas reclamações: <b>'+topTemas.map(([t,n])=>esc(AV_TEMA[t]||t)+' ('+n+')').join(' · ')+'</b></p>':'')+
+    (mesas.length?'<div class="reumesas"><b>Tablet: '+mesas.length+' mesa'+(mesas.length>1?'s':'')+'</b>'+[...perg].map(([p,[s,n]])=>'<span class="'+(s/n<4?'ruim':'')+'">'+esc(p)+' <b>'+avNum(s/n)+'</b></span>').join('')+'</div>':'')+
+    '<div class="reucols">'+bloco('elogio','👍 Mandamos bem','Nenhum elogio escrito nesse período.')+bloco('reclamacao','👎 Pra melhorar','Nenhuma reclamação escrita nesse período.')+'</div>'+
+    (col('outras').length?bloco('outras','💡 Sugestões e outras',''):'')+
+    (soNota.length?'<p class="reutemas">Só deram a nota: '+[5,4,3,2,1].map(n=>[n,soNota.filter(a=>a.nota===n).length]).filter(x=>x[1]).map(([n,q])=>avStars(n)+' <b>'+q+'</b>').join(' &nbsp; ')+'</p>':'');
 }
 
 /* ============ ADMIN ============ */
