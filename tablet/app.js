@@ -496,7 +496,7 @@ const duasFrutas = (p, i) => !!(p.vars && i != null && p.vars[i] && semAcento(p.
 // campo de observação escrita: neutro, só "se for necessária"; com observações prontas acima, entra sem título próprio
 function campoNota(s, temProntas) {
   return (temProntas ? '' : '<h3 class="sec">Observação<small>só se precisar</small></h3>') +
-    `<textarea id="nota" class="${temProntas ? 'colada' : ''}" maxlength="120" aria-label="Observação" placeholder="${temProntas ? 'Outra observação, se precisar' : 'Escreva aqui, se precisar'}">${esc(s.nota)}</textarea>`;
+    `<textarea id="nota" class="${temProntas ? 'colada' : ''}" style="${temProntas ? 'display:block;margin-top:8px' : ''}" maxlength="120" aria-label="Observação" placeholder="${temProntas ? 'Outra observação, se precisar' : 'Escreva aqui, se precisar'}">${esc(s.nota)}</textarea>`;
 }
 function htmlProduto() {
   const p = PROD[U.sel.id], s = U.sel;
