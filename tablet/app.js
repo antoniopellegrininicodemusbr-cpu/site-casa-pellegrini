@@ -679,6 +679,20 @@ function desenharModal() {
       <p style="font-family:var(--display);font-size:40px;color:var(--preto);margin-top:10px">+ ${brl(b.preco)}</p></div></div></div>
       <div class="pe"><div class="peRow"><button class="bt grande" data-act="fechar">Agora não</button>
       <button class="bt verm grande" data-act="sugBatata" data-id="${b.id}">Quero a batata</button></div></div>`); }
+  else if (U.modal === 'sugSobremesa') {
+    // 27/12/2026 (Antonio): duas fotos lado a lado — uma sobremesa e o café. Sem foto: fica o espaço com o desenho.
+    // Estilo direto aqui (não no index.html) pra chegar junto com o app.js no aparelho.
+    const FOTO_SOB = {p221: 'brownie-com-sorvete.webp'};   // foto do Drive do marketing (2021) — confirmar com o Antonio se o prato ainda sai assim
+    const tile = (id, nomeReserva) => { const p = PROD[id] || {nome: nomeReserva}, f = p.foto || FOTO_SOB[id];
+      return `<button data-act="verSobremesas" style="flex:1 1 0;min-width:0;padding:0;border:2px solid var(--azul);background:var(--branco);text-align:center">
+        <span style="display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:var(--azul);color:var(--laranja);overflow:hidden">${f
+          ? `<img src="img/${esc(f)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`
+          : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:34%;height:auto">${ICONES.cafe}</svg>`}</span>
+        <span style="display:block;font-family:var(--display);font-size:26px;letter-spacing:.03em;color:var(--azul);padding:10px 8px 8px;line-height:1">${esc(p.nome)}</span></button>`; };
+    h = jan(`<div class="cab"><h2>Vai um café ou uma sobremesa?</h2></div><div class="corpo">
+      <div style="display:flex;gap:14px">${tile('p221', 'Brownie com sorvete')}${tile('p54', 'Café expresso')}</div>
+      <p class="aviso" style="margin-top:12px;text-align:center">Antes de fechar a conta, dá tempo de pedir.</p></div>
+      <div class="pe"><div class="peRow"><button class="bt grande" data-act="contaSegue">Pode fechar a conta</button><button class="bt verm grande" data-act="verSobremesas">Ver cafés e sobremesas</button></div></div>`); }
   else if (U.modal === 'sugSalada') { const s = C.sugestoes.salada; h = jan(`<div class="cab"><h2>Que tal uma mini salada?</h2></div><div class="corpo">
       <p class="aviso">Seu prato já está no pedido.</p>
       <div class="sug">${cardSug({id: '_salada', nome: s.nome + ' — ' + s.desc, preco: s.preco})}</div></div>
@@ -925,7 +939,7 @@ async function atualizarChamados() {
 function teclado(o) { U.kp = {val: '', erro: '', ocupado: '', ...o}; abrir('kp'); }
 function kpErro(m) { if (!U.kp) return; U.kp.ocupado = ''; U.kp.erro = m; U.kp.val = ''; U.kp.pontos = 0; if (U.modal === 'kp') desenharModal(); }
 function kpOcupado(m) { if (!U.kp) return; U.kp.erro = ''; U.kp.ocupado = m; if (U.modal === 'kp') desenharModal(); }
-function limparMesaLocal() { S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.abertos = []; S.envio = null; S.nPedido = 0; S.contaFechadaTs = 0; S.pessoas = 0; }
+function limparMesaLocal() { S.ofSob = false; S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.abertos = []; S.envio = null; S.nPedido = 0; S.contaFechadaTs = 0; S.pessoas = 0; }
 /* Pede a senha do Colibri no teclado, cifra pros PCs do caixa e confere lá. Deu certo → chama depois(cifra, resposta). */
 function senhaColibri(titulo, mesa, depois, texto) {
   teclado({titulo, texto: texto || 'Digite a SUA senha do Colibri.', oculto: true, min: 1, max: 12, voltar: A.verEquipe, ok: async senha => {
@@ -1014,7 +1028,12 @@ const A = {
       toast(nome ? 'Confirmado. Obrigado, ' + nome.split(' ')[0] + '!' : 'Confirmado.');
     }});
   },
-  pedirConta() { if (real() && !mesaMontada()) return toast('Esta mesa ainda não foi liberada — chame o garçom, por favor.'); abrir('pessoas'); },
+  // 27/12/2026 (Antonio): ao pedir a conta, oferecer antes a página de Cafés e Sobremesas (uma vez por mesa)
+  pedirConta() { if (real() && !mesaMontada()) return toast('Esta mesa ainda não foi liberada — chame o garçom, por favor.');
+    if (!S.ofSob && C.prods.some(p => p.cat === 'sobremesas')) { S.ofSob = true; salvar(); return abrir('sugSobremesa'); }
+    abrir('pessoas'); },
+  contaSegue() { abrir('pessoas'); },
+  verSobremesas() { fechar(); U.cartOpen = false; U.cat = 'sobremesas'; U.busca = ''; $('#busca').value = ''; tudo(); },
   pessoas(b) {
     const n = Math.max(1, Math.min(30, +b.dataset.n || 1));
     S.pessoas = n; salvar();
