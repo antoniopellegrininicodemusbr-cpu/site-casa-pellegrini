@@ -358,7 +358,8 @@ function htmlPorcao() {
   s.obs = s.obs.filter(o => obs.includes(o));
   if (obs.length) h += `<h3 class="sec">Observações</h3><div class="chips">` +
     obs.map(o => `<button class="chip ${s.obs.includes(o) ? 'on' : ''}" data-act="obs" data-o="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
-  // 24/12/2026 (Antonio): sem campo de escrever — convidava o cliente a inventar pedido que a casa não faz. Ficam só as observações prontas.
+  // 27/12/2026 (Antonio): o campo de escrever volta, mas sem convidar a trocar itens ("Quer trocar alguma coisa?" saiu).
+  h += campoNota(s, obs.length);
   h += `</div><div class="pe"><div class="peRow">
     <span class="qt"><button data-act="qtd" data-d="-1" aria-label="Diminuir quantidade">−</button><span>${s.qtd}</span><button data-act="qtd" data-d="1" aria-label="Aumentar quantidade">+</button></span>
     <button class="bt verm grande" data-act="porcaoAdd" ${falta ? 'disabled' : ''}>${falta ? (M.m === 'meio' ? (falta === 2 ? 'Escolha as duas metades' : 'Escolha a outra metade') : 'Escolha a porção') : 'Adicionar'}</button></div></div>`;
@@ -492,6 +493,11 @@ const semAcento = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 const FRUTAS = {abacaxi: 'Abacaxi', kiwi: 'Kiwi', laranja: 'Laranja', limao: 'Limão', manga: 'Manga', maracuja: 'Maracujá', morango: 'Morango'};
 const ehFruta = o => semAcento(o) in FRUTAS;
 const duasFrutas = (p, i) => !!(p.vars && i != null && p.vars[i] && semAcento(p.vars[i].nome) === 'duas frutas' && (p.obs || []).filter(ehFruta).length >= 2);
+// campo de observação escrita: neutro, só "se for necessária"; com observações prontas acima, entra sem título próprio
+function campoNota(s, temProntas) {
+  return (temProntas ? '' : '<h3 class="sec">Observação<small>só se precisar</small></h3>') +
+    `<textarea id="nota" class="${temProntas ? 'colada' : ''}" maxlength="120" aria-label="Observação" placeholder="${temProntas ? 'Outra observação, se precisar' : 'Escreva aqui, se precisar'}">${esc(s.nota)}</textarea>`;
+}
 function htmlProduto() {
   const p = PROD[U.sel.id], s = U.sel;
   let h = `<div class="cab"><h2>${esc(p.nome)}</h2><button class="x" data-act="fechar">Fechar</button></div><div class="corpo"><div class="prod">
@@ -529,7 +535,8 @@ function htmlProduto() {
       obsL.map(o => `<button class="chip ${s.obs.includes(o) ? 'on' : ''}" data-act="obs" data-o="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
   }
   const faltaF = duas ? 2 - s.frutas.length : 0;
-  // 24/12/2026 (Antonio): sem campo de escrever — convidava o cliente a inventar pedido que a casa não faz. Ficam só as observações prontas.
+  // 27/12/2026 (Antonio): o campo de escrever volta, sem convidar a trocar itens. Chopp e cervejas seguem sem ele.
+  if (p.cat !== 'chopp') h += campoNota(s, obsL.length);
   h += `</div></div></div><div class="pe"><div class="peRow">
     <span class="qt"><button data-act="qtd" data-d="-1" aria-label="Diminuir quantidade">−</button><span>${s.qtd}</span><button data-act="qtd" data-d="1" aria-label="Aumentar quantidade">+</button></span>
     <button class="bt verm grande" data-act="add" ${(p.vars && s.v == null) || faltaF ? 'disabled' : ''}>${p.vars && s.v == null ? 'Escolha ' + esc(p.varTitulo.toLowerCase()) : faltaF ? (faltaF === 2 ? 'Escolha as duas frutas' : 'Escolha a outra fruta') : 'Adicionar · ' + brl(precoSel())}</button></div></div>`;
