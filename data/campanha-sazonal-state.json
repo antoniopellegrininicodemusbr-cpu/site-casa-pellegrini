@@ -1,6 +1,6 @@
 {
  "ultima_fase": "pausar",
- "ultima_execucao": "2026-12-26",
+ "ultima_execucao": "2026-12-27",
  "historico": [
   {
    "data": "2026-11-24",
@@ -230,6 +230,13 @@
    "status_campanha_antes": "PAUSED",
    "acoes": [],
    "run_id": "51931342930"
+  },
+  {
+   "data": "2026-12-27",
+   "fase": "pausar",
+   "status_campanha_antes": "PAUSED",
+   "acoes": [],
+   "run_id": "52093555781"
   }
  ]
 }
