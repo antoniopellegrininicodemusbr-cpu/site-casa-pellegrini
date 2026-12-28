@@ -1,0 +1,112 @@
+{
+ "tipo": "ia-grid",
+ "motor": "Gemini com busca do Google",
+ "modelo": "gemini-3.5-flash",
+ "generated_at": "2026-12-28T01:49:54Z",
+ "resumo": {
+  "termos": 2,
+  "respondidos": 2,
+  "erros": 0,
+  "citada_em": 1,
+  "top3_em": 1,
+  "site_citado_em": 1,
+  "com_busca_em": 2,
+  "mais_citados": [
+   [
+    "Hambúrguer do Majórica",
+    2
+   ],
+   [
+    "Hamburgueria Dom Gourmet",
+    1
+   ],
+   [
+    "Viny's Burguer",
+    1
+   ],
+   [
+    "Rei Mamute",
+    1
+   ],
+   [
+    "Rocky Garden",
+    1
+   ],
+   [
+    "Cervejaria Duas Torres",
+    1
+   ],
+   [
+    "Bruttu's Hamburgueria",
+    1
+   ],
+   [
+    "Hamburgueria Mistério",
+    1
+   ]
+  ],
+  "fontes_mais_usadas": [
+   [
+    "soupetropolis.com",
+    2
+   ],
+   [
+    "sluurpy.com",
+    1
+   ],
+   [
+    "wanderlog.com",
+    1
+   ],
+   [
+    "casapellegrini.com.br",
+    1
+   ]
+  ]
+ },
+ "keywords": {
+  "hamburgueria petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Hamburgueria Dom Gourmet",
+    "Viny's Burguer",
+    "Rei Mamute",
+    "Hambúrguer do Majórica",
+    "Rocky Garden"
+   ],
+   "site_citado": false,
+   "fontes": [
+    "soupetropolis.com",
+    "sluurpy.com",
+    "wanderlog.com"
+   ],
+   "buscas": [
+    "melhores hamburguerias petropolis rj"
+   ],
+   "com_busca": true,
+   "resposta": "1. Hamburgueria Dom Gourmet - hambúrgueres artesanais caprichados e boa variedade no Centro.\n2. Viny's Burguer - lanches muito suculentos com blends de carne saborosos.\n3. Rei Mamute - hambúrgueres fartos e temática medieval charmosa em Itaipava.\n4. Hambúrguer do Majórica - feito com carnes nobres grelhadas na brasa da tradicional churrascaria.\n5. Rocky Garden - excelentes hambúrgueres artesanais e cervejas locais em ambiente agradável em Itaipava."
+  },
+  "hamburgueria centro petropolis": {
+   "citada": true,
+   "posicao": 2,
+   "lugares": [
+    "Hambúrguer do Majórica",
+    "Casa Pellegrini",
+    "Cervejaria Duas Torres",
+    "Bruttu's Hamburgueria",
+    "Hamburgueria Mistério"
+   ],
+   "site_citado": true,
+   "fontes": [
+    "soupetropolis.com",
+    "casapellegrini.com.br"
+   ],
+   "buscas": [
+    "hamburgueria centro petropolis"
+   ],
+   "com_busca": true,
+   "resposta": "1. Hambúrguer do Majórica - Hambúrgueres suculentos assados na grelha por uma tradicional churrascaria do Centro.\n2. Casa Pellegrini - Hambúrgueres artesanais saborosos em ambiente de bar tradicional no coração do Centro Histórico.\n3. Cervejaria Duas Torres - Opções artesanais de qualidade para harmonizar com cervejas locais perto do Palácio de Cristal.\n4. Bruttu's Hamburgueria - Sanduíches artesanais fartos, bem recheados e com ótimo custo-benefício.\n5. Hamburgueria Mistério - Hambúrgueres artesanais generosos e bem servidos no Centro."
+  }
+ }
+}
