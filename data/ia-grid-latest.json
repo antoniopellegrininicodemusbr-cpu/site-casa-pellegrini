@@ -2,90 +2,123 @@
  "tipo": "ia-grid",
  "motor": "Gemini com busca do Google",
  "modelo": "gemini-3.5-flash",
- "generated_at": "2026-12-28T01:49:54Z",
+ "generated_at": "2026-12-28T01:51:00Z",
  "resumo": {
-  "termos": 2,
-  "respondidos": 2,
+  "termos": 20,
+  "respondidos": 20,
   "erros": 0,
-  "citada_em": 1,
-  "top3_em": 1,
-  "site_citado_em": 1,
-  "com_busca_em": 2,
+  "citada_em": 10,
+  "top3_em": 6,
+  "site_citado_em": 9,
+  "com_busca_em": 14,
   "mais_citados": [
    [
-    "Hambúrguer do Majórica",
+    "Casa D'Angelo",
+    7
+   ],
+   [
+    "Bordeaux Vinhos",
+    6
+   ],
+   [
+    "Churrascaria Majórica",
+    6
+   ],
+   [
+    "Viny's Burguer",
+    3
+   ],
+   [
+    "Bar da Cervejaria Bohemia",
+    3
+   ],
+   [
+    "Casarão da Cervejaria Odin",
+    3
+   ],
+   [
+    "Rei Mamute Hamburgueria",
+    2
+   ],
+   [
+    "Rocky Garden Brew Café",
+    2
+   ],
+   [
+    "Cervejaria Duas Torres",
     2
    ],
    [
     "Hamburgueria Dom Gourmet",
-    1
-   ],
-   [
-    "Viny's Burguer",
-    1
-   ],
-   [
-    "Rei Mamute",
-    1
-   ],
-   [
-    "Rocky Garden",
-    1
-   ],
-   [
-    "Cervejaria Duas Torres",
-    1
-   ],
-   [
-    "Bruttu's Hamburgueria",
-    1
-   ],
-   [
-    "Hamburgueria Mistério",
-    1
+    2
    ]
   ],
   "fontes_mais_usadas": [
    [
     "soupetropolis.com",
-    2
-   ],
-   [
-    "sluurpy.com",
-    1
-   ],
-   [
-    "wanderlog.com",
-    1
+    13
    ],
    [
     "casapellegrini.com.br",
+    9
+   ],
+   [
+    "wanderlog.com",
+    8
+   ],
+   [
+    "roteirosinesqueciveis.com",
+    4
+   ],
+   [
+    "guiadasemana.com.br",
+    2
+   ],
+   [
+    "armazem646.com.br",
+    2
+   ],
+   [
+    "restaurantguru.com.br",
+    1
+   ],
+   [
+    "commendo.com.br",
+    1
+   ],
+   [
+    "pedir.delivery",
+    1
+   ],
+   [
+    "cidadeturismo.com.br",
     1
    ]
   ]
  },
  "keywords": {
   "hamburgueria petropolis": {
-   "citada": false,
-   "posicao": null,
+   "citada": true,
+   "posicao": 5,
    "lugares": [
-    "Hamburgueria Dom Gourmet",
+    "Rei Mamute Hamburgueria",
+    "Bruttu's Hamburgueria Artesanal",
     "Viny's Burguer",
-    "Rei Mamute",
-    "Hambúrguer do Majórica",
-    "Rocky Garden"
+    "Rocky Garden Brew Café",
+    "Casa Pellegrini"
    ],
-   "site_citado": false,
+   "site_citado": true,
    "fontes": [
+    "wanderlog.com",
     "soupetropolis.com",
-    "sluurpy.com",
-    "wanderlog.com"
+    "casapellegrini.com.br"
    ],
    "buscas": [
-    "melhores hamburguerias petropolis rj"
+    "hamburgueria petropolis rj recomendacoes melhores",
+    "melhores hamburguerias em petropolis rj"
    ],
    "com_busca": true,
-   "resposta": "1. Hamburgueria Dom Gourmet - hambúrgueres artesanais caprichados e boa variedade no Centro.\n2. Viny's Burguer - lanches muito suculentos com blends de carne saborosos.\n3. Rei Mamute - hambúrgueres fartos e temática medieval charmosa em Itaipava.\n4. Hambúrguer do Majórica - feito com carnes nobres grelhadas na brasa da tradicional churrascaria.\n5. Rocky Garden - excelentes hambúrgueres artesanais e cervejas locais em ambiente agradável em Itaipava."
+   "resposta": "1. Rei Mamute Hamburgueria - hambúrgueres artesanais suculentos e ambiente temático medieval em Itaipava.\n2. Bruttu's Hamburgueria Artesanal - opções artesanais bem servidas e ótimo custo-benefício.\n3. Viny's Burguer - carnes suculentas, molhos caseiros e delivery bastante elogiado.\n4. Rocky Garden Brew Café - hambúrgueres artesanais combinados com cervejas locais em Itaipava.\n5. Casa Pellegrini - tradição no Centro Histórico com chopp gelado e ótimos burgers artesanais."
   },
   "hamburgueria centro petropolis": {
    "citada": true,
@@ -94,7 +127,7 @@
     "Hambúrguer do Majórica",
     "Casa Pellegrini",
     "Cervejaria Duas Torres",
-    "Bruttu's Hamburgueria",
+    "Digão Lanches",
     "Hamburgueria Mistério"
    ],
    "site_citado": true,
@@ -103,10 +136,406 @@
     "casapellegrini.com.br"
    ],
    "buscas": [
-    "hamburgueria centro petropolis"
+    "hamburgueria centro petropolis rj",
+    "melhor hamburgueria centro petropolis"
    ],
    "com_busca": true,
-   "resposta": "1. Hambúrguer do Majórica - Hambúrgueres suculentos assados na grelha por uma tradicional churrascaria do Centro.\n2. Casa Pellegrini - Hambúrgueres artesanais saborosos em ambiente de bar tradicional no coração do Centro Histórico.\n3. Cervejaria Duas Torres - Opções artesanais de qualidade para harmonizar com cervejas locais perto do Palácio de Cristal.\n4. Bruttu's Hamburgueria - Sanduíches artesanais fartos, bem recheados e com ótimo custo-benefício.\n5. Hamburgueria Mistério - Hambúrgueres artesanais generosos e bem servidos no Centro."
+   "resposta": "1. Hambúrguer do Majórica - hambúrgueres artesanais grelhados no carvão em uma churrascaria tradicional do Centro.\n2. Casa Pellegrini - hambúrgueres artesanais e porções fartas no coração do Centro Histórico.\n3. Cervejaria Duas Torres - burgers caprichados para harmonizar com cervejas artesanais locais.\n4. Digão Lanches - opções de sanduíches fartos e saborosos bem perto da Praça da Liberdade.\n5. Hamburgueria Mistério - hambúrgueres artesanais bem servidos e suculentos no Centro."
+  },
+  "melhor hamburgueria petropolis": {
+   "citada": true,
+   "posicao": 5,
+   "lugares": [
+    "Rei Mamute Hamburgueria",
+    "Hamburgueria Dom Gourmet",
+    "Rocky Garden Brew Café",
+    "Viny's Burguer",
+    "Casa Pellegrini"
+   ],
+   "site_citado": true,
+   "fontes": [
+    "soupetropolis.com",
+    "restaurantguru.com.br",
+    "commendo.com.br",
+    "wanderlog.com",
+    "pedir.delivery",
+    "casapellegrini.com.br"
+   ],
+   "buscas": [
+    "\"Dom Gourmet\" petropolis burguer",
+    "melhor hamburgueria petropolis rj",
+    "\"Viny's Burguer\" petropolis"
+   ],
+   "com_busca": true,
+   "resposta": "1. Rei Mamute Hamburgueria - hambúrgueres artesanais suculentos e de alta qualidade em Itaipava\n2. Hamburgueria Dom Gourmet - blends artesanais exclusivos com acompanhamentos caprichados\n3. Rocky Garden Brew Café - lanches saborosos combinados com cervejas artesanais em ambiente agradável\n4. Viny's Burguer - hambúrgueres fartos com molhos especiais e excelente avaliação\n5. Casa Pellegrini - hambúrguer artesanal de destaque no Centro Histórico acompanhado de chopp gelado"
+  },
+  "hamburguer artesanal petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Viny's Burguer",
+    "Hamburgueria Dom Gourmet",
+    "Cervejaria Duas Torres",
+    "Rocky Garden Brewcafe",
+    "Break Mountain"
+   ],
+   "site_citado": false,
+   "fontes": [],
+   "buscas": [],
+   "com_busca": false,
+   "resposta": "1. Viny's Burguer - hambúrgueres artesanais na brasa com blends suculentos.\n2. Hamburgueria Dom Gourmet - carnes selecionadas e combinações bem recheadas.\n3. Cervejaria Duas Torres - ótimos hambúrgueres para harmonizar com cervejas artesanais locais.\n4. Rocky Garden Brewcafe - burgers saborosos e ambiente agradável em Itaipava.\n5. Break Mountain - opções artesanais caprichadas e muito bem avaliadas no distrito de Itaipava."
+  },
+  "restaurante em petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Locanda Della Mimosa",
+    "Majorica",
+    "Bordeaux Vinhos",
+    "Casa do Alemão",
+    "Barão Gastronomia"
+   ],
+   "site_citado": false,
+   "fontes": [],
+   "buscas": [],
+   "com_busca": false,
+   "resposta": "1. Locanda Della Mimosa - Alta gastronomia refinada em ambiente aconchegante.\n2. Majorica - Tradicional churrascaria famosa por carnes nobres no Centro.\n3. Bordeaux Vinhos - Bistrô charmoso com excelente carta de vinhos e pratos variados.\n4. Casa do Alemão - Ícone local famoso pelos tradicionais croquetes e doces alemães.\n5. Barão Gastronomia - Culinária contemporânea de destaque e ambiente acolhedor em Itaipava."
+  },
+  "restaurante centro historico petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Bordeaux Vinhos",
+    "Restaurante Imperatriz Leopoldina",
+    "Churrascaria Majórica",
+    "Locanda Centro Histórico",
+    "Duetto's Café e Bistrô"
+   ],
+   "site_citado": false,
+   "fontes": [
+    "roteirosinesqueciveis.com",
+    "wanderlog.com",
+    "soupetropolis.com",
+    "cidadeturismo.com.br",
+    "sluurpy.com"
+   ],
+   "buscas": [
+    "restaurantes centro historico petropolis"
+   ],
+   "com_busca": true,
+   "resposta": "1. Bordeaux Vinhos - bistrô charmoso com ótima gastronomia localizado nos jardins da Casa Ipiranga.\n2. Restaurante Imperatriz Leopoldina - culinária contemporânea refinada situada em um imponente casarão colonial.\n3. Churrascaria Majórica - cortes de carnes nobres e fartos em um ambiente tradicional e histórico.\n4. Locanda Centro Histórico - alta gastronomia de inspiração italiana em um endereço muito elegante.\n5. Duetto's Café e Bistrô - refeições leves, massas e cafés nos jardins do Museu Imperial."
+  },
+  "restaurante centro petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Churrascaria Majórica",
+    "Bordeaux Vinhos",
+    "Duetto's Café e Bistrô",
+    "Massas Luigi",
+    "Imperatriz Leopoldina"
+   ],
+   "site_citado": false,
+   "fontes": [],
+   "buscas": [],
+   "com_busca": false,
+   "resposta": "1. Churrascaria Majórica - tradicional casa de carnes nobres na brasa.\n2. Bordeaux Vinhos - bistrô aconchegante com ótima carta de vinhos.\n3. Duetto's Café e Bistrô - ambiente charmoso nos jardins do Museu Imperial.\n4. Massas Luigi - culinária italiana tradicional e porções fartas.\n5. Imperatriz Leopoldina - gastronomia sofisticada em um casarão histórico."
+  },
+  "melhor restaurante petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Locanda della Mimosa",
+    "Bordeaux Vinhos & Bistrô",
+    "Churrascaria Majórica",
+    "Casa Marambaia",
+    "Imperatriz Leopoldina"
+   ],
+   "site_citado": false,
+   "fontes": [
+    "roteirosinesqueciveis.com",
+    "melhoresdestinos.com.br",
+    "pousadeiros.com.br",
+    "queroviajarmais.com",
+    "soupetropolis.com"
+   ],
+   "buscas": [
+    "melhores restaurantes petropolis rj tripadvisor"
+   ],
+   "com_busca": true,
+   "resposta": "1. Locanda della Mimosa - alta gastronomia sofisticada e renomada carta de vinhos.\n2. Bordeaux Vinhos & Bistrô - culinária contemporânea, fondues e excelente adega no Centro Histórico.\n3. Churrascaria Majórica - cortes nobres tradicionais e acompanhamentos fartos.\n4. Casa Marambaia - gastronomia refinada em um casarão histórico cercado por natureza.\n5. Imperatriz Leopoldina - menu contemporâneo sofisticado no charmoso Hotel Solar do Império."
+  },
+  "bar em petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Bar da Cervejaria Bohemia",
+    "Casa D'Angelo",
+    "Casarão da Cervejaria Odin",
+    "Bordeaux Vinhos",
+    "Pepper Bar"
+   ],
+   "site_citado": false,
+   "fontes": [],
+   "buscas": [],
+   "com_busca": false,
+   "resposta": "1. Bar da Cervejaria Bohemia - Tradicional bar na cervejaria mais antiga do Brasil, ideal para saborear rótulos artesanais.\n2. Casa D'Angelo - Ponto histórico no Centro Histórico, famoso pelo chopp gelado e petiscos tradicionais.\n3. Casarão da Cervejaria Odin - Gastropub descontraído focado em cervejas artesanais locais e boa gastronomia.\n4. Bordeaux Vinhos - Espaço aconchegante com excelente carta de vinhos e ótimos antepastos.\n5. Pepper Bar - Opção animada em Itaipava com ótimos drinks, petiscos e música ao vivo."
+  },
+  "bar petropolis centro": {
+   "citada": true,
+   "posicao": 4,
+   "lugares": [
+    "Casa D'Angelo",
+    "Bar da Cervejaria Bohemia",
+    "Casarão da Odin",
+    "Casa Pellegrini",
+    "Boteco Só Simpatia"
+   ],
+   "site_citado": true,
+   "fontes": [
+    "guiadasemana.com.br",
+    "roteirosinesqueciveis.com",
+    "getin.app",
+    "telelistas.net",
+    "wanderlog.com",
+    "casapellegrini.com.br",
+    "soupetropolis.com"
+   ],
+   "buscas": [
+    "melhores bares centro petropolis rj",
+    "bares petropolis centro historico"
+   ],
+   "com_busca": true,
+   "resposta": "1. Casa D'Angelo - Bar histórico e tradicional com chopp gelado e petiscos clássicos.\n2. Bar da Cervejaria Bohemia - Choperia na fábrica histórica com ambiente amplo e cervejas variadas.\n3. Casarão da Odin - Gastropub descontraído focado em cervejas artesanais locais e hambúrgueres.\n4. Casa Pellegrini - Boteco boêmio no Centro Histórico ideal para happy hour e transmissão de jogos.\n5. Boteco Só Simpatia - Espaço animado na famosa Rua 13 de Maio com comida de raiz e chopp bem gelado."
+  },
+  "happy hour petropolis": {
+   "citada": true,
+   "posicao": 2,
+   "lugares": [
+    "Bar da Bohemia",
+    "Casa Pellegrini",
+    "Casarão da Cervejaria Odin",
+    "Botequim Seu Paschoal",
+    "Petiscaria Imperial"
+   ],
+   "site_citado": true,
+   "fontes": [
+    "riooito.com.br",
+    "casapellegrini.com.br",
+    "soupetropolis.com",
+    "wanderlog.com"
+   ],
+   "buscas": [
+    "melhores bares happy hour centro petropolis",
+    "happy hour petropolis rj bares recomendados"
+   ],
+   "com_busca": true,
+   "resposta": "1. Bar da Bohemia - Chopp direto da fonte, petiscos variados e ambiente histórico no Centro.\n2. Casa Pellegrini - Point tradicional no Centro Histórico com chopp trincando e comida de boteco.\n3. Casarão da Cervejaria Odin - Cervejas artesanais locais excelentes e clima descontraído no Centro.\n4. Botequim Seu Paschoal - Petiscos caprichados, chopp gelado e ambiente muito acolhedor.\n5. Petiscaria Imperial - Rodízio de petiscos de boteco, dose dupla de chopp em promoções e música ao vivo."
+  },
+  "happy hour centro historico petropolis": {
+   "citada": true,
+   "posicao": 3,
+   "lugares": [
+    "Casarão da Cervejaria Odin",
+    "Bar da Cervejaria Bohemia",
+    "Casa Pellegrini",
+    "Casa D'Angelo",
+    "The Madson Pub"
+   ],
+   "site_citado": true,
+   "fontes": [
+    "soupetropolis.com",
+    "casaraodaodin.com.br",
+    "casapellegrini.com.br",
+    "guiadasemana.com.br"
+   ],
+   "buscas": [
+    "happy hour centro historico petropolis bares",
+    "melhores bares happy hour centro historico petropolis"
+   ],
+   "com_busca": true,
+   "resposta": "1. Casarão da Cervejaria Odin - Cervejas artesanais excelentes, chopp gelado e ambiente descontraído.\n2. Bar da Cervejaria Bohemia - Espaço histórico clássico para saborear petiscos e chopps variados.\n3. Casa Pellegrini - Boteco tradicional no coração do Centro, famoso pelo chopp trincando e porções fartas.\n4. Casa D'Angelo - Bar centenário e icônico, perfeito para observar o movimento tomando chopp e comendo aperitivos.\n5. The Madson Pub - Pub aconchegante com ótimos drinks, chopps e clima animado no fim de tarde."
+  },
+  "restaurante pet friendly petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Bordeaux Vinhos",
+    "Cervejaria Bohemia",
+    "Casa Brüder",
+    "Luka's Restaurante",
+    "Artesano Gastronomia"
+   ],
+   "site_citado": false,
+   "fontes": [
+    "wordpress.com",
+    "odiariodeumaviajante.com.br",
+    "lukasgastronomiaelazer.com.br",
+    "soupetropolis.com"
+   ],
+   "buscas": [
+    "restaurantes pet friendly petropolis"
+   ],
+   "com_busca": true,
+   "resposta": "1. Bordeaux Vinhos - Excelente gastronomia e carta de vinhos em área externa muito agradável.\n2. Cervejaria Bohemia - Pátio amplo ao ar livre e clima descontraído no Centro Histórico.\n3. Casa Brüder - Grande gramado externo onde os cães podem brincar à vontade.\n4. Luka's Restaurante - Possui espaços cobertos e dedicados para receber animais confortavelmente.\n5. Artesano Gastronomia - Clima acolhedor com varanda espaçosa e atendimento atencioso para pets."
+  },
+  "bar pet friendly petropolis": {
+   "citada": true,
+   "posicao": 3,
+   "lugares": [
+    "Bar da Bohemia",
+    "Casarão Odin",
+    "Casa Pellegrini",
+    "Bordeaux Vinhos e Cia",
+    "Cervejaria BrewPoint"
+   ],
+   "site_citado": false,
+   "fontes": [],
+   "buscas": [],
+   "com_busca": false,
+   "resposta": "1. Bar da Bohemia - Tradicional fábrica e bar com ampla área externa aceitando pets.\n2. Casarão Odin - Gastropub aconchegante no Centro com cervejas artesanais e ambiente pet friendly.\n3. Casa Pellegrini - Bar tradicional com chopp gelado, petiscos e estrutura receptiva para animais.\n4. Bordeaux Vinhos e Cia - Bar de vinhos e petiscos com varanda ao ar livre ideal para pets.\n5. Cervejaria BrewPoint - Taproom artesanal local que permite a presença de animais de estimação."
+  },
+  "frango parmegiana petropolis": {
+   "citada": true,
+   "posicao": 1,
+   "lugares": [
+    "Casa Pellegrini",
+    "Churrascaria Majórica",
+    "Casa D'Angelo",
+    "Armazém 646",
+    "Tonilu Bier"
+   ],
+   "site_citado": true,
+   "fontes": [
+    "casapellegrini.com.br",
+    "youtube.com",
+    "travelforlife.com.br",
+    "wanderlog.com",
+    "soupetropolis.com",
+    "armazem646.com.br",
+    "tonilubier.com.br"
+   ],
+   "buscas": [
+    "\"parmegiana\" \"petropolis\" majorica OR pellegrini OR dangelo OR armazem",
+    "melhor frango parmegiana petropolis rj restaurante",
+    "onde comer parmegiana em petropolis",
+    "\"frango a parmegiana\" petropolis"
+   ],
+   "com_busca": true,
+   "resposta": "1. Casa Pellegrini - famoso pelo frango à parmegiana fartíssimo no almoço do Centro Histórico.\n2. Churrascaria Majórica - restaurante tradicional conhecido por suas porções muito generosas.\n3. Casa D'Angelo - ponto clássico no Centro com ótima parmegiana no menu executivo.\n4. Armazém 646 - casarão no Valparaíso com prato bem servido para compartilhar.\n5. Tonilu Bier - chopperia no Centro com refeição saborosa e bom custo-benefício."
+  },
+  "feijoada petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Armazém 646",
+    "Olivinho Bar e Restaurante",
+    "Bistrô Serra da Estrela (Hotel Solar do Império)",
+    "Luka's",
+    "Princesa Isabel Gourmet"
+   ],
+   "site_citado": false,
+   "fontes": [
+    "armazem646.com.br",
+    "cardapio.menu",
+    "cnnbrasil.com.br",
+    "agoda.com",
+    "pcvb.com.br",
+    "quintoandar.com.br",
+    "princesaisabelgourmet.com.br"
+   ],
+   "buscas": [
+    "feijoada petropolis restaurantes recomendados",
+    "\"feijoada\" \"petropolis\" famoso restaurante",
+    "melhor feijoada em Petropolis RJ",
+    "\"feijoada\" petropolis \"solar do imperio\" OR \"armazem 646\" OR \"lukas\" OR \"bistro\""
+   ],
+   "com_busca": true,
+   "resposta": "1. Armazém 646 - feijoada tradicional servida em casarão histórico com música ao vivo aos fins de semana.\n2. Olivinho Bar e Restaurante - prato farto, sabor caseiro marcante e atendimento acolhedor.\n3. Bistrô Serra da Estrela (Hotel Solar do Império) - feijoada requintada em um charmoso casarão no Centro Histórico.\n4. Luka's - feijoada completa e generosa em ambiente familiar e aconchegante.\n5. Princesa Isabel Gourmet - receita tradicional e saborosa muito próxima ao Museu Imperial."
+  },
+  "almoco executivo petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Casa D'Angelo",
+    "Bordeaux Bistrô",
+    "Restaurante Bohemia",
+    "Capim Limão",
+    "Duetto's Bistro"
+   ],
+   "site_citado": false,
+   "fontes": [
+    "soupetropolis.com"
+   ],
+   "buscas": [
+    "almoco executivo petropolis rj"
+   ],
+   "com_busca": true,
+   "resposta": "1. Casa D'Angelo - clássico no centro com pratos executivos tradicionais e rápidos.\n2. Bordeaux Bistrô - refeições executivas sofisticadas em ambiente charmoso.\n3. Restaurante Bohemia - menu executivo saboroso no complexo da cervejaria histórica.\n4. Capim Limão - opções executivas variadas e bem servidas no Centro Histórico.\n5. Duetto's Bistro - pratos executivos leves nos jardins do Museu Imperial."
+  },
+  "almoco centro petropolis": {
+   "citada": true,
+   "posicao": 5,
+   "lugares": [
+    "Bordeaux Vinho & Gastronomia",
+    "Churrascaria Majórica",
+    "Duetto's Bistrô e Café",
+    "Casa D'Angelo",
+    "Casa Pellegrini"
+   ],
+   "site_citado": true,
+   "fontes": [
+    "soupetropolis.com",
+    "roteirosinesqueciveis.com",
+    "wanderlog.com",
+    "casapellegrini.com.br"
+   ],
+   "buscas": [
+    "melhores restaurantes centro petropolis almoco",
+    "restaurantes almoco centro petropolis rj"
+   ],
+   "com_busca": true,
+   "resposta": "1. Bordeaux Vinho & Gastronomia - Bistrô charmoso nos jardins da Casa Ipiranga com ótimo cardápio variado.\n2. Churrascaria Majórica - Casa tradicionalíssima famosa pelas carnes na brasa e acompanhamentos clássicos.\n3. Duetto's Bistrô e Café - Localizado nos jardins do Museu Imperial, perfeito para um almoço agradável ao ar livre.\n4. Casa D'Angelo - Ponto histórico no coração do Centro, oferecendo refeições fartas e pratos diversificados.\n5. Casa Pellegrini - Restaurante clássico com excelente custo-benefício e pratos executivos bem servidos."
+  },
+  "onde almocar em petropolis": {
+   "citada": false,
+   "posicao": null,
+   "lugares": [
+    "Churrascaria Majórica",
+    "Casa do Alemão",
+    "Restaurante Imperatriz Leopoldina",
+    "Il Perugino",
+    "Bordeaux Vinhos"
+   ],
+   "site_citado": false,
+   "fontes": [],
+   "buscas": [],
+   "com_busca": false,
+   "resposta": "1. Churrascaria Majórica - carnes nobres grelhadas na brasa e tradição no Centro Histórico.\n2. Casa do Alemão - culinária alemã tradicional, famosa por croquetes e sanduíches.\n3. Restaurante Imperatriz Leopoldina - alta gastronomia brasileira em um imponente casarão histórico.\n4. Il Perugino - culinária italiana refinada em ambiente elegante em Itaipava.\n5. Bordeaux Vinhos - pratos variados e excelente carta de vinhos num jardim no Centro Histórico."
+  },
+  "assistir futebol petropolis": {
+   "citada": true,
+   "posicao": 1,
+   "lugares": [
+    "Casa Pellegrini",
+    "Casa D'Angelo",
+    "Bar Casarão da Cervejaria Odin",
+    "Bar da Fábrica da Cervejaria Bohemia",
+    "Boteco Bertone"
+   ],
+   "site_citado": true,
+   "fontes": [
+    "wanderlog.com",
+    "casapellegrini.com.br",
+    "soupetropolis.com",
+    "linktr.ee"
+   ],
+   "buscas": [
+    "onde assistir futebol em petropolis bar",
+    "bar assistir jogo petropolis rj"
+   ],
+   "com_busca": true,
+   "resposta": "1. Casa Pellegrini - Bar tradicional no Centro com diversas TVs e chopp gelado.\n2. Casa D'Angelo - Ponto de encontro clássico no Centro que transmite jogos com boa gastronomia.\n3. Bar Casarão da Cervejaria Odin - Gastropub com cerveja artesanal local e telas para acompanhar partidas.\n4. Bar da Fábrica da Cervejaria Bohemia - Espaço amplo com telões e chopp direto da fonte.\n5. Boteco Bertone - Clima boêmio estilo carioca com petiscos variados e telas para transmissão de futebol."
   }
  }
 }
