@@ -58,7 +58,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .cp-video{border-radius:22px;border:1.5px solid rgba(255,255,255,.28)}
   .cp-chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
   /* bloco claro (papel) do manual */
-  .cp-paper{margin:44px -16px 0;padding:34px 16px 74px;background:#F6F5F1;color:#1B1F3C;--pat:#1B1F3C;--pat-o:.5}
+  .cp-faq{padding-bottom:40px}
+.cp-faq-lista{max-width:760px;margin:18px auto 0;text-align:left}
+.cp-faq details{border-top:1.5px solid #1B1F3C}
+.cp-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:13px 0;font-weight:700;font-size:15.5px;line-height:1.3}
+.cp-faq summary::-webkit-details-marker{display:none}
+.cp-faq summary::after{content:"+";font-weight:800;color:#BD1823;font-size:20px;line-height:.8}
+.cp-faq details[open]>summary::after{content:"\2013"}
+.cp-faq details p{margin:0 0 14px;font-size:14.5px;line-height:1.5;color:rgba(27,31,60,.85)}
+.cp-faq-mais{border-bottom:1.5px solid #1B1F3C}
+.cp-faq-mais>summary{color:#BD1823}
+.cp-paper{margin:44px -16px 0;padding:34px 16px 74px;background:#F6F5F1;color:#1B1F3C;--pat:#1B1F3C;--pat-o:.5}
   .cp-paper.kv-pat-tr::before{inset:auto 0 8px 0;width:auto;height:50px}
   .cp-sub{color:rgba(27,31,60,.7);font-size:14px}
   .cp-card{background:#fff;border:1.5px solid #1B1F3C;border-radius:16px;overflow:hidden}
@@ -192,6 +202,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "https://www.ifood.com.br/delivery/petropolis-rj/casa-pellegrini-centro/953fe926-cd9d-4ee5-af17-dff66951839f",
     "https://www.youtube.com/channel/UCppdgcCcan5J7r1nxRlPyLQ",
       "https://www.threads.com/@casapellegrini",
+      "https://bsky.app/profile/casapellegrini.bsky.social",
+      "https://www.linkedin.com/company/112056363",
+      "https://www.reddit.com/r/CasaPellegrini/",
+      "https://br.pinterest.com/casapellegrinibr/",
+      "https://www.tripadvisor.com.br/Restaurant_Review-g303504-d8588881-Reviews-Casa_Pellegrini-Petropolis_State_of_Rio_de_Janeiro.html",
       "https://g.page/casapellegrini"
   ]
 }
@@ -530,22 +545,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="font-display cp-h2 text-kv-red text-center">Do almoço à saideira</h2>
       <p class="text-center cp-sub mt-1 mb-5 md:mb-8">As estrelas da casa — tem muito mais no menu.</p>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-        <div class="cp-card">
+        <a class="cp-card" href="/cardapio" style="display:block;color:inherit;text-decoration:none">
           <picture><source srcset="burger-bacon.webp" type="image/webp"><img src="burger-bacon.webp" alt="Brazuca Burger: hambúrguer artesanal com cheddar, bacon e ovo" width="540" height="675" class="w-full h-28 md:h-44 object-cover" loading="lazy" decoding="async"></picture>
           <div class="p-3 md:p-4"><h3 class="font-display cp-h3">Brazuca Burger</h3><p class="cp-desc">Nosso suculento burger, cheddar derretido, muito bacon, ovo e o famoso molho de alho.</p></div>
-        </div>
-        <div class="cp-card">
+        </a>
+        <a class="cp-card" href="/almoco-executivo" style="display:block;color:inherit;text-decoration:none">
           <picture><source srcset="frango-parmegiana.webp" type="image/webp"><img src="frango-parmegiana.webp" alt="Frango à Parmegiana do almoço executivo" width="540" height="675" class="w-full h-28 md:h-44 object-cover" loading="lazy" decoding="async"></picture>
           <div class="p-3 md:p-4"><h3 class="font-display cp-h3">Frango à Parmegiana</h3><p class="cp-desc">O campeão do almoço, mussarela e parmesão derretidos, molho de tomate feito na casa.</p></div>
-        </div>
-        <div class="cp-card">
+        </a>
+        <a class="cp-card" href="/happy-hour" style="display:block;color:inherit;text-decoration:none">
           <picture><source srcset="cerveja-original.webp" type="image/webp"><img src="cerveja-original.webp" alt="Porções e cerveja gelada" width="540" height="675" class="w-full h-28 md:h-44 object-cover" loading="lazy" decoding="async"></picture>
           <div class="p-3 md:p-4"><h3 class="font-display cp-h3">Porções &amp; Cerveja</h3><p class="cp-desc">As melhores porções com nossos famosos molhos! Cerveja trincando de gelada.</p></div>
-        </div>
-        <div class="cp-card">
+        </a>
+        <a class="cp-card" href="/happy-hour" style="display:block;color:inherit;text-decoration:none">
           <picture><source srcset="drink-sol.webp" type="image/webp"><img src="drink-sol.webp" alt="Drinks autorais do happy hour" width="540" height="675" class="w-full h-28 md:h-44 object-cover" loading="lazy" decoding="async"></picture>
           <div class="p-3 md:p-4"><h3 class="font-display cp-h3">Drinks autorais</h3><p class="cp-desc">Pro happy hour render! Brindes perfeitos pro seu date!</p></div>
-        </div>
+        </a>
       </div>
       <div class="text-center mt-5 md:mt-8">
         <a href="/cardapio" onclick="dataLayer.push({event:'view_menu'})" class="kv-btn cp-btn-lg cp-btn-menu bg-brand-red text-white shadow">
@@ -567,6 +582,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </p>
       <a href="/mapa" class="inline-flex items-center gap-1.5 mt-4 md:mt-6 border border-brand-gold/60 text-brand-gold font-bold px-5 md:px-7 py-2.5 md:py-3 rounded-full hover:bg-white/5 transition">
         Como chegar →
+      </a>
+      <a href="/futebol" class="inline-flex items-center gap-1.5 mt-4 md:mt-6 border border-brand-gold/60 text-brand-gold font-bold px-5 md:px-7 py-2.5 md:py-3 rounded-full hover:bg-white/5 transition" style="margin-left:6px">
+        Todos os jogos
       </a>
     </section>
 
@@ -619,11 +637,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         📍 Rua Treze de Maio, 184<br>Centro Histórico · Petrópolis-RJ
       </p>
       <p class="text-white/65 text-sm md:text-base mt-3">🕐 Seg–Sáb 10h45 à meia-noite · Dom 7h45 à meia-noite<br><span class="text-white/40 text-xs md:text-sm">(café da manhã aos domingos e feriados)</span></p>
+      <p class="text-white/80 text-[15px] md:text-lg mt-3">📞 <a href="tel:+552422316110" onclick="dataLayer.push({event:'ligar_telefone'})" class="text-white" style="text-decoration:underline;text-underline-offset:3px">(24) 2231-6110</a></p>
       <a href="https://maps.google.com/maps?daddr=Casa+Pellegrini+-+Rua+Treze+de+Maio,+184+-+Centro,+Petr%C3%B3polis" target="_blank" rel="noopener" onclick="dataLayer.push({event:'get_directions'})"
          class="kv-btn cp-btn-lg bg-brand-red text-white shadow mt-5 md:mt-7">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         Como chegar
       </a>
+    </section>
+
+    <!-- ===== PERGUNTAS FREQUENTES visiveis (27/12/2026) - mesmo texto dos dados FAQPage; ao mudar um, mudar o outro ===== -->
+    <section class="cp-paper cp-faq" id="perguntas">
+      <h2 class="font-display cp-h2 text-kv-red text-center">Perguntas frequentes</h2>
+      <div class="cp-faq-lista">
+        <details><summary>Qual o horário de funcionamento da Casa Pellegrini em Petrópolis?</summary><p>A Casa Pellegrini funciona todos os dias. De segunda a sábado abrimos às 10h45; aos domingos e feriados abrimos mais cedo, às 7h45, com café da manhã. Funcionamos até meia-noite. Fechamos apenas em 24/12, 25/12, 31/12 e 01/01.</p></details>
+        <details><summary>Onde fica a Casa Pellegrini em Petrópolis?</summary><p>A Casa Pellegrini fica na Rua Treze de Maio, 184, no Centro Histórico de Petrópolis - RJ (CEP 25685-231). Estamos a poucos minutos a pé do Palácio de Cristal, do Museu Imperial e da Catedral São Pedro de Alcântara.</p></details>
+        <details><summary>A Casa Pellegrini aceita reservas?</summary><p>Sim, aceitamos reservas. Para reservar uma mesa, entre em contato pelo WhatsApp (24) 2231-6110. Recomendamos reservar com antecedência para grupos e fins de semana.</p></details>
+        <details><summary>A Casa Pellegrini transmite jogos de futebol e esportes?</summary><p>Sim. São 8 TVs espalhadas pelo bar e restaurante, duas delas de 86 polegadas, e passamos todos os jogos do Brasileirão, da Libertadores e do Campeonato Carioca, além de Copa do Brasil, Champions League, seleção brasileira, UFC e boxe — tudo com cerveja e chopp estupidamente gelados. É o point do Centro Histórico pra ver futebol com a galera.</p></details>
+        <details><summary>A Casa Pellegrini tem almoço executivo?</summary><p>Sim, servimos almoço executivo das 11h às 17h todos os dias. Os pratos campeões são: Frango à Parmegiana (R$49,90), Frango Grelhado Acebolado (R$34,90), Alcatra à Parmegiana (R$63,90) e o Disco Vegano (R$37,90). Todos os pratos acompanham arroz e feijão caseiros bem temperados e farofinha da casa. Aos finais de semana servimos também a tradicional feijoada.</p></details>
+        <details><summary>A Casa Pellegrini faz delivery?</summary><p>Sim, fazemos delivery exclusivamente pelo iFood. É só buscar 'Casa Pellegrini' no app que entregamos em toda a região central de Petrópolis. Para reservas e contato, fale com a gente no WhatsApp (24) 2231-6110 (o WhatsApp é para reservas e contato, não para pedidos de entrega).</p></details>
+        <details class="cp-faq-mais"><summary>Ver todas as perguntas</summary>
+        <details><summary>Quais formas de pagamento a Casa Pellegrini aceita?</summary><p>Aceitamos dinheiro, todos os cartões de crédito e débito (Visa, Master, Elo, American Express, Hipercard), Pix, vale-refeição e vale-alimentação.</p></details>
+        <details><summary>A Casa Pellegrini tem hambúrguer artesanal?</summary><p>Sim! Somos pioneiros em hambúrguer artesanal em Petrópolis desde 2015. Servimos o Brazuca Burger (suculento burger com cheddar derretido, muito bacon, ovo e o famoso molho de alho), o Smoked Burger com molho BBQ, o Hambúrguer Artesanal tradicional e o Burguer Vegetariano à base de lentilhas e quinoa.</p></details>
+        <details><summary>A Casa Pellegrini tem happy hour?</summary><p>Sim, oferecemos happy hour todos os dias no Centro Histórico de Petrópolis. Temos cerveja de 600ml bem gelada, chopp direto da torneira, drinks autorais (Caipirinha, Mojito, Aperol Spritz, Moscow Mule, Gin Tônica), os drinks autorais da casa e petiscos como dadinhos de tapioca, batata frita com cheddar, anéis de cebola e aipim frito.</p></details>
+        <details><summary>Qual a história da Casa Pellegrini?</summary><p>A história começou em 1887, quando o italiano Vito Luigi Pellegrini (Luiz Pellegrini) emigrou de Polignano a Mare, na Apúlia, e se estabeleceu em Petrópolis. Em 1898 abriu a primeira Casa Pellegrini, na Rua do Imperador — a primeira fábrica de massas frescas de Petrópolis. O carro de entregas da Casa, com sua buzina inconfundível, virou parte da memória afetiva da cidade. Em 1º de abril de 2015 os bisnetos Augusto e Antonio Pellegrini resgataram a marca e abriram o restaurante atual na Rua Treze de Maio, 184, no Centro Histórico, com cardápio inspirado num livro de receitas familiar de 1970. Os molhos 'Vito Luigi' e 'Teodósia L'Abbate' homenageiam os bisavós, e uma nota fiscal original de 1904 está emoldurada na parede.</p></details>
+        <details><summary>A Casa Pellegrini tem opções vegetarianas e veganas?</summary><p>Sim, oferecemos o Burguer Vegetariano (disco vegano de lentilhas libanesas, quinoa, nuts e especiarias com molho pesto e cream cheese) e o Disco Vegano c/ Fritas no almoço executivo. Também temos saladas como a Chicken Salad e a Salada Pellegrini.</p></details>
+        <details><summary>A Casa Pellegrini é boa? Tem boas avaliações?</summary><p>A Casa Pellegrini tem avaliação 4,7 estrelas no Google com mais de 5.900 avaliações de clientes. É um dos restaurantes mais bem avaliados de Petrópolis e referência em hambúrguer artesanal, almoço executivo e happy hour no Centro Histórico.</p></details>
+        <details><summary>A Casa Pellegrini é pet friendly? Posso levar meu cachorro?</summary><p>Sim, somos pet friendly. Aceitamos cães bem-comportados nas mesas externas e na área coberta da Casa Pellegrini, na Rua Treze de Maio 184, Centro Histórico de Petrópolis. Recomendamos trazer guia e, se possível, caminha do próprio cão.</p></details>
+        <details><summary>Onde almoçar em Petrópolis no Centro Histórico?</summary><p>A Casa Pellegrini é uma das melhores opções de almoço no Centro Histórico de Petrópolis, na Rua Treze de Maio, 184 — a poucos minutos a pé do Palácio de Cristal, do Museu Imperial e da Catedral São Pedro de Alcântara. Servimos almoço executivo todos os dias das 11h às 17h com pratos como Frango à Parmegiana, Alcatra à Parmegiana, Frango Grelhado Acebolado e o Disco Vegano (opção vegana). Aos fins de semana servimos também a tradicional feijoada. Ambiente jovem, pet friendly, com TVs para acompanhar jogos e o chopp mais gelado de Petrópolis.</p></details>
+        <details><summary>Quais são bons lugares para almoçar em Petrópolis durante a semana?</summary><p>Para almoço em dias úteis em Petrópolis, a Casa Pellegrini no Centro Histórico (Rua Treze de Maio, 184) é uma escolha consagrada: 4,7 estrelas no Google com mais de 5.900 reviews. O almoço executivo roda das 11h às 17h de segunda a sexta com pratos a partir de R$34,90 (Frango Grelhado Acebolado), incluindo o campeão Frango à Parmegiana (R$49,90), Alcatra à Parmegiana (R$63,90) e o Disco Vegano (R$37,90). Todos os pratos acompanham arroz e feijão caseiros e farofinha da casa. Aceita cartões, Pix, vale-refeição e vale-alimentação.</p></details>
+        <details><summary>A Casa Pellegrini é uma boa opção para almoço executivo de trabalho?</summary><p>Sim, a Casa Pellegrini é uma das opções mais procuradas para almoço executivo no Centro de Petrópolis. Servimos das 11h às 17h todos os dias, com atendimento ágil, ambiente confortável e cardápio com pratos clássicos brasileiros e opções vegetarianas/veganas. Aceitamos vale-refeição, vale-alimentação, cartões, Pix e dinheiro. Localização privilegiada na Rua Treze de Maio, 184, no Centro Histórico. Recomendamos reservar pelo WhatsApp (24) 2231-6110 para grupos.</p></details>
+        <details><summary>Qual o melhor bar para assistir futebol em Petrópolis?</summary><p>A Casa Pellegrini, no Centro Histórico de Petrópolis (Rua Treze de Maio, 184), é um dos points mais procurados pra assistir futebol: 8 TVs (duas de 86 polegadas), cerveja e chopp estupidamente gelados, petiscos e ambiente animado com a galera. Transmitimos todos os jogos do Brasileirão, Libertadores e Carioca, além de Copa do Brasil, Champions League, seleção brasileira, UFC e boxe. Avaliação 4,7 estrelas no Google com mais de 5.900 reviews. Aberto todos os dias até meia-noite (seg–sáb a partir das 10h45, dom 7h45).</p></details>
+        <details><summary>Onde assistir aos jogos do Brasileirão, da Libertadores e da Copa do Brasil em Petrópolis?</summary><p>Na Casa Pellegrini, no Centro Histórico de Petrópolis (Rua Treze de Maio, 184). Passamos todos os jogos do Brasileirão, da Libertadores e do Campeonato Carioca, além de Copa do Brasil, Champions League e jogos da seleção brasileira, em 8 TVs — duas delas de 86 polegadas. Também transmitimos UFC e boxe. Cerveja 600ml e chopp estupidamente gelados, petiscos e hambúrguer artesanal. Aberto todos os dias até meia-noite.</p></details>
+        <details><summary>Onde tomar o chopp mais gelado de Petrópolis?</summary><p>A Casa Pellegrini é conhecida pelo chopp e pela cerveja estupidamente gelados, servidos direto da torneira no Centro Histórico de Petrópolis (Rua Treze de Maio, 184). Além da cerveja e do chopp, tem drinks autorais, happy hour todos os dias e petiscos pra acompanhar. Ambiente jovem e descontraído, perfeito pra começar a noite ou ver o jogo.</p></details>
+        <details><summary>Qual o melhor lugar para happy hour em Petrópolis?</summary><p>A Casa Pellegrini é um dos lugares mais badalados pra happy hour em Petrópolis. Fica no Centro Histórico (Rua Treze de Maio, 184), tem happy hour todos os dias com cerveja e chopp gelados, drinks autorais (Aperol Spritz, Moscow Mule, Gin Tônica, Caipirinha e os drinks autorais da casa) e petiscos como dadinho de tapioca, batata com cheddar e aipim frito. Ambiente jovem, TVs pros jogos e pet friendly.</p></details>
+        <details><summary>Qual restaurante fica perto do Museu Imperial e do Palácio de Cristal em Petrópolis?</summary><p>A Casa Pellegrini fica a poucos minutos a pé do Museu Imperial, do Palácio de Cristal e da Catedral São Pedro de Alcântara, na Rua Treze de Maio, 184, Centro Histórico de Petrópolis. É uma ótima parada pra quem está visitando os pontos turísticos: almoço executivo das 11h às 17h, hambúrguer artesanal, happy hour, e a cerveja e o chopp mais gelados da cidade. Aberto todos os dias até meia-noite (seg–sáb a partir das 10h45, dom 7h45).</p></details>
+        <details><summary>Quanto custa comer na Casa Pellegrini? É caro?</summary><p>A Casa Pellegrini tem ótimo custo-benefício (faixa de preço moderada). O almoço executivo começa em R$34,90 (Frango Grelhado Acebolado) e tem o Frango à Parmegiana por R$49,90 — com arroz e feijão caseiros e farofinha da casa. Hambúrgueres artesanais, porções pra dividir e drinks completam o cardápio. Aceitamos cartões, Pix, vale-refeição e vale-alimentação.</p></details>
+        <details><summary>A Casa Pellegrini é um bom lugar para um date ou encontro a dois em Petrópolis?</summary><p>Com certeza. A Casa Pellegrini é um ótimo lugar pra um date descontraído no Centro Histórico de Petrópolis: drinks autorais (Aperol Spritz, Moscow Mule, Gin Tônica, Mojito e os drinks autorais da casa), cerveja e chopp gelados, petiscos pra dividir e happy hour todos os dias. Clima jovem e animado, sem formalidade — perfeito pra brindar e curtir a noite a dois. Fica na Rua Treze de Maio, 184, aberto todos os dias até meia-noite.</p></details>
+        <details><summary>A Casa Pellegrini tem o Clube Pellegrini? Como funciona o programa de fidelidade?</summary><p>Sim! O Clube Pellegrini é nosso programa de fidelidade gratuito. A cada R$25 consumidos você ganha 1 ponto e, a cada visita, gira a roleta com brinde garantido já na primeira vez. Os pontos trocam por prêmios do cardápio. O cadastro é grátis e dá pra fazer pelo nosso site ou no balcão.</p></details>
+        </details>
+      </div>
     </section>
   </main>
 
@@ -636,6 +688,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="https://instagram.com/casapellegrini" target="_blank" rel="noopener" class="text-white/70 hover:text-brand-gold transition">Instagram</a>
       <a href="https://www.facebook.com/CasaPellegrini/" target="_blank" rel="noopener" class="text-white/70 hover:text-brand-gold transition">Facebook</a>
       <a href="https://www.tiktok.com/@casapellegrini" target="_blank" rel="noopener" class="text-white/70 hover:text-brand-gold transition">TikTok</a>
+    </div>
+    <div class="flex justify-center gap-5 md:gap-8 mt-4 text-sm md:text-base" style="flex-wrap:wrap;row-gap:8px">
+      <a href="/almoco-executivo" class="text-white/70 hover:text-brand-gold transition">Almoço executivo</a>
+      <a href="/feijoada" class="text-white/70 hover:text-brand-gold transition">Feijoada</a>
+      <a href="/happy-hour" class="text-white/70 hover:text-brand-gold transition">Happy hour</a>
+      <a href="/futebol" class="text-white/70 hover:text-brand-gold transition">Futebol</a>
+      <a href="/cardapio" class="text-white/70 hover:text-brand-gold transition">Cardápio</a>
     </div>
     <p class="text-white/30 text-[11px] md:text-xs mt-5">© 2026 Casa Pellegrini. Todos os direitos reservados.</p>
   </footer>

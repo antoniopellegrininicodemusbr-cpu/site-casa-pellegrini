@@ -1,0 +1,140 @@
+/* Paginas por assunto (almoco executivo, feijoada, happy hour, futebol) - 27/12/2026.
+   Folha propria, nao depende do home.css. Cores do manual KV + uma cor de "campo" por pagina. */
+@font-face{font-family:'Pellegrini Display';src:url('/fonts/bebas-neue.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+:root{--papel:#F6F5F1;--azul:#1B1F3C;--vermelho:#BD1823;--laranja:#FF9E21;--preto:#181818;--campo:#1B1F3C;--tinta:#fff;--aceso:#1B1F3C;--aceso-tinta:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--azul);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;padding-bottom:76px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+.d{font-family:'Pellegrini Display','Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:.95;letter-spacing:.012em;text-transform:uppercase}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* barra de cima */
+.topo{background:var(--azul);color:#fff}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.topo .logo img{height:38px;width:auto;background:#fff;border-radius:8px;padding:4px 10px}
+.topo nav{display:flex;align-items:center;gap:18px;font-weight:700;font-size:15px}
+.topo nav a{text-decoration:none}
+.topo nav a.txt:hover{color:var(--laranja)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Pellegrini Display','Bebas Neue',Impact,sans-serif;font-size:21px;letter-spacing:.05em;text-transform:uppercase;line-height:1;text-decoration:none;border-radius:12px;padding:13px 22px;border:2px solid transparent;white-space:nowrap}
+.bt-v{background:var(--vermelho);color:#fff}
+.bt-l{background:#fff;color:var(--azul);border-color:var(--azul)}
+.bt-w{background:#128C4A;color:#fff}
+.bt:hover{filter:brightness(1.07)}
+.topo .bt{font-size:17px;padding:10px 14px;border-radius:10px}
+
+/* campo (abertura) */
+.campo{background:var(--campo);color:var(--tinta);position:relative;overflow:hidden}
+.campo .wrap{position:relative;padding-top:34px;padding-bottom:40px;display:grid;gap:26px}
+.migalha{font-size:14px;opacity:.85;margin:0 0 14px}
+.migalha a{text-decoration:underline;text-underline-offset:3px}
+h1{margin:0;font-size:clamp(58px,15.5vw,132px)}
+.resposta{font-size:20px;line-height:1.4;max-width:30em;margin:16px 0 0;font-weight:500}
+.dias{display:flex;gap:5px;list-style:none;padding:0;margin:24px 0 0;flex-wrap:wrap}
+.dias li{font-family:'Pellegrini Display','Bebas Neue',Impact,sans-serif;font-size:20px;letter-spacing:.04em;line-height:1;padding:9px 0 7px;width:42px;text-align:center;border:2px solid currentColor;border-radius:8px;opacity:.38}
+.dias li.on{opacity:1;background:var(--aceso);color:var(--aceso-tinta);border-color:var(--aceso)}
+.quando{margin:10px 0 0;font-weight:700;font-size:16px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.foto img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border:4px solid #fff;border-radius:6px;box-shadow:0 18px 34px -20px rgba(0,0,0,.6)}
+
+/* cores por pagina */
+.t-almoco{--campo:#FF9E21;--tinta:#1B1F3C;--aceso:#1B1F3C;--aceso-tinta:#FF9E21}
+.t-feijoada{--campo:#BD1823;--tinta:#fff;--aceso:#FF9E21;--aceso-tinta:#1B1F3C}
+.t-happy{--campo:#EBA51D;--tinta:#1B1F3C;--aceso:#1B1F3C;--aceso-tinta:#EBA51D}
+/* espuma no topo do copo */
+.t-happy .campo{padding-top:34px}
+.t-happy .campo::before{content:"";position:absolute;left:0;right:0;top:0;height:56px;background:
+  radial-gradient(circle at 22px 30px,#fff 26px,transparent 27px) 0 0/44px 56px repeat-x,
+  linear-gradient(#fff,#fff) 0 0/100% 30px no-repeat}
+.t-futebol{--tinta:#fff;--aceso:#fff;--aceso-tinta:#17642e}
+.t-futebol .campo{background:
+  linear-gradient(180deg,rgba(8,36,18,.34),rgba(8,36,18,.12)),
+  radial-gradient(circle at 100% 100%,transparent 0 158px,rgba(255,255,255,.4) 158px 162px,transparent 162px),
+  linear-gradient(0deg,rgba(255,255,255,.4) 0 4px,transparent 4px),
+  repeating-linear-gradient(90deg,#258a40 0 64px,#1e7436 64px 128px)}
+
+/* miolo */
+.miolo{padding:46px 0 10px}
+.miolo .wrap{display:grid;gap:38px}
+h2{margin:0 0 12px;font-size:40px;color:var(--vermelho)}
+.texto p{margin:0 0 14px;max-width:34em}
+.texto a{color:var(--vermelho);font-weight:700;text-underline-offset:3px}
+
+/* comanda: a lista de precos como papel de pedido */
+.comanda{background:#fff;color:var(--azul);padding:30px 22px 26px;position:relative;max-width:520px;width:100%;box-shadow:0 22px 36px -26px rgba(27,31,60,.6);border-left:1px solid rgba(27,31,60,.12);border-right:1px solid rgba(27,31,60,.12)}
+.comanda::before,.comanda::after{content:"";position:absolute;left:0;right:0;height:10px;background:linear-gradient(135deg,var(--papel) 5px,transparent 0) 0 0/14px 10px repeat-x,linear-gradient(-135deg,var(--papel) 5px,transparent 0) 0 0/14px 10px repeat-x}
+.comanda::before{top:0}
+.comanda::after{bottom:0;transform:scaleY(-1)}
+.comanda .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--azul);padding-bottom:8px;margin-bottom:6px}
+.comanda .cab b{font-family:'Pellegrini Display','Bebas Neue',Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.comanda .cab span{font-size:14px;font-weight:700;white-space:nowrap}
+.comanda h3{font-size:14px;margin:18px 0 4px;font-weight:800;color:var(--vermelho)}
+.comanda ul{list-style:none;margin:0;padding:0}
+.comanda li{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-size:16px;line-height:1.25}
+.comanda li i{flex:1;border-bottom:2px dotted rgba(27,31,60,.35);transform:translateY(-4px);min-width:16px}
+.comanda li span{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.comanda li.sem i{display:none}
+.comanda .pe{font-size:13.5px;margin:14px 0 0;color:rgba(27,31,60,.75)}
+.placar li{font-family:'Pellegrini Display','Bebas Neue',Impact,sans-serif;font-size:27px;letter-spacing:.02em;text-transform:uppercase;line-height:1;padding:9px 0;border-bottom:1px solid rgba(27,31,60,.14)}
+.placar li:last-child{border-bottom:0}
+.placar li em{font-style:normal;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#17642e;margin-left:auto;white-space:nowrap}
+
+/* onde e quando */
+.onde{margin:44px 0 0}
+.onde .cx{border:2px solid var(--azul);border-radius:14px;padding:22px;display:grid;gap:18px;background:#fff}
+.onde dl{margin:0;display:grid;gap:12px}
+.onde dt{font-size:13px;font-weight:800;color:var(--vermelho)}
+.onde dd{margin:0;font-size:17px;line-height:1.4}
+.onde dd a{font-weight:700;text-underline-offset:3px}
+
+/* perguntas */
+.faq{padding:46px 0 0}
+.faq details{border-top:2px solid var(--azul);max-width:760px}
+.faq details:last-of-type{border-bottom:2px solid var(--azul)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:15px 0;font-weight:700;font-size:18px;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Pellegrini Display','Bebas Neue',Impact,sans-serif;font-size:28px;line-height:.7;color:var(--vermelho)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;max-width:38em}
+
+/* tambem no pellegrini */
+.mais{padding:50px 0 54px}
+.mais ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mais a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;border-radius:12px;padding:16px 18px 13px;background:var(--c);color:var(--t)}
+.mais a b{white-space:nowrap;font-family:'Pellegrini Display','Bebas Neue',Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.mais a span{font-size:14px;font-weight:700;text-align:right}
+.mais a:hover{filter:brightness(1.06)}
+
+/* rodape + barra fixa do celular */
+.rodape{background:var(--preto);color:#fff;text-align:center;padding:34px 20px 30px}
+.rodape img{height:48px;width:auto;background:#fff;border-radius:8px;padding:6px 12px;margin:0 auto}
+.rodape p{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.6)}
+.rodape nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:16px;font-size:15px}
+.rodape nav a{color:rgba(255,255,255,.82);text-underline-offset:3px}
+.rodape nav a:hover{color:var(--laranja)}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:rgba(246,245,241,.96);border-top:2px solid var(--azul)}
+.barra .bt{font-size:19px;padding:13px 8px}
+
+@media(min-width:860px){
+  body{font-size:18px;padding-bottom:0}
+  .barra{display:none}
+  .wrap{padding:0 32px}
+  .topo .logo img{height:46px}
+  .campo .wrap{grid-template-columns:1.2fr .8fr;align-items:center;gap:48px;padding-top:56px;padding-bottom:64px}
+  .campo .wrap.sem-foto{grid-template-columns:1fr}
+  .t-happy .campo{padding-top:44px}
+  .resposta{font-size:23px}
+  .foto img{aspect-ratio:4/5;transform:rotate(2deg)}
+  .miolo{padding:72px 0 20px}
+  .miolo .wrap{grid-template-columns:minmax(0,520px) 1fr;gap:64px;align-items:start}
+  .comanda{transform:rotate(-1.2deg);padding:38px 34px 34px}
+  h2{font-size:52px}
+  .onde .cx{grid-template-columns:1fr auto;align-items:center;padding:30px 34px}
+  .onde dl{grid-template-columns:repeat(3,auto);gap:34px;justify-content:start}
+  .mais ul{grid-template-columns:repeat(3,1fr)}
+  .mais a{flex-direction:column;align-items:flex-start;padding:22px 22px 18px;min-height:128px}
+  .mais a span{text-align:left}
+  .faq{padding-top:70px}
+}

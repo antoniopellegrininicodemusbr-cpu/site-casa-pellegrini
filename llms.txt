@@ -16,6 +16,10 @@
 ## Páginas
 - [Início](https://casapellegrini.com.br/): apresentação, destaques, horário e como chegar
 - [Cardápio](https://casapellegrini.com.br/cardapio): cardápio completo com preços (sanduíches, almoço, porções, saladas, sobremesas, cervejas, chopp e drinks)
+- [Almoço executivo](https://casapellegrini.com.br/almoco-executivo): todos os dias das 11h às 17h, pratos e preços
+- [Feijoada](https://casapellegrini.com.br/feijoada): sextas, sábados e domingos, R$ 56,90 (1 pessoa)
+- [Happy hour](https://casapellegrini.com.br/happy-hour): todos os dias, cervejas 600ml e chopp com preços
+- [Futebol](https://casapellegrini.com.br/futebol): 8 TVs e os campeonatos transmitidos
 - [Clube Pellegrini](https://casapellegrini.com.br/clube-pellegrini): programa de fidelidade gratuito — 1 ponto a cada R$ 25 e roleta de prêmios nas compras a partir de R$ 25
 - [História](https://casapellegrini.com.br/historia): a história da família Pellegrini em Petrópolis, de 1898 ao restaurante aberto em 2015
 
