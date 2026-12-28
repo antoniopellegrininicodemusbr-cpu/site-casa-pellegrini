@@ -1329,6 +1329,7 @@ window.CATALOGO = {
 },
 {
 "id": "p428",
+"foto": "beb-amstel-600.webp",
 "cat": "chopp",
 "nome": "Amstel 600ml",
 "desc": "",
@@ -1366,6 +1367,7 @@ window.CATALOGO = {
 },
 {
 "id": "p777",
+"foto": "beb-spaten-600.webp",
 "cat": "chopp",
 "nome": "Spaten 600ml",
 "desc": "",
@@ -1384,6 +1386,7 @@ window.CATALOGO = {
 },
 {
 "id": "p75",
+"foto": "beb-heineken-600.webp",
 "cat": "chopp",
 "nome": "Heineken 600ml",
 "desc": "",
@@ -1402,6 +1405,7 @@ window.CATALOGO = {
 },
 {
 "id": "p1372",
+"foto": "beb-stella-pure-gold-600.webp",
 "cat": "chopp",
 "nome": "Stella Pure Gold 600ml",
 "desc": "Sem glúten.",
@@ -1420,6 +1424,7 @@ window.CATALOGO = {
 },
 {
 "id": "p65",
+"foto": "beb-heineken-long-neck.webp",
 "cat": "chopp",
 "nome": "Heineken long neck",
 "desc": "",
@@ -1433,6 +1438,7 @@ window.CATALOGO = {
 },
 {
 "id": "p786",
+"foto": "beb-heineken-zero-long-neck.webp",
 "cat": "chopp",
 "nome": "Heineken Zero long neck",
 "desc": "Sem álcool.",
@@ -1446,6 +1452,7 @@ window.CATALOGO = {
 },
 {
 "id": "p1373",
+"foto": "beb-sol-zero-long-neck.webp",
 "cat": "chopp",
 "nome": "Sol Zero long neck",
 "desc": "Sem álcool.",
@@ -1459,6 +1466,7 @@ window.CATALOGO = {
 },
 {
 "id": "p67",
+"foto": "beb-stella-pure-gold-long-neck.webp",
 "cat": "chopp",
 "nome": "Stella Pure Gold long neck",
 "desc": "Sem glúten.",
@@ -1472,6 +1480,7 @@ window.CATALOGO = {
 },
 {
 "id": "p1374",
+"foto": "beb-amstel-ultra-long-neck.webp",
 "cat": "chopp",
 "nome": "Amstel Ultra long neck",
 "desc": "Sem glúten.",
@@ -1485,6 +1494,7 @@ window.CATALOGO = {
 },
 {
 "id": "p1375",
+"foto": "beb-michelob-ultra-long-neck.webp",
 "cat": "chopp",
 "nome": "Michelob Ultra long neck",
 "desc": "Sem glúten.",
@@ -1886,6 +1896,7 @@ window.CATALOGO = {
 },
 {
 "id": "v172",
+"foto": "beb-concha-y-toro-reservado.webp",
 "cat": "vinhos",
 "nome": "Concha y Toro Reservado",
 "desc": "Garrafa.",
@@ -1920,6 +1931,7 @@ window.CATALOGO = {
 },
 {
 "id": "v1308",
+"foto": "beb-salton-brut.webp",
 "cat": "vinhos",
 "nome": "Espumante Salton",
 "desc": "Garrafa.",
@@ -1949,6 +1961,7 @@ window.CATALOGO = {
 },
 {
 "id": "p132",
+"foto": "beb-agua-pouso-alto-sem-gas.webp",
 "cat": "semalcool",
 "nome": "Água sem gás",
 "desc": "",
@@ -1963,6 +1976,7 @@ window.CATALOGO = {
 },
 {
 "id": "p46",
+"foto": "beb-agua-pouso-alto-com-gas.webp",
 "cat": "semalcool",
 "nome": "Água com gás",
 "desc": "",
@@ -1979,6 +1993,7 @@ window.CATALOGO = {
 },
 {
 "id": "p47",
+"foto": "beb-coca-cola-ks.webp",
 "cat": "semalcool",
 "nome": "Coca-Cola KS",
 "desc": "Garrafa de vidro 290ml.",
@@ -1994,6 +2009,7 @@ window.CATALOGO = {
 },
 {
 "id": "p125",
+"foto": "beb-coca-cola-zero-ks.webp",
 "cat": "semalcool",
 "nome": "Coca-Cola Zero KS",
 "desc": "Garrafa de vidro 290ml.",
@@ -2009,6 +2025,7 @@ window.CATALOGO = {
 },
 {
 "id": "p126",
+"foto": "beb-guarana-antarctica-ks.webp",
 "cat": "semalcool",
 "nome": "Guaraná Antarctica KS",
 "desc": "Garrafa de vidro 290ml.",
@@ -2024,6 +2041,7 @@ window.CATALOGO = {
 },
 {
 "id": "p127",
+"foto": "beb-guarana-zero-lata.webp",
 "cat": "semalcool",
 "nome": "Guaraná Zero lata",
 "desc": "",
@@ -2039,6 +2057,7 @@ window.CATALOGO = {
 },
 {
 "id": "p134",
+"foto": "beb-h2oh-limoneto-lata.webp",
 "cat": "semalcool",
 "nome": "H2O Limoneto",
 "desc": "",
@@ -2054,6 +2073,7 @@ window.CATALOGO = {
 },
 {
 "id": "p129",
+"foto": "beb-tonica-antarctica-lata.webp",
 "cat": "semalcool",
 "nome": "Tônica Antarctica",
 "desc": "",
@@ -2069,6 +2089,7 @@ window.CATALOGO = {
 },
 {
 "id": "p49",
+"foto": "beb-mate-leao-natural.webp",
 "cat": "semalcool",
 "nome": "Mate Leão natural",
 "desc": "450ml.",
@@ -2084,6 +2105,7 @@ window.CATALOGO = {
 },
 {
 "id": "p51",
+"foto": "beb-tnt-energetico.webp",
 "cat": "semalcool",
 "nome": "Energético TNT",
 "desc": "",
