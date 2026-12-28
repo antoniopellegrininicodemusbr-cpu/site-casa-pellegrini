@@ -55,7 +55,7 @@ PAGINAS = {
     desc="Feijoada completa no Centro Histórico de Petrópolis às sextas, sábados e domingos: carne seca, lombo, paio, linguiça, torresmo, couve e laranja. R$ 56,90.",
     resposta="Completa, no Centro Histórico de Petrópolis, às sextas, sábados e domingos. Carne seca, lombo, paio, linguiça e torresmo, com couve e laranja. R$ 56,90, serve uma pessoa.",
     dias=[0,0,0,0,1,1,1], quando="Sextas, sábados e domingos",
-    foto=None, og="casa-pellegrini-bar.jpg",
+    foto=("feijoada.webp", "Feijoada da Casa Pellegrini servida com couve, torresmo e laranja", 720, 900), og="casa-pellegrini-bar.jpg",
     comanda=('<div class="cab"><b>Feijoada</b><span>sex · sáb · dom</span></div><ul>'
       + linha("Feijoada completa (1 pessoa)", "56,90") + '</ul><h3>O que vem</h3><ul>'
       + "".join(f'<li class="sem">{x}</li>' for x in ["Carne seca", "Lombo", "Paio", "Linguiça", "Torresmo", "Couve", "Laranja"])
@@ -298,7 +298,7 @@ def gera(slug, p):
                 + '</ul>\n        <p class="quando">' + e(p["quando"]) + '</p>')
     foto = ""
     if p["foto"]:
-        foto = f'      <div class="foto"><img src="/{p["foto"][0]}" alt="{e(p["foto"][1])}" width="540" height="675" decoding="async"></div>'
+        foto = f'      <div class="foto"><img src="/{p["foto"][0]}" alt="{e(p["foto"][1])}" width="{p["foto"][2] if len(p["foto"])>2 else 540}" height="{p["foto"][3] if len(p["foto"])>2 else 675}" decoding="async"></div>'
     texto = "\n".join(f"        <p>{t}</p>" for t in p["texto"])
     faqh = "\n".join(f'      <details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p["faq"])
     mais = "\n".join(f'        <li><a href="/{s}" style="--c:{c};--t:{t}"><b>{e(n)}</b><span>{e(sub)}</span></a></li>'
