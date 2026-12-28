@@ -1039,7 +1039,7 @@ const A = {
   pessoas(b) {
     const n = Math.max(1, Math.min(30, +b.dataset.n || 1));
     S.pessoas = n; salvar();
-    chamado('conta', '', {pessoas: n}); fecharNoColibri(); U.estrelas = {}; abrir('pesquisa');
+    chamado('conta', '', {pessoas: n}); S.ofSob = false; fecharNoColibri(); U.estrelas = {}; abrir('pesquisa');
   },
   pessoasMais() { teclado({titulo: 'Quantas pessoas?', texto: 'Em quantas pessoas vamos dividir a conta?', min: 1, max: 2, botao: 'Continuar', voltar: () => abrir('pessoas'),
     ok: async v => { const n = +v; if (!n || n > 30) return kpErro('Digite de 1 a 30.'); A.pessoas({dataset: {n}}); }}); },
@@ -1116,7 +1116,7 @@ const A = {
   lerQr() { abrir('qr'); iniciarLeitorQr(); },
   pararQr() { pararLeitorQr(); U.eq = {}; abrir('chave'); },
   descanso() { fechar(); mostrarDescanso(); },
-  zerar() { if (real()) return; S.abertos = []; S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.nPedido = 0; salvar(); tudo(); desenharModal(); toast('Mesa zerada'); },
+  zerar() { if (real()) return; S.ofSob = false; S.abertos = []; S.cart = []; S.conta = []; S.chamados = []; S.avaliacoes = []; S.resgates = []; S.nPedido = 0; salvar(); tudo(); desenharModal(); toast('Mesa zerada'); },
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
