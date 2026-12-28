@@ -1,0 +1,3111 @@
+{
+  "center": [
+    -22.50468,
+    -43.181446
+  ],
+  "grid": {
+    "rows": 7,
+    "cols": 7,
+    "spacing_km": 0.8
+  },
+  "topn": 20,
+  "generated_at": "2026-12-28T06:00:15Z",
+  "keywords": {
+    "hamburgueria petropolis": {
+      "grid_ranks": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          19,
+          null,
+          null,
+          null
+        ],
+        [
+          13,
+          null,
+          20,
+          11,
+          20,
+          10,
+          null
+        ],
+        [
+          null,
+          null,
+          18,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "avg_rank": 15.86,
+      "found_pts": 7,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Hamburgueria Mistério",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 5,
+          "avaliacoes": 847,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Fire Burger",
+          "pts": 49,
+          "pos_media": 2.4,
+          "rating": 5,
+          "avaliacoes": 60,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Burger do Rei",
+          "pts": 49,
+          "pos_media": 2.8,
+          "rating": 4.9,
+          "avaliacoes": 69,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Quexo's Burger",
+          "pts": 49,
+          "pos_media": 4.5,
+          "rating": 4.8,
+          "avaliacoes": 34,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Boom Hamburgueria",
+          "pts": 49,
+          "pos_media": 6.5,
+          "rating": 4.8,
+          "avaliacoes": 81,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Nelson's Burger",
+          "pts": 49,
+          "pos_media": 6.8,
+          "rating": 5,
+          "avaliacoes": 852,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Hamburgueria Mano's",
+          "pts": 49,
+          "pos_media": 6.8,
+          "rating": 4.9,
+          "avaliacoes": 2137,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "O Velho Barão",
+          "pts": 49,
+          "pos_media": 10.3,
+          "rating": 4.8,
+          "avaliacoes": 155,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Rei Mamute Hamburgueria",
+          "pts": 48,
+          "pos_media": 12.9,
+          "rating": 4.8,
+          "avaliacoes": 502,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "HAMBURGUERIA ARTESANAL VALPARAISO",
+          "pts": 47,
+          "pos_media": 10.7,
+          "rating": 5,
+          "avaliacoes": 3,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 7
+    },
+    "hamburgueria centro petropolis": {
+      "grid_ranks": [
+        [
+          9,
+          10,
+          7,
+          10,
+          7,
+          10,
+          8
+        ],
+        [
+          4,
+          7,
+          4,
+          7,
+          10,
+          7,
+          7
+        ],
+        [
+          9,
+          9,
+          10,
+          6,
+          7,
+          11,
+          7
+        ],
+        [
+          10,
+          8,
+          11,
+          6,
+          12,
+          9,
+          8
+        ],
+        [
+          9,
+          9,
+          12,
+          10,
+          10,
+          13,
+          10
+        ],
+        [
+          10,
+          10,
+          14,
+          9,
+          13,
+          11,
+          8
+        ],
+        [
+          11,
+          11,
+          13,
+          11,
+          11,
+          5,
+          9
+        ]
+      ],
+      "avg_rank": 9.16,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Hamburgueria Mistério",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 5,
+          "avaliacoes": 847,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "O Velho Barão",
+          "pts": 49,
+          "pos_media": 2.1,
+          "rating": 4.8,
+          "avaliacoes": 155,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Quexo's Burger",
+          "pts": 49,
+          "pos_media": 2.9,
+          "rating": 4.8,
+          "avaliacoes": 34,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Meat Beer and Co. - unidade Centro Histórico Petrópolis",
+          "pts": 46,
+          "pos_media": 4.3,
+          "rating": 3.9,
+          "avaliacoes": 159,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        },
+        {
+          "nome": "Box Do Baixinho",
+          "pts": 46,
+          "pos_media": 5.8,
+          "rating": 4.4,
+          "avaliacoes": 43,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        },
+        {
+          "nome": "Fire Burger",
+          "pts": 45,
+          "pos_media": 5.7,
+          "rating": 5,
+          "avaliacoes": 60,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Burger do Rei",
+          "pts": 35,
+          "pos_media": 6.6,
+          "rating": 4.9,
+          "avaliacoes": 69,
+          "aberto_pts": 0,
+          "fechado_pts": 35
+        },
+        {
+          "nome": "Carius Burger",
+          "pts": 26,
+          "pos_media": 8.6,
+          "rating": 4.1,
+          "avaliacoes": 21,
+          "aberto_pts": 0,
+          "fechado_pts": 26
+        },
+        {
+          "nome": "Nelson's Burger",
+          "pts": 21,
+          "pos_media": 8.3,
+          "rating": 5,
+          "avaliacoes": 852,
+          "aberto_pts": 0,
+          "fechado_pts": 21
+        },
+        {
+          "nome": "Daniels Burguer",
+          "pts": 8,
+          "pos_media": 8.8,
+          "rating": 4.8,
+          "avaliacoes": 267,
+          "aberto_pts": 0,
+          "fechado_pts": 8
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "melhor hamburgueria petropolis": {
+      "grid_ranks": [
+        [
+          13,
+          13,
+          13,
+          13,
+          14,
+          18,
+          11
+        ],
+        [
+          14,
+          13,
+          13,
+          13,
+          13,
+          16,
+          17
+        ],
+        [
+          10,
+          13,
+          11,
+          11,
+          11,
+          15,
+          15
+        ],
+        [
+          14,
+          11,
+          13,
+          9,
+          12,
+          12,
+          16
+        ],
+        [
+          15,
+          15,
+          13,
+          9,
+          13,
+          13,
+          13
+        ],
+        [
+          15,
+          15,
+          15,
+          15,
+          14,
+          14,
+          14
+        ],
+        [
+          15,
+          17,
+          16,
+          15,
+          14,
+          14,
+          13
+        ]
+      ],
+      "avg_rank": 13.55,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Hamburgueria Mistério",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 5,
+          "avaliacoes": 847,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Nelson's Burger",
+          "pts": 49,
+          "pos_media": 2.3,
+          "rating": 5,
+          "avaliacoes": 852,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Hamburgueria Mano's",
+          "pts": 49,
+          "pos_media": 2.8,
+          "rating": 4.9,
+          "avaliacoes": 2137,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Fire Burger",
+          "pts": 49,
+          "pos_media": 4.7,
+          "rating": 5,
+          "avaliacoes": 60,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Burger do Rei",
+          "pts": 49,
+          "pos_media": 5.0,
+          "rating": 4.9,
+          "avaliacoes": 69,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Rei Mamute Hamburgueria",
+          "pts": 49,
+          "pos_media": 6.2,
+          "rating": 4.8,
+          "avaliacoes": 502,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Quexo's Burger",
+          "pts": 49,
+          "pos_media": 6.7,
+          "rating": 4.8,
+          "avaliacoes": 34,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Boom Hamburgueria",
+          "pts": 47,
+          "pos_media": 8.6,
+          "rating": 4.8,
+          "avaliacoes": 81,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "O Velho Barão",
+          "pts": 47,
+          "pos_media": 9.0,
+          "rating": 4.8,
+          "avaliacoes": 155,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "MISTER RUSSO",
+          "pts": 47,
+          "pos_media": 9.6,
+          "rating": 4.5,
+          "avaliacoes": 428,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "hamburguer artesanal petropolis": {
+      "grid_ranks": [
+        [
+          14,
+          14,
+          15,
+          16,
+          19,
+          20,
+          20
+        ],
+        [
+          15,
+          14,
+          13,
+          14,
+          16,
+          19,
+          20
+        ],
+        [
+          15,
+          16,
+          12,
+          11,
+          11,
+          17,
+          17
+        ],
+        [
+          16,
+          16,
+          13,
+          6,
+          10,
+          14,
+          16
+        ],
+        [
+          16,
+          17,
+          16,
+          14,
+          9,
+          16,
+          15
+        ],
+        [
+          17,
+          16,
+          17,
+          16,
+          15,
+          16,
+          15
+        ],
+        [
+          14,
+          16,
+          15,
+          15,
+          16,
+          15,
+          15
+        ]
+      ],
+      "avg_rank": 15.1,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Hamburgueria Mistério",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 5,
+          "avaliacoes": 847,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Burger do Rei",
+          "pts": 49,
+          "pos_media": 2.4,
+          "rating": 4.9,
+          "avaliacoes": 69,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Fire Burger",
+          "pts": 49,
+          "pos_media": 4.0,
+          "rating": 5,
+          "avaliacoes": 60,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Quexo's Burger",
+          "pts": 49,
+          "pos_media": 4.6,
+          "rating": 4.8,
+          "avaliacoes": 34,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "HAMBURGUERIA ARTESANAL VALPARAISO",
+          "pts": 49,
+          "pos_media": 4.7,
+          "rating": 5,
+          "avaliacoes": 3,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Nelson's Burger",
+          "pts": 48,
+          "pos_media": 6.3,
+          "rating": 5,
+          "avaliacoes": 852,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "MISTER RUSSO",
+          "pts": 48,
+          "pos_media": 6.5,
+          "rating": 4.5,
+          "avaliacoes": 428,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Hamburgueria Mano's",
+          "pts": 48,
+          "pos_media": 8.0,
+          "rating": 4.9,
+          "avaliacoes": 2137,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Boom Hamburgueria",
+          "pts": 47,
+          "pos_media": 9.5,
+          "rating": 4.8,
+          "avaliacoes": 81,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "Rei Mamute Hamburgueria",
+          "pts": 44,
+          "pos_media": 11.0,
+          "rating": 4.8,
+          "avaliacoes": 502,
+          "aberto_pts": 0,
+          "fechado_pts": 44
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "restaurante em petropolis": {
+      "grid_ranks": [
+        [
+          6,
+          6,
+          6,
+          6,
+          4,
+          6,
+          5
+        ],
+        [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5
+        ],
+        [
+          6,
+          6,
+          5,
+          5,
+          3,
+          6,
+          6
+        ],
+        [
+          6,
+          6,
+          6,
+          4,
+          5,
+          6,
+          6
+        ],
+        [
+          6,
+          6,
+          6,
+          5,
+          6,
+          6,
+          6
+        ],
+        [
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        [
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      ],
+      "avg_rank": 5.78,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 1,
+      "top3_share": 0.02,
+      "concorrentes_acima": [
+        {
+          "nome": "Restaurante Alcântara Petropolis",
+          "pts": 49,
+          "pos_media": 1.1,
+          "rating": 4.6,
+          "avaliacoes": 2490,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 49,
+          "pos_media": 1.9,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Tradição Imperial GELLI",
+          "pts": 45,
+          "pos_media": 4.6,
+          "rating": 4.8,
+          "avaliacoes": 6061,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Restaurante Imperatriz Leopoldina",
+          "pts": 44,
+          "pos_media": 3.8,
+          "rating": 4.6,
+          "avaliacoes": 1164,
+          "aberto_pts": 0,
+          "fechado_pts": 44
+        },
+        {
+          "nome": "Trattoria Quinta do Lago",
+          "pts": 43,
+          "pos_media": 3.5,
+          "rating": 4.8,
+          "avaliacoes": 260,
+          "aberto_pts": 0,
+          "fechado_pts": 43
+        },
+        {
+          "nome": "Quintal da Ipiranga",
+          "pts": 2,
+          "pos_media": 3.0,
+          "rating": 4.6,
+          "avaliacoes": 253,
+          "aberto_pts": 0,
+          "fechado_pts": 2
+        },
+        {
+          "nome": "Lago Sul Churrascaria",
+          "pts": 2,
+          "pos_media": 6.0,
+          "rating": 4.8,
+          "avaliacoes": 10516,
+          "aberto_pts": 0,
+          "fechado_pts": 2
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "restaurante centro historico petropolis": {
+      "grid_ranks": [
+        [
+          11,
+          11,
+          11,
+          11,
+          10,
+          12,
+          12
+        ],
+        [
+          11,
+          11,
+          10,
+          11,
+          11,
+          12,
+          12
+        ],
+        [
+          10,
+          10,
+          11,
+          11,
+          12,
+          12,
+          12
+        ],
+        [
+          11,
+          11,
+          11,
+          8,
+          12,
+          15,
+          12
+        ],
+        [
+          11,
+          12,
+          12,
+          12,
+          9,
+          9,
+          12
+        ],
+        [
+          11,
+          12,
+          12,
+          13,
+          14,
+          13,
+          12
+        ],
+        [
+          12,
+          12,
+          13,
+          13,
+          13,
+          13,
+          12
+        ]
+      ],
+      "avg_rank": 11.55,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Locanda Centro Histórico",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 4.7,
+          "avaliacoes": 808,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Alcântara Petropolis",
+          "pts": 49,
+          "pos_media": 2.3,
+          "rating": 4.6,
+          "avaliacoes": 2490,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Imperatriz Leopoldina",
+          "pts": 49,
+          "pos_media": 2.7,
+          "rating": 4.6,
+          "avaliacoes": 1164,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "La Bodega",
+          "pts": 49,
+          "pos_media": 4.3,
+          "rating": 4.4,
+          "avaliacoes": 309,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Casa D'Angelo",
+          "pts": 49,
+          "pos_media": 5.0,
+          "rating": 4.2,
+          "avaliacoes": 7123,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Quintal da Ipiranga",
+          "pts": 48,
+          "pos_media": 6.9,
+          "rating": 4.6,
+          "avaliacoes": 253,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Cantina Giulietta",
+          "pts": 48,
+          "pos_media": 8.0,
+          "rating": 4.7,
+          "avaliacoes": 3886,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Restaurante Tradição Imperial GELLI",
+          "pts": 47,
+          "pos_media": 9.1,
+          "rating": 4.8,
+          "avaliacoes": 6061,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 45,
+          "pos_media": 5.8,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Braseiro São Pedro",
+          "pts": 44,
+          "pos_media": 9.5,
+          "rating": 4.3,
+          "avaliacoes": 108,
+          "aberto_pts": 0,
+          "fechado_pts": 44
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "restaurante centro petropolis": {
+      "grid_ranks": [
+        [
+          9,
+          9,
+          9,
+          8,
+          7,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9,
+          8,
+          7,
+          9,
+          9
+        ],
+        [
+          9,
+          7,
+          9,
+          3,
+          6,
+          8,
+          9
+        ],
+        [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9,
+          3,
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9,
+          3,
+          9,
+          9,
+          9
+        ]
+      ],
+      "avg_rank": 8.39,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 3,
+      "top3_share": 0.06,
+      "concorrentes_acima": [
+        {
+          "nome": "Restaurante Alcântara Petropolis",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 4.6,
+          "avaliacoes": 2490,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Tradição Imperial GELLI",
+          "pts": 48,
+          "pos_media": 5.2,
+          "rating": 4.8,
+          "avaliacoes": 6061,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 47,
+          "pos_media": 2.5,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "Quintal da Ipiranga",
+          "pts": 46,
+          "pos_media": 3.9,
+          "rating": 4.6,
+          "avaliacoes": 253,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        },
+        {
+          "nome": "La Bodega",
+          "pts": 45,
+          "pos_media": 2.8,
+          "rating": 4.4,
+          "avaliacoes": 309,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Braseiro São Pedro",
+          "pts": 44,
+          "pos_media": 5.8,
+          "rating": 4.3,
+          "avaliacoes": 108,
+          "aberto_pts": 0,
+          "fechado_pts": 44
+        },
+        {
+          "nome": "Locanda Centro Histórico",
+          "pts": 44,
+          "pos_media": 6.7,
+          "rating": 4.7,
+          "avaliacoes": 808,
+          "aberto_pts": 0,
+          "fechado_pts": 44
+        },
+        {
+          "nome": "Restaurante Imperatriz Leopoldina",
+          "pts": 39,
+          "pos_media": 7.9,
+          "rating": 4.6,
+          "avaliacoes": 1164,
+          "aberto_pts": 0,
+          "fechado_pts": 39
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "melhor restaurante petropolis": {
+      "grid_ranks": [
+        [
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8
+        ],
+        [
+          8,
+          7,
+          8,
+          6,
+          6,
+          7,
+          7
+        ],
+        [
+          8,
+          8,
+          7,
+          7,
+          6,
+          8,
+          7
+        ],
+        [
+          8,
+          7,
+          6,
+          5,
+          7,
+          7,
+          7
+        ],
+        [
+          8,
+          9,
+          7,
+          8,
+          8,
+          8,
+          7
+        ],
+        [
+          8,
+          7,
+          9,
+          9,
+          5,
+          8,
+          7
+        ],
+        [
+          7,
+          8,
+          9,
+          8,
+          8,
+          7,
+          7
+        ]
+      ],
+      "avg_rank": 7.35,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Restaurante Alcântara Petropolis",
+          "pts": 49,
+          "pos_media": 1.5,
+          "rating": 4.6,
+          "avaliacoes": 2490,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Trattoria Quinta do Lago",
+          "pts": 49,
+          "pos_media": 1.7,
+          "rating": 4.8,
+          "avaliacoes": 260,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Imperatriz Leopoldina",
+          "pts": 49,
+          "pos_media": 3.6,
+          "rating": 4.6,
+          "avaliacoes": 1164,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Tradição Imperial GELLI",
+          "pts": 48,
+          "pos_media": 5.0,
+          "rating": 4.8,
+          "avaliacoes": 6061,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 46,
+          "pos_media": 3.2,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        },
+        {
+          "nome": "Lago Sul Churrascaria",
+          "pts": 34,
+          "pos_media": 6.1,
+          "rating": 4.8,
+          "avaliacoes": 10516,
+          "aberto_pts": 0,
+          "fechado_pts": 34
+        },
+        {
+          "nome": "Cantina Giulietta",
+          "pts": 23,
+          "pos_media": 6.4,
+          "rating": 4.7,
+          "avaliacoes": 3886,
+          "aberto_pts": 0,
+          "fechado_pts": 23
+        },
+        {
+          "nome": "La Bodega",
+          "pts": 7,
+          "pos_media": 6.4,
+          "rating": 4.4,
+          "avaliacoes": 309,
+          "aberto_pts": 0,
+          "fechado_pts": 7
+        },
+        {
+          "nome": "Restaurante Transmontano",
+          "pts": 3,
+          "pos_media": 7.0,
+          "rating": 4.7,
+          "avaliacoes": 735,
+          "aberto_pts": 0,
+          "fechado_pts": 3
+        },
+        {
+          "nome": "Princesa Isabel Gourmet",
+          "pts": 2,
+          "pos_media": 6.5,
+          "rating": 4.7,
+          "avaliacoes": 1883,
+          "aberto_pts": 0,
+          "fechado_pts": 2
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "bar em petropolis": {
+      "grid_ranks": [
+        [
+          13,
+          13,
+          13,
+          15,
+          14,
+          15,
+          14
+        ],
+        [
+          14,
+          12,
+          15,
+          10,
+          16,
+          9,
+          12
+        ],
+        [
+          13,
+          15,
+          16,
+          16,
+          13,
+          17,
+          13
+        ],
+        [
+          13,
+          16,
+          16,
+          16,
+          9,
+          12,
+          14
+        ],
+        [
+          13,
+          15,
+          17,
+          17,
+          17,
+          16,
+          13
+        ],
+        [
+          15,
+          16,
+          16,
+          16,
+          16,
+          14,
+          13
+        ],
+        [
+          12,
+          15,
+          15,
+          14,
+          14,
+          13,
+          13
+        ]
+      ],
+      "avg_rank": 14.16,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Bar Casarão da Cervejaria ODIN",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 4.7,
+          "avaliacoes": 2423,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Duas Torres Taverna Medieval BrewPub",
+          "pts": 49,
+          "pos_media": 2.0,
+          "rating": 4.8,
+          "avaliacoes": 878,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Olegário Beer & Food",
+          "pts": 49,
+          "pos_media": 3.9,
+          "rating": 4.8,
+          "avaliacoes": 1869,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Bar & Petiscaria Mistura Carioca",
+          "pts": 49,
+          "pos_media": 4.8,
+          "rating": 4.4,
+          "avaliacoes": 331,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Boteco Bertone",
+          "pts": 49,
+          "pos_media": 6.1,
+          "rating": 4.7,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "The Pub Doutor Duranz",
+          "pts": 49,
+          "pos_media": 6.9,
+          "rating": 4.9,
+          "avaliacoes": 574,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Casa D'Angelo",
+          "pts": 49,
+          "pos_media": 8.4,
+          "rating": 4.2,
+          "avaliacoes": 7123,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Texas Lounge",
+          "pts": 47,
+          "pos_media": 3.5,
+          "rating": 4,
+          "avaliacoes": 183,
+          "aberto_pts": 47,
+          "fechado_pts": 0
+        },
+        {
+          "nome": "Choperia Gehren",
+          "pts": 46,
+          "pos_media": 9.7,
+          "rating": 4.5,
+          "avaliacoes": 1852,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        },
+        {
+          "nome": "Conservatório do Chopp",
+          "pts": 46,
+          "pos_media": 11.6,
+          "rating": 4.5,
+          "avaliacoes": 450,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "bar petropolis centro": {
+      "grid_ranks": [
+        [
+          13,
+          14,
+          14,
+          15,
+          13,
+          15,
+          14
+        ],
+        [
+          15,
+          15,
+          9,
+          14,
+          15,
+          15,
+          13
+        ],
+        [
+          15,
+          16,
+          16,
+          16,
+          14,
+          16,
+          12
+        ],
+        [
+          15,
+          9,
+          16,
+          13,
+          14,
+          12,
+          14
+        ],
+        [
+          15,
+          16,
+          16,
+          16,
+          16,
+          17,
+          13
+        ],
+        [
+          15,
+          14,
+          16,
+          9,
+          16,
+          14,
+          15
+        ],
+        [
+          14,
+          15,
+          9,
+          14,
+          14,
+          14,
+          12
+        ]
+      ],
+      "avg_rank": 14.12,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Bar Casarão da Cervejaria ODIN",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 4.7,
+          "avaliacoes": 2423,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Meat Beer and Co. - unidade Centro Histórico Petrópolis",
+          "pts": 49,
+          "pos_media": 2.5,
+          "rating": 3.9,
+          "avaliacoes": 159,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Duas Torres Taverna Medieval BrewPub",
+          "pts": 49,
+          "pos_media": 3.4,
+          "rating": 4.8,
+          "avaliacoes": 878,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Olegário Beer & Food",
+          "pts": 49,
+          "pos_media": 3.6,
+          "rating": 4.8,
+          "avaliacoes": 1869,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Boteco Bertone",
+          "pts": 49,
+          "pos_media": 5.6,
+          "rating": 4.7,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Bar & Petiscaria Mistura Carioca",
+          "pts": 49,
+          "pos_media": 6.0,
+          "rating": 4.4,
+          "avaliacoes": 331,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Casa D'Angelo",
+          "pts": 49,
+          "pos_media": 6.7,
+          "rating": 4.2,
+          "avaliacoes": 7123,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "La Bodega",
+          "pts": 49,
+          "pos_media": 7.3,
+          "rating": 4.4,
+          "avaliacoes": 309,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Conservatório do Chopp",
+          "pts": 45,
+          "pos_media": 9.7,
+          "rating": 4.5,
+          "avaliacoes": 450,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "The Pub Doutor Duranz",
+          "pts": 45,
+          "pos_media": 10.1,
+          "rating": 4.9,
+          "avaliacoes": 574,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "happy hour petropolis": {
+      "grid_ranks": [
+        [
+          9,
+          9,
+          6,
+          10,
+          10,
+          11,
+          11
+        ],
+        [
+          9,
+          9,
+          9,
+          9,
+          10,
+          9,
+          9
+        ],
+        [
+          13,
+          12,
+          6,
+          6,
+          9,
+          11,
+          9
+        ],
+        [
+          12,
+          13,
+          12,
+          10,
+          11,
+          9,
+          9
+        ],
+        [
+          12,
+          15,
+          10,
+          10,
+          10,
+          9,
+          9
+        ],
+        [
+          6,
+          13,
+          15,
+          11,
+          9,
+          11,
+          9
+        ],
+        [
+          11,
+          11,
+          11,
+          9,
+          9,
+          9,
+          9
+        ]
+      ],
+      "avg_rank": 10.0,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Duas Torres Taverna Medieval BrewPub",
+          "pts": 49,
+          "pos_media": 1.1,
+          "rating": 4.8,
+          "avaliacoes": 878,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Olegário Beer & Food",
+          "pts": 49,
+          "pos_media": 2.2,
+          "rating": 4.8,
+          "avaliacoes": 1869,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Boteco Bertone",
+          "pts": 49,
+          "pos_media": 3.3,
+          "rating": 4.7,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "The Pub Doutor Duranz",
+          "pts": 49,
+          "pos_media": 3.5,
+          "rating": 4.9,
+          "avaliacoes": 574,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Bar Casarão da Cervejaria ODIN",
+          "pts": 49,
+          "pos_media": 4.8,
+          "rating": 4.7,
+          "avaliacoes": 2423,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "La Bodega",
+          "pts": 45,
+          "pos_media": 6.2,
+          "rating": 4.4,
+          "avaliacoes": 309,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Quintal da Ipiranga",
+          "pts": 45,
+          "pos_media": 7.3,
+          "rating": 4.6,
+          "avaliacoes": 253,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Sampler Brew House",
+          "pts": 45,
+          "pos_media": 7.9,
+          "rating": 4.8,
+          "avaliacoes": 194,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Boteco Só Simpatia",
+          "pts": 16,
+          "pos_media": 9.8,
+          "rating": 4.7,
+          "avaliacoes": 166,
+          "aberto_pts": 0,
+          "fechado_pts": 16
+        },
+        {
+          "nome": "Bar & Petiscaria Mistura Carioca",
+          "pts": 12,
+          "pos_media": 10.8,
+          "rating": 4.4,
+          "avaliacoes": 331,
+          "aberto_pts": 0,
+          "fechado_pts": 12
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "happy hour centro historico petropolis": {
+      "grid_ranks": [
+        [
+          8,
+          12,
+          11,
+          11,
+          11,
+          8,
+          13
+        ],
+        [
+          11,
+          12,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          13,
+          11,
+          11,
+          11,
+          13,
+          11
+        ],
+        [
+          12,
+          12,
+          11,
+          10,
+          11,
+          12,
+          11
+        ],
+        [
+          8,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          11
+        ],
+        [
+          12,
+          12,
+          12,
+          12,
+          12,
+          11,
+          11
+        ]
+      ],
+      "avg_rank": 11.29,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Bar Casarão da Cervejaria ODIN",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 4.7,
+          "avaliacoes": 2423,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "La Bodega",
+          "pts": 49,
+          "pos_media": 2.9,
+          "rating": 4.4,
+          "avaliacoes": 309,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Duas Torres Taverna Medieval BrewPub",
+          "pts": 49,
+          "pos_media": 3.4,
+          "rating": 4.8,
+          "avaliacoes": 878,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "The Pub Doutor Duranz",
+          "pts": 49,
+          "pos_media": 3.4,
+          "rating": 4.9,
+          "avaliacoes": 574,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Meat Beer and Co. - unidade Centro Histórico Petrópolis",
+          "pts": 49,
+          "pos_media": 4.6,
+          "rating": 3.9,
+          "avaliacoes": 159,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Olegário Beer & Food",
+          "pts": 49,
+          "pos_media": 5.9,
+          "rating": 4.8,
+          "avaliacoes": 1869,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Boteco Bertone",
+          "pts": 49,
+          "pos_media": 6.7,
+          "rating": 4.7,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Casa D'Angelo",
+          "pts": 45,
+          "pos_media": 8.1,
+          "rating": 4.2,
+          "avaliacoes": 7123,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Boteco Só Simpatia",
+          "pts": 45,
+          "pos_media": 9.1,
+          "rating": 4.7,
+          "avaliacoes": 166,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Locanda Centro Histórico",
+          "pts": 44,
+          "pos_media": 9.8,
+          "rating": 4.7,
+          "avaliacoes": 808,
+          "aberto_pts": 0,
+          "fechado_pts": 44
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "restaurante pet friendly petropolis": {
+      "grid_ranks": [
+        [
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          3
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          1,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          1,
+          2,
+          2,
+          4,
+          3
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          1,
+          1,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      ],
+      "avg_rank": 2.06,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 46,
+      "top3_share": 0.94,
+      "concorrentes_acima": [
+        {
+          "nome": "Restaurante Afranio",
+          "pts": 28,
+          "pos_media": 1.2,
+          "rating": 4.5,
+          "avaliacoes": 1501,
+          "aberto_pts": 0,
+          "fechado_pts": 28
+        },
+        {
+          "nome": "Locanda Centro Histórico",
+          "pts": 20,
+          "pos_media": 1.4,
+          "rating": 4.7,
+          "avaliacoes": 808,
+          "aberto_pts": 0,
+          "fechado_pts": 20
+        },
+        {
+          "nome": "Trattoria Quinta do Lago",
+          "pts": 2,
+          "pos_media": 2.0,
+          "rating": 4.8,
+          "avaliacoes": 260,
+          "aberto_pts": 0,
+          "fechado_pts": 2
+        },
+        {
+          "nome": "Quintal da Ipiranga",
+          "pts": 2,
+          "pos_media": 2.5,
+          "rating": 4.6,
+          "avaliacoes": 253,
+          "aberto_pts": 0,
+          "fechado_pts": 2
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "bar pet friendly petropolis": {
+      "grid_ranks": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "avg_rank": 1.94,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 49,
+      "top3_share": 1.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Bar Casarão da Cervejaria ODIN",
+          "pts": 46,
+          "pos_media": 1.0,
+          "rating": 4.7,
+          "avaliacoes": 2423,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "frango parmegiana petropolis": {
+      "grid_ranks": [
+        [
+          1,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5
+        ],
+        [
+          4,
+          4,
+          3,
+          3,
+          4,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          3,
+          3,
+          3,
+          5,
+          5
+        ],
+        [
+          1,
+          4,
+          3,
+          2,
+          4,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          3,
+          3,
+          4,
+          4,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1
+        ]
+      ],
+      "avg_rank": 3.43,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 29,
+      "top3_share": 0.59,
+      "concorrentes_acima": [
+        {
+          "nome": "Boteco Bertone",
+          "pts": 45,
+          "pos_media": 1.6,
+          "rating": 4.7,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Frango Carioca - Assados de Petrópolis",
+          "pts": 44,
+          "pos_media": 1.7,
+          "rating": 4.5,
+          "avaliacoes": 60,
+          "aberto_pts": 0,
+          "fechado_pts": 44
+        },
+        {
+          "nome": "Restaurante P&P Hnag's Bistrô, Quentinhas, pratos à la carte em Petrópolis",
+          "pts": 10,
+          "pos_media": 2.6,
+          "rating": 5,
+          "avaliacoes": 391,
+          "aberto_pts": 0,
+          "fechado_pts": 10
+        },
+        {
+          "nome": "Frango Militar",
+          "pts": 6,
+          "pos_media": 2.8,
+          "rating": 4.2,
+          "avaliacoes": 157,
+          "aberto_pts": 0,
+          "fechado_pts": 6
+        },
+        {
+          "nome": "PONTO BR RESTAURANTE",
+          "pts": 5,
+          "pos_media": 2.4,
+          "rating": 4.7,
+          "avaliacoes": 543,
+          "aberto_pts": 0,
+          "fechado_pts": 5
+        },
+        {
+          "nome": "Number One Chicken Petrópolis",
+          "pts": 3,
+          "pos_media": 3.0,
+          "rating": null,
+          "avaliacoes": null,
+          "aberto_pts": 0,
+          "fechado_pts": 0
+        },
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 2,
+          "pos_media": 3.0,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 2
+        },
+        {
+          "nome": "Grano restaurante",
+          "pts": 2,
+          "pos_media": 3.5,
+          "rating": 4.1,
+          "avaliacoes": 62,
+          "aberto_pts": 0,
+          "fechado_pts": 0
+        },
+        {
+          "nome": "FRANGO IMPERADOR",
+          "pts": 1,
+          "pos_media": 1.0,
+          "rating": 5,
+          "avaliacoes": 1,
+          "aberto_pts": 0,
+          "fechado_pts": 1
+        },
+        {
+          "nome": "Restaurante D'Gabi",
+          "pts": 1,
+          "pos_media": 3.0,
+          "rating": 4.7,
+          "avaliacoes": 116,
+          "aberto_pts": 0,
+          "fechado_pts": 1
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "feijoada petropolis": {
+      "grid_ranks": [
+        [
+          5,
+          4,
+          4,
+          4,
+          5,
+          4,
+          2
+        ],
+        [
+          6,
+          2,
+          4,
+          4,
+          4,
+          5,
+          3
+        ],
+        [
+          6,
+          6,
+          3,
+          3,
+          4,
+          7,
+          4
+        ],
+        [
+          5,
+          5,
+          2,
+          2,
+          6,
+          2,
+          6
+        ],
+        [
+          2,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        [
+          5,
+          5,
+          6,
+          5,
+          6,
+          6,
+          2
+        ],
+        [
+          6,
+          6,
+          6,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "avg_rank": 4.61,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 10,
+      "top3_share": 0.2,
+      "concorrentes_acima": [
+        {
+          "nome": "Boteco Bertone",
+          "pts": 49,
+          "pos_media": 1.1,
+          "rating": 4.7,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Record",
+          "pts": 40,
+          "pos_media": 3.3,
+          "rating": 4.7,
+          "avaliacoes": 198,
+          "aberto_pts": 0,
+          "fechado_pts": 40
+        },
+        {
+          "nome": "Armazém 646",
+          "pts": 38,
+          "pos_media": 2.7,
+          "rating": 4.4,
+          "avaliacoes": 1028,
+          "aberto_pts": 0,
+          "fechado_pts": 38
+        },
+        {
+          "nome": "Casa D'Angelo",
+          "pts": 21,
+          "pos_media": 3.7,
+          "rating": 4.2,
+          "avaliacoes": 7123,
+          "aberto_pts": 0,
+          "fechado_pts": 21
+        },
+        {
+          "nome": "Botequim Seu Paschoal",
+          "pts": 14,
+          "pos_media": 2.8,
+          "rating": 4.5,
+          "avaliacoes": 184,
+          "aberto_pts": 0,
+          "fechado_pts": 14
+        },
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 9,
+          "pos_media": 3.7,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 9
+        },
+        {
+          "nome": "Amigos do Barata",
+          "pts": 3,
+          "pos_media": 3.3,
+          "rating": 4.7,
+          "avaliacoes": 328,
+          "aberto_pts": 0,
+          "fechado_pts": 3
+        },
+        {
+          "nome": "Quintal da Ipiranga",
+          "pts": 2,
+          "pos_media": 2.5,
+          "rating": 4.6,
+          "avaliacoes": 253,
+          "aberto_pts": 0,
+          "fechado_pts": 2
+        },
+        {
+          "nome": "Fino sabor Cariús",
+          "pts": 1,
+          "pos_media": 2.0,
+          "rating": 4.8,
+          "avaliacoes": 56,
+          "aberto_pts": 0,
+          "fechado_pts": 1
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "almoco executivo petropolis": {
+      "grid_ranks": [
+        [
+          11,
+          11,
+          11,
+          11,
+          12,
+          13,
+          13
+        ],
+        [
+          11,
+          10,
+          10,
+          11,
+          12,
+          13,
+          12
+        ],
+        [
+          12,
+          13,
+          9,
+          9,
+          9,
+          12,
+          12
+        ],
+        [
+          12,
+          13,
+          11,
+          3,
+          11,
+          12,
+          12
+        ],
+        [
+          12,
+          13,
+          11,
+          11,
+          11,
+          13,
+          13
+        ],
+        [
+          13,
+          12,
+          12,
+          11,
+          12,
+          12,
+          12
+        ],
+        [
+          12,
+          13,
+          12,
+          12,
+          5,
+          12,
+          12
+        ]
+      ],
+      "avg_rank": 11.37,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 1,
+      "top3_share": 0.02,
+      "concorrentes_acima": [
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 49,
+          "pos_media": 1.0,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Tradição Imperial GELLI",
+          "pts": 49,
+          "pos_media": 4.0,
+          "rating": 4.8,
+          "avaliacoes": 6061,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Barão Gourmet",
+          "pts": 48,
+          "pos_media": 2.9,
+          "rating": 4.9,
+          "avaliacoes": 112,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Paço Ipiranga",
+          "pts": 48,
+          "pos_media": 3.2,
+          "rating": 4.6,
+          "avaliacoes": 326,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "PONTO BR RESTAURANTE",
+          "pts": 47,
+          "pos_media": 5.1,
+          "rating": 4.7,
+          "avaliacoes": 543,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "O Temperado",
+          "pts": 47,
+          "pos_media": 6.0,
+          "rating": 4.5,
+          "avaliacoes": 481,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "Soberano Petropolis",
+          "pts": 47,
+          "pos_media": 7.3,
+          "rating": 4.6,
+          "avaliacoes": 40,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "Restaurante Alcântara Petropolis",
+          "pts": 47,
+          "pos_media": 8.5,
+          "rating": 4.6,
+          "avaliacoes": 2490,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "Restaurante Paladar",
+          "pts": 42,
+          "pos_media": 9.6,
+          "rating": 4.2,
+          "avaliacoes": 917,
+          "aberto_pts": 0,
+          "fechado_pts": 42
+        },
+        {
+          "nome": "Trattoria Quinta do Lago",
+          "pts": 37,
+          "pos_media": 8.4,
+          "rating": 4.8,
+          "avaliacoes": 260,
+          "aberto_pts": 0,
+          "fechado_pts": 37
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "almoco centro petropolis": {
+      "grid_ranks": [
+        [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          5
+        ],
+        [
+          12,
+          12,
+          12,
+          13,
+          9,
+          14,
+          12
+        ],
+        [
+          12,
+          12,
+          12,
+          5,
+          12,
+          13,
+          12
+        ],
+        [
+          12,
+          13,
+          13,
+          13,
+          14,
+          14,
+          12
+        ],
+        [
+          13,
+          13,
+          13,
+          13,
+          14,
+          6,
+          12
+        ],
+        [
+          12,
+          12,
+          13,
+          13,
+          13,
+          12,
+          12
+        ]
+      ],
+      "avg_rank": 11.67,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 49,
+          "pos_media": 1.5,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Alcântara Petropolis",
+          "pts": 49,
+          "pos_media": 1.6,
+          "rating": 4.6,
+          "avaliacoes": 2490,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Quintal da Ipiranga",
+          "pts": 49,
+          "pos_media": 3.0,
+          "rating": 4.6,
+          "avaliacoes": 253,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Tradição Imperial GELLI",
+          "pts": 49,
+          "pos_media": 3.9,
+          "rating": 4.8,
+          "avaliacoes": 6061,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "La Bodega",
+          "pts": 47,
+          "pos_media": 5.0,
+          "rating": 4.4,
+          "avaliacoes": 309,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        },
+        {
+          "nome": "Restaurante Barão Gourmet",
+          "pts": 46,
+          "pos_media": 8.1,
+          "rating": 4.9,
+          "avaliacoes": 112,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        },
+        {
+          "nome": "Copacabana Grill",
+          "pts": 46,
+          "pos_media": 8.3,
+          "rating": 4.5,
+          "avaliacoes": 297,
+          "aberto_pts": 0,
+          "fechado_pts": 46
+        },
+        {
+          "nome": "Restaurante Imperatriz Leopoldina",
+          "pts": 45,
+          "pos_media": 7.9,
+          "rating": 4.6,
+          "avaliacoes": 1164,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Restaurante Tradição Imperial IMPERADOR",
+          "pts": 45,
+          "pos_media": 10.0,
+          "rating": 4.7,
+          "avaliacoes": 5044,
+          "aberto_pts": 0,
+          "fechado_pts": 45
+        },
+        {
+          "nome": "Restaurante Paladar",
+          "pts": 43,
+          "pos_media": 7.9,
+          "rating": 4.2,
+          "avaliacoes": 917,
+          "aberto_pts": 0,
+          "fechado_pts": 43
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "onde almocar em petropolis": {
+      "grid_ranks": [
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          3,
+          5,
+          5,
+          5,
+          5,
+          4
+        ],
+        [
+          4,
+          5,
+          3,
+          5,
+          5,
+          4,
+          5
+        ],
+        [
+          5,
+          5,
+          3,
+          5,
+          6,
+          6,
+          6
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          4,
+          4,
+          5,
+          6,
+          5
+        ]
+      ],
+      "avg_rank": 4.57,
+      "found_pts": 49,
+      "total_pts": 49,
+      "top3_pts": 5,
+      "top3_share": 0.1,
+      "concorrentes_acima": [
+        {
+          "nome": "Restaurante Alcântara Petropolis",
+          "pts": 49,
+          "pos_media": 1.7,
+          "rating": 4.6,
+          "avaliacoes": 2490,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Restaurante Tradição Imperial GELLI",
+          "pts": 48,
+          "pos_media": 2.7,
+          "rating": 4.8,
+          "avaliacoes": 6061,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Quintal da Ipiranga",
+          "pts": 41,
+          "pos_media": 3.3,
+          "rating": 4.6,
+          "avaliacoes": 253,
+          "aberto_pts": 0,
+          "fechado_pts": 41
+        },
+        {
+          "nome": "Restaurante Petrópolis - Bosque Imperial",
+          "pts": 29,
+          "pos_media": 1.2,
+          "rating": 5,
+          "avaliacoes": 803,
+          "aberto_pts": 0,
+          "fechado_pts": 29
+        },
+        {
+          "nome": "Restaurante Tradição Imperial IMPERADOR",
+          "pts": 6,
+          "pos_media": 4.7,
+          "rating": 4.7,
+          "avaliacoes": 5044,
+          "aberto_pts": 0,
+          "fechado_pts": 6
+        },
+        {
+          "nome": "Trattoria Quinta do Lago",
+          "pts": 2,
+          "pos_media": 4.0,
+          "rating": 4.8,
+          "avaliacoes": 260,
+          "aberto_pts": 0,
+          "fechado_pts": 2
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 49
+    },
+    "assistir futebol petropolis": {
+      "grid_ranks": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          11,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          17,
+          null,
+          13,
+          18,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          15,
+          null
+        ],
+        [
+          13,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "avg_rank": 14.5,
+      "found_pts": 6,
+      "total_pts": 49,
+      "top3_pts": 0,
+      "top3_share": 0.0,
+      "concorrentes_acima": [
+        {
+          "nome": "Petropolitano Foot Ball Club",
+          "pts": 49,
+          "pos_media": 1.6,
+          "rating": 4,
+          "avaliacoes": 189,
+          "aberto_pts": 0,
+          "fechado_pts": 0
+        },
+        {
+          "nome": "Bar Casarão da Cervejaria ODIN",
+          "pts": 49,
+          "pos_media": 2.9,
+          "rating": 4.7,
+          "avaliacoes": 2423,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Petropolitano F. C",
+          "pts": 49,
+          "pos_media": 4.3,
+          "rating": 4.3,
+          "avaliacoes": 863,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Esporteverde Festas Eventos e Esportes",
+          "pts": 49,
+          "pos_media": 4.5,
+          "rating": 4.5,
+          "avaliacoes": 200,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Gol de Placa Petrópolis",
+          "pts": 49,
+          "pos_media": 5.5,
+          "rating": 4.5,
+          "avaliacoes": 445,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Serrano Football Club",
+          "pts": 49,
+          "pos_media": 7.8,
+          "rating": 4.1,
+          "avaliacoes": 333,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Conservatório do Chopp",
+          "pts": 49,
+          "pos_media": 8.9,
+          "rating": 4.5,
+          "avaliacoes": 450,
+          "aberto_pts": 0,
+          "fechado_pts": 49
+        },
+        {
+          "nome": "Estádio Atilio Maroti",
+          "pts": 49,
+          "pos_media": 10.5,
+          "rating": 4.1,
+          "avaliacoes": 384,
+          "aberto_pts": 0,
+          "fechado_pts": 0
+        },
+        {
+          "nome": "Casa D'Angelo",
+          "pts": 48,
+          "pos_media": 14.3,
+          "rating": 4.2,
+          "avaliacoes": 7123,
+          "aberto_pts": 0,
+          "fechado_pts": 48
+        },
+        {
+          "nome": "Meat Beer and Co. - unidade Centro Histórico Petrópolis",
+          "pts": 47,
+          "pos_media": 16.7,
+          "rating": 3.9,
+          "avaliacoes": 159,
+          "aberto_pts": 0,
+          "fechado_pts": 47
+        }
+      ],
+      "casa_aberta_pts": 0,
+      "casa_fechada_pts": 6
+    }
+  },
+  "errors": []
+}
