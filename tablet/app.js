@@ -690,9 +690,11 @@ function desenharModal() {
           : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:34%;height:auto">${ICONES.cafe}</svg>`}</span>
         <span style="display:block;font-family:var(--display);font-size:26px;letter-spacing:.03em;color:var(--azul);padding:10px 8px 8px;line-height:1">${esc(p.nome)}</span></button>`; };
     h = jan(`<div class="cab"><h2>Vai um café ou uma sobremesa?</h2></div><div class="corpo">
-      <div style="display:flex;gap:14px">${tile('p221', 'Brownie com sorvete')}${tile('p54', 'Café expresso')}</div>
-      <p class="aviso" style="margin-top:12px;text-align:center">Antes de fechar a conta, dá tempo de pedir.</p></div>
-      <div class="pe"><div class="peRow"><button class="bt grande" data-act="contaSegue">Pode fechar a conta</button><button class="bt verm grande" data-act="verSobremesas">Ver cafés e sobremesas</button></div></div>`); }
+      <div style="display:flex;gap:14px">${tile('p221', 'Brownie com sorvete')}${tile('p54', 'Café expresso')}</div></div>
+      <div class="pe"><div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:1 1 auto;min-width:0;text-align:center;font-family:var(--display);font-size:28px;letter-spacing:.03em;color:var(--verm);line-height:1">Dá tempo de pedir!</span>
+        <button class="bt grande" style="flex:0 0 auto" data-act="contaSegue">Pode fechar a conta</button>
+        <button class="bt verm grande" style="flex:0 0 auto" data-act="verSobremesas">Ver cafés e sobremesas</button></div></div>`); }
   else if (U.modal === 'sugSalada') { const s = C.sugestoes.salada; h = jan(`<div class="cab"><h2>Que tal uma mini salada?</h2></div><div class="corpo">
       <p class="aviso">Seu prato já está no pedido.</p>
       <div class="sug">${cardSug({id: '_salada', nome: s.nome + ' — ' + s.desc, preco: s.preco})}</div></div>
