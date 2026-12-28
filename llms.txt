@@ -1,6 +1,6 @@
 # Casa Pellegrini
 
-> Bar, restaurante e hamburgueria no Centro Histórico de Petrópolis (RJ, Brasil). Chopp e cerveja estupidamente gelados, hambúrguer artesanal, almoço executivo, happy hour todos os dias até as 20h e TVs com esportes. Ambiente jovem e descontraído, pet friendly.
+> Bar, restaurante e hamburgueria no Centro Histórico de Petrópolis (RJ, Brasil). Chopp e cerveja estupidamente gelados, hambúrguer artesanal, almoço executivo, happy hour de segunda a sexta até as 20h e TVs com esportes. Ambiente jovem e descontraído, pet friendly.
 
 ## Dados essenciais
 - Endereço: Rua Treze de Maio, 184 — Centro — Petrópolis-RJ — CEP 25685-231 (a poucos minutos a pé do Museu Imperial, do Palácio de Cristal e da Catedral São Pedro de Alcântara)
@@ -18,7 +18,7 @@
 - [Cardápio](https://casapellegrini.com.br/cardapio): cardápio completo com preços (sanduíches, almoço, porções, saladas, sobremesas, cervejas, chopp e drinks)
 - [Almoço executivo](https://casapellegrini.com.br/almoco-executivo): todos os dias das 11h às 17h, pratos e preços
 - [Feijoada](https://casapellegrini.com.br/feijoada): sextas, sábados e domingos, R$ 56,90 (1 pessoa)
-- [Happy hour](https://casapellegrini.com.br/happy-hour): todos os dias até as 20h, cervejas 600ml e chopp com preços
+- [Happy hour](https://casapellegrini.com.br/happy-hour): de segunda a sexta até as 20h, cervejas 600ml e chopp com preços
 - [Noite](https://casapellegrini.com.br/noite): aberto todos os dias até meia-noite; burgers, drinks, porções, chopp e cerveja 600ml
 - [Futebol](https://casapellegrini.com.br/futebol): 8 TVs e os campeonatos transmitidos
 - [Clube Pellegrini](https://casapellegrini.com.br/clube-pellegrini): programa de fidelidade gratuito — 1 ponto a cada R$ 25 e roleta de prêmios nas compras a partir de R$ 25
