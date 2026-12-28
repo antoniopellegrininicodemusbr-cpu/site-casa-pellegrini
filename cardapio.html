@@ -208,14 +208,14 @@
         {
           "@type": "MenuSection",
           "name": "Café da Manhã em Petrópolis (Domingos e Feriados — 07:45 às 11:00)",
-          "description": "Café da manhã servido aos domingos e feriados, das 07:45 às 11:00, no Centro Histórico de Petrópolis. Pão gigante feito na chapa, misto quente, queijo minas, ovos e cafés frescos.",
+          "description": "Café da manhã servido aos domingos e feriados, das 07:45 às 11:00, no Centro Histórico de Petrópolis. Pão feito na chapa, misto quente, queijo minas, ovos e cafés frescos.",
           "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Pão Gigante na Chapa", "description": "Pão gigante feito na chapa. Meio R$5,90 ou inteiro R$9,90.", "offers": { "@type": "Offer", "price": "5.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
-            { "@type": "MenuItem", "name": "Pão Gigante com Mussarela", "description": "Pão gigante na chapa com mussarela derretida. Meio R$12,90 ou inteiro R$22,90.", "offers": { "@type": "Offer", "price": "12.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
-            { "@type": "MenuItem", "name": "Misto Quente Gigante", "description": "Misto quente gigante com presunto e queijo. Meio R$14,90 ou inteiro R$26,90.", "offers": { "@type": "Offer", "price": "14.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
-            { "@type": "MenuItem", "name": "Pão Gigante com 4 Ovos", "description": "Pão gigante na chapa com 4 ovos. Meio R$11,90 ou inteiro R$20,90.", "offers": { "@type": "Offer", "price": "11.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
-            { "@type": "MenuItem", "name": "Pão Gigante com Queijo Minas", "description": "Pão gigante na chapa com queijo minas. Meio R$19,90 ou inteiro R$35,90.", "offers": { "@type": "Offer", "price": "19.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
-            { "@type": "MenuItem", "name": "Misto Gigante com Queijo Minas", "description": "Misto gigante na chapa com queijo minas e presunto. Meio R$17,90 ou inteiro R$31,90.", "offers": { "@type": "Offer", "price": "17.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } }
+            { "@type": "MenuItem", "name": "Pão na Chapa", "description": "Pão feito na chapa.", "offers": { "@type": "Offer", "price": "5.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
+            { "@type": "MenuItem", "name": "Pão com Mussarela", "description": "Pão na chapa com mussarela derretida.", "offers": { "@type": "Offer", "price": "12.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
+            { "@type": "MenuItem", "name": "Misto Quente", "description": "Misto quente com presunto e queijo.", "offers": { "@type": "Offer", "price": "14.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
+            { "@type": "MenuItem", "name": "Pão com Ovo", "description": "Pão na chapa com 2 ovos.", "offers": { "@type": "Offer", "price": "11.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
+            { "@type": "MenuItem", "name": "Pão com Queijo Minas", "description": "Pão na chapa com queijo minas.", "offers": { "@type": "Offer", "price": "19.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } },
+            { "@type": "MenuItem", "name": "Misto com Queijo Minas", "description": "Misto na chapa com queijo minas e presunto.", "offers": { "@type": "Offer", "price": "17.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock" } }
           ]
         },
         {
@@ -432,7 +432,7 @@
           "name": "A Casa Pellegrini tem café da manhã?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim, o café da manhã é servido aos DOMINGOS e FERIADOS, das 07:45 às 11:00. Pão Gigante na Chapa a partir de R$5,90 (meio) ou R$9,90 (inteiro), Pão Gigante com Mussarela R$12,90/R$22,90, Misto Quente Gigante R$14,90/R$26,90, Pão Gigante com 4 Ovos R$11,90/R$20,90, Pão Gigante com Queijo Minas R$19,90/R$35,90, Misto Gigante com Queijo Minas R$17,90/R$31,90. Café Expresso R$6,90 e Café com Leite R$6,90."
+            "text": "Sim, o café da manhã é servido aos domingos e feriados, das 7h45 às 11h. Pão na Chapa R$5,90, Pão com Mussarela R$12,90, Misto Quente R$14,90, Pão com Ovo (2 ovos) R$11,90, Pão com Queijo Minas R$19,90 e Misto com Queijo Minas R$17,90. Café Expresso R$6,90 e Café com Leite R$6,90."
           }
         },
         {
@@ -1431,6 +1431,30 @@ window.cpOrigem=function(){try{var o=JSON.parse(sessionStorage.getItem('cp_orige
             </div>
         </section>
 
+        <!-- SESSÃO 8: DÚVIDAS (27/12/2026) - perguntas visiveis, mesmo texto dos dados FAQPage; ao mudar um, mudar o outro -->
+        <section class="carousel-slide bg-white" id="slide-8">
+            <div class="max-w-md mx-auto">
+                <div class="bg-pellegrini-red text-white text-center py-3 uppercase tracking-widest font-bold text-xl sticky top-0 z-40 shadow-sm flex flex-col">
+                    <span>D Ú V I D A S</span>
+                </div>
+                <div class="p-4">
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">Quanto custa o hambúrguer artesanal da Casa Pellegrini?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">Hambúrgueres artesanais da Casa Pellegrini (preços SEM batata frita): Hambúrguer Artesanal clássico R$29,90, Brazuca Burger R$38,90, Smoked Burger R$39,90, Chicken Philadelphia R$35,90, Pão com Pernil R$38,90, Pão com Linguiça e Queijo R$29,90 e Burguer Vegetariano (vegano) R$35,90. Acrescente +R$9,90 para incluir batata frita e molho de alho.</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">Quanto custa o almoço executivo da Casa Pellegrini em Petrópolis?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">O almoço executivo é servido das 11h às 17h todos os dias. Frango Grelhado Acebolado R$34,90, Frango Infantil R$26,90, Frango à Milanesa R$38,90, Frango à Parmegiana R$49,90, Alcatra Grelhada R$49,90, Alcatra à Milanesa R$51,90, Alcatra à Parmegiana R$63,90 e Disco Vegano R$37,90. Todos os pratos acompanham arroz e feijão caseiros bem temperados e farofinha da casa. Adicional de mini salada por R$9,90.</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">Quanto custa a feijoada da Casa Pellegrini?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">A feijoada da Casa Pellegrini é servida às sextas, sábados e domingos por R$56,90 (1 pessoa), completa com carne seca, lombo, paio, linguiça, torresmo, couve e laranja.</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">Quanto custa o chopp na Casa Pellegrini?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">Chopp Brahma: 300ml por R$11,90, 473ml por R$17,90. Chopp de Vinho e Chopp Brewpoint Lager: mesmos valores. Chopp Brewpoint IPA artesanal: 300ml por R$16,90, 473ml por R$26,90. Chopp e cerveja servidos estupidamente gelados — marca registrada da casa.</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">Quanto custam as porções e petiscos na Casa Pellegrini?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">Porções (meia/inteira): Batata Frita c/ Cheddar e Molho de Alho R$25/R$50, Anéis de Cebola c/ Molho Picante R$31/R$62, Dadinhos de Tapioca c/ Sweet Chilli R$37/R$74, Frango Frito c/ Parmesan Garlic R$39/R$78, Pernil Desfiado c/ Mostarda e Mel R$45/R$90, Alcatra em Tiras c/ Molho de Alho R$75/R$150, Aipim Frito c/ Molho de Alho R$31/R$62, Calabresa c/ Alho Poró e Molho de Alho R$31/R$62. Belisquetes individuais: Croquete de Carne, Espeto de Queijo Coalho e Pastéis (Carne, Gorgonzola ou Marguerita) por R$10,90 a unidade. Pode escolher 2 metades e montar sua porção.</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">A Casa Pellegrini tem café da manhã?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">Sim, o café da manhã é servido aos domingos e feriados, das 7h45 às 11h. Pão na Chapa R$5,90, Pão com Mussarela R$12,90, Misto Quente R$14,90, Pão com Ovo (2 ovos) R$11,90, Pão com Queijo Minas R$19,90 e Misto com Queijo Minas R$17,90. Café Expresso R$6,90 e Café com Leite R$6,90.</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">A Casa Pellegrini tem opções vegetarianas e veganas no cardápio?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">Sim! Burguer Vegetariano (vegano, R$35,90 sem batata) feito com lentilhas libanesas, mix de quinoa, nuts e especiarias. Disco Vegano com Fritas (R$37,90) no almoço executivo. Salada Pellegrini (R$35,90) vegetariana com lascas de parmesão. Caldo de Abóbora com Gorgonzola (vegetariano, R$16,90/R$29,90).</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">Quais drinks autorais a Casa Pellegrini tem?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">A Casa Pellegrini tem 5 drinks autorais exclusivos: Golden Hour (rum e espumante, R$38,90), Verão Rubro (gin e morango, R$48,90), Ginger Breeze (gin e gengibre, R$36,90), Ovo Maltino (cachaça de Marula e Ovomaltine, R$33,90) e MaracuRed (whisky e maracujá, R$38,90). Também os clássicos: Caipirinha R$17,90, Caipivodka Smirnoff R$22,90, Mojito R$26,90, Moscow Mule R$33,90, Pina Colada R$30,90, Aperol Spritz R$35,90, Gin Tônica Clássico R$27,90 e Gin Tropical R$34,90.</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">A Casa Pellegrini tem opções sem glúten?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">Sim, oferecemos 3 long necks sem glúten: Stella Pure Gold (R$14,90), Amstel Ultra (R$10,90) e Michelob Ultra (R$12,90). Também a Stella Pure Gold 600ml (R$21,90). Para opções de pratos sem glúten, consulte nossa equipe ao fazer o pedido — temos várias adaptações disponíveis.</p></details>
+                    <details style="border-bottom:1px solid #e5e7eb;padding:11px 0"><summary style="cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;color:#111827">A Casa Pellegrini tem cardápio para cães? É pet friendly?</summary><p style="margin:8px 0 2px;font-size:14px;line-height:1.5;color:#374151">Sim, somos pet friendly em Petrópolis e temos um cardápio pet com Orelha Bovina Desidratada (R$14,90) — petisco natural para o seu cachorro. Aceitamos cães bem-comportados nas mesas externas e na área coberta. Aqui a galera vem completa, com os de 4 patas inclusive.</p></details>
+                    <p style="margin:20px 0 6px;font-weight:700;font-size:14px;color:#111827">Veja também</p>
+                    <div><a href="/almoco-executivo" style="display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border:1.5px solid #1B1F3C;border-radius:999px;font-weight:700;font-size:13px;color:#1B1F3C;text-decoration:none">Almoço executivo</a><a href="/feijoada" style="display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border:1.5px solid #1B1F3C;border-radius:999px;font-weight:700;font-size:13px;color:#1B1F3C;text-decoration:none">Feijoada</a><a href="/happy-hour" style="display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border:1.5px solid #1B1F3C;border-radius:999px;font-weight:700;font-size:13px;color:#1B1F3C;text-decoration:none">Happy hour</a><a href="/noite" style="display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border:1.5px solid #1B1F3C;border-radius:999px;font-weight:700;font-size:13px;color:#1B1F3C;text-decoration:none">Noite</a><a href="/futebol" style="display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border:1.5px solid #1B1F3C;border-radius:999px;font-weight:700;font-size:13px;color:#1B1F3C;text-decoration:none">Futebol</a></div>
+                </div>
+            </div>
+        </section>
+
+
     </div>
 
     <!-- NAVEGAÇÃO FLUTUANTE (setas agrupadas com as bolinhas no centro) -->
@@ -1453,6 +1477,7 @@ window.cpOrigem=function(){try{var o=JSON.parse(sessionStorage.getItem('cp_orige
 
         <div class="flex items-center space-x-2" id="dots">
             <div class="w-2 h-2 rounded-full bg-pellegrini-gold transition-all"></div>
+            <div class="w-2 h-2 rounded-full bg-white/30 transition-all"></div>
             <div class="w-2 h-2 rounded-full bg-white/30 transition-all"></div>
             <div class="w-2 h-2 rounded-full bg-white/30 transition-all"></div>
             <div class="w-2 h-2 rounded-full bg-white/30 transition-all"></div>
@@ -1484,7 +1509,7 @@ window.cpOrigem=function(){try{var o=JSON.parse(sessionStorage.getItem('cp_orige
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
         const dots = document.getElementById('dots').children;
-        const totalSlides = 7;
+        const totalSlides = 8;
 
         let currentSlide = 0;
 
