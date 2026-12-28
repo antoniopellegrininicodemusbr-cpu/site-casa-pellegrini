@@ -96,15 +96,17 @@
 
 <section>
   <h2><span class="ico">📍</span> SEO local &amp; GEO <span id="seo-badge"></span>
-    <select id="seo-serie" class="date-sel" onchange="trocarSerie()" title="Dia = o que o cliente vê com a casa aberta. Madrugada = tudo fechado, comparação neutra.">
-      <option value="dia">Dia (11h–17h)</option>
-      <option value="madrugada">Madrugada (2h–6h)</option>
+    <select id="seo-serie" class="date-sel" onchange="trocarSerie()" title="Mapa do Google: posição da casa no Google Maps, ponto a ponto (Dia = casa aberta; Madrugada = tudo fechado). Respostas de IA: se o Gemini cita a casa quando perguntam pelos mesmos termos.">
+      <option value="dia">Mapa do Google · Dia (11h–17h)</option>
+      <option value="madrugada">Mapa do Google · Madrugada (2h–6h)</option>
+      <option value="ia">Respostas de IA · Gemini</option>
     </select>
     <select id="seo-date" class="date-sel" onchange="loadSEO(this.value)" title="Ver rodadas anteriores">
       <option value="">📅 Atual</option>
     </select>
   </h2>
   <div class="blocknote">Mapa de calor do ranking da Casa Pellegrini no Google Maps por termo, ponto a ponto ao redor do Centro. Número = posição naquele ponto; quanto mais verde e baixo, melhor. Atualiza de 15 em 15 dias, na segunda, em duas leituras: <b>Dia</b> (entre 11h e 17h, o que o cliente vê com a casa aberta e as hamburguerias concorrentes ainda fechadas) e <b>Madrugada</b> (entre 2h e 6h, com tudo fechado — comparação neutra). Leitura fora desses horários é descartada. Compare sempre dentro da mesma série.</div>
+  <div class="blocknote"><b>Respostas de IA · Gemini</b> é outra medição, não é mapa: o robô faz ao Gemini (com a busca do Google ligada) uma pergunta para cada um dos mesmos termos e anota se a Casa Pellegrini foi citada, em que posição da lista, quem mais apareceu e de quais sites a resposta saiu. Mede só o Gemini, e a resposta muda de uma rodada para outra: vale a tendência. Quinzenal, na mesma segunda.</div>
   <div id="seo-aviso" class="err" style="display:none"></div>
   <div id="seo"></div>
   <div class="legend">
@@ -191,6 +193,7 @@ async function getAuthHeaders(){
 
 function seoPrefixo(){
   const s=document.getElementById('seo-serie');
+  if(s&&s.value==='ia') return 'ia-grid';
   return (s&&s.value==='madrugada') ? 'geo-grid-madrugada' : 'geo-grid';
 }
 async function trocarSerie(){
@@ -211,7 +214,7 @@ async function loadSEO(date){
     .then(renderSEO)
     .catch(e=>{
       const m = e.message === '404'
-        ? (seoPrefixo()==='geo-grid-madrugada' ? 'Ainda não existe leitura da madrugada — a série começou em 12/2026.' : 'Não tem snapshot dessa data ainda — snapshots datados começaram em 28/05/2026. Rodadas anteriores só têm stats agregadas no histórico.')
+        ? (seoPrefixo()==='ia-grid' ? 'Ainda não existe leitura de IA nessa data — a série começou em 12/2026.' : seoPrefixo()==='geo-grid-madrugada' ? 'Ainda não existe leitura da madrugada — a série começou em 12/2026.' : 'Não tem snapshot dessa data ainda — snapshots datados começaram em 28/05/2026. Rodadas anteriores só têm stats agregadas no histórico.')
         : 'Falhou ao carregar ('+e.message+'). Tenta Sair e entrar de novo.';
       document.getElementById('updated').textContent='SEO/GEO: '+m;
       document.getElementById('seo').innerHTML='<div class="err">'+m+'</div>';
@@ -273,6 +276,7 @@ function renderSEO(data){
   }
   const wrap=document.getElementById('seo');
   wrap.innerHTML='';
+  if(data.tipo==='ia-grid'){ renderIA(data,wrap); return; }
   const cols=data.grid.cols;
   for(const [kw,d] of Object.entries(data.keywords)){
     const div=document.createElement('div');
@@ -292,6 +296,34 @@ function renderSEO(data){
   }
   const dt=data.generated_at?new Date(data.generated_at):null;
   document.getElementById('updated').textContent='SEO/GEO: '+(dt?dt.toLocaleString('pt-BR'):'—')+(data.sample?' (exemplo)':'');
+}
+function renderIA(data,wrap){
+  const r=data.resumo||{};
+  const top=document.createElement('div');
+  top.className='kwstat';
+  top.style.cssText='flex-basis:100%;width:100%;font-size:14px;margin:0 0 6px';
+  top.innerHTML='<b>'+esc(data.motor||'IA')+'</b> ('+esc(data.modelo||'')+'). Casa citada em <b>'+(r.citada_em??'—')+' de '+(r.respondidos??'—')+'</b> termos · entre os 3 primeiros em <b>'+(r.top3_em??'—')+'</b> · nosso site usado como fonte em <b>'+(r.site_citado_em??'—')+'</b>'
+    +((r.mais_citados&&r.mais_citados.length)?'<br>Mais citados no lugar: '+r.mais_citados.slice(0,6).map(x=>esc(x[0])+' ('+x[1]+')').join(', '):'')
+    +((r.fontes_mais_usadas&&r.fontes_mais_usadas.length)?'<br>Fontes mais usadas: '+r.fontes_mais_usadas.slice(0,6).map(x=>esc(x[0])+' ('+x[1]+')').join(', '):'');
+  wrap.appendChild(top);
+  for(const [kw,d] of Object.entries(data.keywords||{})){
+    const div=document.createElement('div');
+    div.className='kw';
+    div.style.maxWidth='340px';
+    let st, cor;
+    if(d.erro){ st='sem resposta (erro)'; cor='var(--x)'; }
+    else if(d.posicao){ st='citada · '+d.posicao+'º da lista'; cor=d.posicao<=3?'var(--g1)':'var(--y)'; }
+    else if(d.citada){ st='citada no texto'; cor='var(--y)'; }
+    else { st='não citada'; cor='var(--x)'; }
+    div.innerHTML='<h3>'+esc(kw)+'</h3>'
+      +'<div style="display:inline-block;padding:3px 9px;border-radius:6px;font-weight:700;font-size:12px;color:#111;background:'+cor+'">'+st+'</div>'
+      +(d.lugares&&d.lugares.length?'<div class="kwstat" style="margin-top:6px">'+d.lugares.map((n,i)=>(i+1)+'. '+(/pellegrini/i.test(n)?'<b>'+esc(n)+'</b>':esc(n))).join('<br>')+'</div>':'')
+      +(d.fontes&&d.fontes.length?'<div class="kwstat" style="opacity:.8">fontes: '+d.fontes.slice(0,5).map(esc).join(', ')+(d.site_citado?' · <b>nosso site</b>':'')+'</div>':'')
+      +(!d.erro&&!d.com_busca?'<div class="kwstat" style="opacity:.8">respondeu sem buscar na web</div>':'');
+    wrap.appendChild(div);
+  }
+  const dt=data.generated_at?new Date(data.generated_at):null;
+  document.getElementById('updated').textContent='IA (Gemini): '+(dt?dt.toLocaleString('pt-BR'):'—');
 }
 function renderAds(){
   const ch=[
