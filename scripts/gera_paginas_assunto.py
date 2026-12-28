@@ -15,7 +15,7 @@ PIN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curre
 VIZINHAS = {
     "almoco-executivo": ("Almoço executivo", "Todos os dias, 11h às 17h", "#FF9E21", "#1B1F3C"),
     "feijoada": ("Feijoada", "Sexta, sábado e domingo", "#BD1823", "#fff"),
-    "happy-hour": ("Happy hour", "Todos os dias, até meia-noite", "#EBA51D", "#1B1F3C"),
+    "happy-hour": ("Happy hour", "Todos os dias, até as 20h", "#EBA51D", "#1B1F3C"),
     "futebol": ("Futebol", "8 TVs, duas de 86 polegadas", "#1e7436", "#fff"),
 }
 
@@ -70,9 +70,9 @@ PAGINAS = {
  "happy-hour": dict(
     tema="t-happy", h1="Happy hour",
     title="Happy hour em Petrópolis, todos os dias | Casa Pellegrini",
-    desc="Happy hour todos os dias no Centro Histórico de Petrópolis: cerveja 600 ml e chopp gelados, drinks e petiscos pra dividir. Aberto até meia-noite.",
-    resposta="Todos os dias no Centro Histórico de Petrópolis, até meia-noite. Cerveja de 600 ml e chopp gelados, drinks e petiscos para dividir.",
-    dias=[1]*7, quando="Todos os dias, até meia-noite",
+    desc="Happy hour todos os dias até as 20h no Centro Histórico de Petrópolis: cerveja 600 ml e chopp gelados, drinks e petiscos. Casa aberta até meia-noite.",
+    resposta="Todos os dias, até as 20h, no Centro Histórico de Petrópolis. Cerveja de 600 ml e chopp gelados, drinks e petiscos para dividir. Depois a casa segue aberta até meia-noite.",
+    dias=[1]*7, quando="Happy hour todos os dias até as 20h. Casa aberta até meia-noite.",
     foto=("cerveja-original.webp", "Garrafa de cerveja Original 600 ml e copo de chopp na mesa da Casa Pellegrini"),
     og="casa-pellegrini-bar.jpg",
     comanda=('<div class="cab"><b>Geladas</b><span>preços em reais</span></div><h3>Cerveja 600 ml</h3><ul>'
@@ -86,7 +86,7 @@ PAGINAS = {
     texto=["Saiu do trabalho, desceu do museu ou acabou o jogo: tem cerveja de 600 ml trincando e chopp direto da torneira. Nos drinks, Caipirinha, Mojito, Aperol Spritz, Moscow Mule, Gin Tônica e os autorais da casa.",
            "Para beliscar, dadinhos de tapioca, batata frita com cheddar, anéis de cebola e aipim frito, com os molhos da casa.",
            'As mesas externas e a área coberta aceitam cachorro. E em dia de jogo tem <a href="/futebol">futebol nas 8 TVs</a>.'],
-    faq=[("Que dias tem happy hour na Casa Pellegrini?", "Todos os dias. A casa abre às 10h45 de segunda a sábado e às 7h45 aos domingos e feriados, e funciona até meia-noite."),
+    faq=[("Que dias e até que horas tem happy hour na Casa Pellegrini?", "O happy hour é todos os dias, até as 20h. Depois disso a casa continua aberta até meia-noite."),
          ("Quanto custam o chopp e a cerveja?", "O Chopp Brahma custa R$ 11,90 (300 ml) e R$ 17,90 (473 ml). A cerveja de 600 ml começa em R$ 14,90 (Amstel); Original e Spaten saem por R$ 16,90 e Heineken por R$ 19,90."),
          ("Dá para ver o jogo no happy hour?", "Dá. São 8 TVs, duas delas de 86 polegadas, com os jogos do Brasileirão, da Libertadores e do Campeonato Carioca."),
          ("Posso levar meu cachorro?", "Pode. Aceitamos cães bem-comportados nas mesas externas e na área coberta.")],
@@ -104,7 +104,7 @@ PAGINAS = {
     h2="Jogo bom é jogo junto",
     texto=["São 8 TVs espalhadas pelo bar e restaurante, duas delas de 86 polegadas. Passam todos os jogos do Brasileirão, da Libertadores e do Campeonato Carioca, além de Copa do Brasil, Champions League e seleção brasileira. Também tem UFC e boxe.",
            "Na mesa, cerveja de 600 ml e chopp gelados, e porções para dividir com a galera.",
-           'Vai chegar antes do apito? Tem <a href="/happy-hour">happy hour todos os dias</a>. Para grupo, vale reservar pelo WhatsApp.'],
+           'Vai chegar antes do apito? Tem <a href="/happy-hour">happy hour todos os dias até as 20h</a>. Para grupo, vale reservar pelo WhatsApp.'],
     faq=[("Quais jogos passam na Casa Pellegrini?", "Todos os jogos do Brasileirão, da Libertadores e do Campeonato Carioca, além de Copa do Brasil, Champions League e jogos da seleção brasileira. Também transmitimos UFC e boxe."),
          ("Quantas TVs a Casa Pellegrini tem?", "São 8 TVs espalhadas pelo bar e restaurante, duas delas de 86 polegadas."),
          ("Precisa reservar mesa em dia de jogo?", "Para grupos e fins de semana, recomendamos reservar com antecedência pelo WhatsApp (24) 2231-6110.")],
