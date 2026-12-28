@@ -43,6 +43,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://casapellegrini.com.br/noite</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://casapellegrini.com.br/futebol</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>

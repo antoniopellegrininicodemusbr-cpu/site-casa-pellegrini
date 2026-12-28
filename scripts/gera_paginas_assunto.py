@@ -16,6 +16,7 @@ VIZINHAS = {
     "almoco-executivo": ("Almoço executivo", "Todos os dias, 11h às 17h", "#FF9E21", "#1B1F3C"),
     "feijoada": ("Feijoada", "Sexta, sábado e domingo", "#BD1823", "#fff"),
     "happy-hour": ("Happy hour", "Todos os dias, até as 20h", "#EBA51D", "#1B1F3C"),
+    "noite": ("Noite", "Todos os dias, até meia-noite", "#1B1F3C", "#FF9E21"),
     "futebol": ("Futebol", "8 TVs, duas de 86 polegadas", "#1e7436", "#fff"),
 }
 
@@ -85,11 +86,42 @@ PAGINAS = {
     h2="A mesa já tá esperando",
     texto=["Saiu do trabalho, desceu do museu ou acabou o jogo: tem cerveja de 600 ml trincando e chopp direto da torneira. Nos drinks, Caipirinha, Mojito, Aperol Spritz, Moscow Mule, Gin Tônica e os autorais da casa.",
            "Para beliscar, dadinhos de tapioca, batata frita com cheddar, anéis de cebola e aipim frito, com os molhos da casa.",
-           'As mesas externas e a área coberta aceitam cachorro. E em dia de jogo tem <a href="/futebol">futebol nas 8 TVs</a>.'],
+           'As mesas externas e a área coberta aceitam cachorro. E em dia de jogo tem <a href="/futebol">futebol nas 8 TVs</a>.',
+           'Passou das 20h? A casa segue aberta até meia-noite: veja a <a href="/noite">noite no Pellegrini</a>.'],
     faq=[("Que dias e até que horas tem happy hour na Casa Pellegrini?", "O happy hour é todos os dias, até as 20h. Depois disso a casa continua aberta até meia-noite."),
          ("Quanto custam o chopp e a cerveja?", "O Chopp Brahma custa R$ 11,90 (300 ml) e R$ 17,90 (473 ml). A cerveja de 600 ml começa em R$ 14,90 (Amstel); Original e Spaten saem por R$ 16,90 e Heineken por R$ 19,90."),
          ("Dá para ver o jogo no happy hour?", "Dá. São 8 TVs, duas delas de 86 polegadas, com os jogos do Brasileirão, da Libertadores e do Campeonato Carioca."),
          ("Posso levar meu cachorro?", "Pode. Aceitamos cães bem-comportados nas mesas externas e na área coberta.")],
+ ),
+ "noite": dict(
+    tema="t-noite", h1="Noite no Pellegrini",
+    title="Bar à noite em Petrópolis | Noite no Pellegrini",
+    desc="Bar aberto até meia-noite no Centro Histórico de Petrópolis: drinks, hambúrguer artesanal, porções, chopp e cerveja 600 ml gelados. Todos os dias.",
+    resposta="Bar aberto todos os dias até meia-noite, no Centro Histórico de Petrópolis. Drinks, hambúrguer artesanal, porções para dividir, chopp e cerveja de 600 ml gelados.",
+    dias=[1]*7, quando="Todos os dias, até meia-noite",
+    foto=("burger-bacon.webp", "Brazuca Burger da Casa Pellegrini: hambúrguer artesanal com cheddar, bacon e ovo"),
+    og="casa-pellegrini-bar.jpg",
+    comanda=('<div class="cab"><b>Da noite</b><span>preços em reais</span></div><h3>Burgers</h3><ul>'
+      + linha("Hambúrguer Artesanal", "29,90") + linha("Brazuca Burger", "38,90") + linha("Smoked Burger", "39,90")
+      + linha("Burguer Vegetariano (vegano)", "35,90")
+      + '</ul><h3>Drinks</h3><ul>'
+      + linha("Caipirinha", "17,90") + linha("Mojito", "26,90") + linha("Gin Tônica Clássico", "27,90")
+      + linha("Moscow Mule", "33,90") + linha("Aperol Spritz", "35,90") + linha("Ginger Breeze (autoral)", "36,90")
+      + linha("Golden Hour (autoral)", "38,90")
+      + '</ul><h3>Porções, meia</h3><ul>'
+      + linha("Batata frita com cheddar e molho de alho", "25,00") + linha("Anéis de cebola com molho picante", "31,00")
+      + linha("Aipim frito com molho de alho", "31,00") + linha("Dadinhos de tapioca com sweet chilli", "37,00")
+      + '</ul><h3>Geladas</h3><ul>'
+      + linha("Cerveja 600 ml, a partir de", "14,90") + linha("Chopp Brahma 300 ml", "11,90")
+      + '</ul><p class="pe">A lista completa está no <a href="/cardapio">cardápio</a>.</p>'),
+    h2="Depois das 20h a casa continua",
+    texto=["O happy hour vai até as 20h, mas a casa segue aberta até meia-noite, todos os dias, e a cozinha acompanha.",
+           "Nos burgers, o Brazuca vem com cheddar derretido, muito bacon, ovo e o famoso molho de alho. Tem também o Smoked Burger, com molho BBQ, e a opção vegetariana.",
+           "No copo, dos drinks clássicos aos autorais da casa, cerveja de 600 ml e chopp gelados. Para dividir, porções servidas com os molhos da casa.",
+           'Em dia de jogo tem <a href="/futebol">futebol nas 8 TVs</a>. Chegou mais cedo? Pega o <a href="/happy-hour">happy hour</a>.'],
+    faq=[("Até que horas a Casa Pellegrini fica aberta?", "Todos os dias até meia-noite. De segunda a sábado abrimos às 10h45; aos domingos e feriados, às 7h45."),
+         ("A cozinha funciona à noite?", "Sim. Sanduíches, porções, drinks, cervejas e chopp saem até meia-noite. Só os pratos do almoço executivo param às 17h."),
+         ("Quanto custa um hambúrguer na Casa Pellegrini?", "O Hambúrguer Artesanal custa R$ 29,90, o Brazuca Burger R$ 38,90 e o Smoked Burger R$ 39,90. O Burguer Vegetariano sai por R$ 35,90.")],
  ),
  "futebol": dict(
     tema="t-futebol", h1="Futebol no Pellegrini",
@@ -231,7 +263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <picture><source srcset="/logo-sm.webp" type="image/webp"><img src="/logo-sm.png" alt="Casa Pellegrini" width="400" height="156" loading="lazy"></picture>
   <p>Bar e restaurante no Centro Histórico de Petrópolis</p>
   <nav aria-label="Rodapé">
-    <a href="/">Início</a><a href="/cardapio">Cardápio</a><a href="/almoco-executivo">Almoço executivo</a><a href="/feijoada">Feijoada</a><a href="/happy-hour">Happy hour</a><a href="/futebol">Futebol</a><a href="/clube-pellegrini">Clube Pellegrini</a><a href="/historia">História</a>
+    <a href="/">Início</a><a href="/cardapio">Cardápio</a><a href="/almoco-executivo">Almoço executivo</a><a href="/feijoada">Feijoada</a><a href="/happy-hour">Happy hour</a><a href="/noite">Noite</a><a href="/futebol">Futebol</a><a href="/clube-pellegrini">Clube Pellegrini</a><a href="/historia">História</a>
   </nav>
   <p>© 2026 Casa Pellegrini. Todos os direitos reservados.</p>
 </footer>
