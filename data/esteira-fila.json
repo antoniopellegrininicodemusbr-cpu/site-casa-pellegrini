@@ -1,7 +1,26 @@
 {
- "atualizado_em": "2026-12-28",
- "total": 383,
+ "atualizado_em": "2026-12-29",
+ "total": 384,
  "registros": [
+  {
+   "media_id": "18132766264934233",
+   "data_post": "2026-12-29",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DhiW_ZBvuRr/",
+   "caption": "Gratidão! Que venha 2027 🙏🏼✨  #RestaurantePetropolis #BarPetropolis #RestauranteCentroPetropolis #AlmocoExecutivo #HappyHour",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "",
+   "motivo_reprova": "sem media_url (video indisponivel na API)",
+   "flags": "",
+   "conjunto_sugerido": "",
+   "data_triagem": "2026-12-29",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "18034080932868300",
    "data_post": "2026-12-27",
