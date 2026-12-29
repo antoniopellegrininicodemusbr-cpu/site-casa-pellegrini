@@ -963,9 +963,10 @@
   "18109935575510399": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user",
   "18017063345846159": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user",
   "18104220556969284": "sem media_url (provavel copyright/indisponivel)",
-  "18354188032212426": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user"
+  "18354188032212426": "HTTP 400 ao abrir a sessao de upload: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user",
+  "18132766264934233": "sem media_url (provavel copyright/indisponivel)"
  },
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "day_count": 0,
  "failed_historico_21_08": {
   "17978040793056788": "HTTP Error 400: Bad Request",
