@@ -1,7 +1,26 @@
 {
- "atualizado_em": "2026-12-29",
- "total": 384,
+ "atualizado_em": "2026-12-30",
+ "total": 385,
  "registros": [
+  {
+   "media_id": "18117258671618781",
+   "data_post": "2026-12-30",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dhkn4j7v4sB/",
+   "caption": "Aproveitem, último dia do ano 🍻  #RestaurantePetropolis #BarPetropolis #RestauranteCentroPetropolis #AlmocoExecutivo #HappyHour",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "2",
+   "motivo_reprova": "Aviso especifico de horario de funcionamento e recesso de Ano Novo.",
+   "flags": "gemini_aprovou:nao|datado:evento_unico|sazon:data_especifica|tema:funcionamento ano novo",
+   "conjunto_sugerido": "",
+   "data_triagem": "2026-12-30",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "18132766264934233",
    "data_post": "2026-12-29",
