@@ -1,7 +1,26 @@
 {
- "atualizado_em": "2027-01-01",
- "total": 385,
+ "atualizado_em": "2027-01-02",
+ "total": 386,
  "registros": [
+  {
+   "media_id": "18108091520540617",
+   "data_post": "2027-01-02",
+   "media_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DhsnWszvQ2q/",
+   "caption": "Estamos abertos e esperado vocês 🍻✨  #RestaurantePetropolis #BarPetropolis #RestauranteCentroPetropolis #AlmocoExecutivo #HappyHour",
+   "status": "REPROVADO_GEMINI",
+   "nota_gemini": "3",
+   "motivo_reprova": "Video com aviso estático de retorno de recesso ('Voltamos') escrito na tela.",
+   "flags": "gemini_aprovou:nao|datado:evento_unico|tema:bastidores reabertura restaurante",
+   "conjunto_sugerido": "",
+   "data_triagem": "2027-01-02",
+   "data_entrada_teste": "",
+   "gasto_teste": "",
+   "compras_teste": "",
+   "ctr_teste": "",
+   "data_veredito": "",
+   "ad_id_promovido": ""
+  },
   {
    "media_id": "18117258671618781",
    "data_post": "2026-12-30",
