@@ -1,6 +1,6 @@
 {
  "ultima_fase": "fora_de_epoca",
- "ultima_execucao": "2027-01-01",
+ "ultima_execucao": "2027-01-02",
  "historico": [
   {
    "data": "2026-11-24",
@@ -272,6 +272,13 @@
    "status_campanha_antes": "PAUSED",
    "acoes": [],
    "run_id": "53129313676"
+  },
+  {
+   "data": "2027-01-02",
+   "fase": "fora_de_epoca",
+   "status_campanha_antes": "PAUSED",
+   "acoes": [],
+   "run_id": "53284070109"
   }
  ]
 }
